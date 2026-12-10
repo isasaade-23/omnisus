@@ -397,6 +397,20 @@
       "last_checked_on": "2026-11-28"
     },
     {
+      "id": "sih-tab-8a58bc287031",
+      "category": "SIHSUS",
+      "title": "TAB_SIH.zip",
+      "publisher": "Ministério da Saúde / DATASUS",
+      "authority": "official",
+      "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Auxiliar/TAB_SIH.zip",
+      "sha256": "8a58bc287031f1f29261f79d0d0309974e4fdd497e530353f03849a559a01e7f",
+      "bytes": 6009548,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-10",
+      "last_checked_on": "2026-12-10"
+    },
+    {
       "id": "sih-tab-b433310785e0",
       "category": "SIHSUS",
       "title": "TAB_SIH_199201-199712.zip",

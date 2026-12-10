@@ -85,7 +85,7 @@ def test_each_link_comes_from_the_line_its_claim_cites() -> None:
         assert any(e["locator"].startswith(prefix) for e in claim["evidence"]), row
     # The RD of 1992 to 2007 cite three DEFs per field, all on lines of the same letter.
     initials = Counter(i for _, _, i in {(r["dataset"], r["campo"], r["inicial"]) for r in rows})
-    assert initials == {"X": 334, "L": 41, "T": 20, "C": 12, "D": 5, "x": 4, "S": 1}
+    assert initials == {"X": 335, "L": 41, "T": 20, "C": 12, "D": 5, "x": 4, "S": 1}
     sim = Counter(r["inicial"] for r in rows if r["dataset"] == "sim_obitos")
     assert sim == {"X": 28, "x": 2}
 
@@ -112,7 +112,7 @@ def test_the_fixtures_hold_only_known_gaps_in_the_x_line_fields() -> None:
         assert found == expected, (dataset, fixture)
     filled = sum(int(r["preenchidos"]) for r in rows)
     outside = sum(int(r["fora_do_mapa"]) for r in rows)
-    assert (filled, outside) == (971_572, 32)
+    assert (filled, outside) == (975_318, 3_397)
 
 
 def test_the_sim_count_of_184_matches_its_own_list() -> None:
@@ -138,4 +138,4 @@ def test_the_maintenance_guide_says_what_an_x_line_rests_on() -> None:
     section = text.split("## Linhas X do DEF", 1)[1].split("\n## ", 1)[0]
     assert FOLDER in section and "evidence/2026-11-18-sim-valores-do" in section
     assert "p. 87" in section and "#210" in section
-    assert "338" in section and "417" in section
+    assert "339" in section and "418" in section

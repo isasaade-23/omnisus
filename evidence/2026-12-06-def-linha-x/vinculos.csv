@@ -9,6 +9,7 @@ sih_aih_reduzida,etnia,sih/CNV/etnia.cnv,sih/RD2008.DEF,X
 sih_aih_reduzida,faec_tp,sih/CNV/TP_FINAN.CNV,sih/RD2008.DEF,L
 sih_aih_reduzida,financ,sih/CNV/FINANC.CNV,sih/RD2008.DEF,X
 sih_aih_reduzida,fonte_orc,sih/CNV/fonterem.CNV,sih/RD2008.DEF,X
+sih_aih_reduzida,gestor_cod,sih/DBF/LIBGESTOR.dbf,sih/RD2008.DEF,X
 sih_aih_reduzida,gestao,sih/CNV/GESTAO.CNV,sih/RD2008.DEF,X
 sih_aih_reduzida,gestrisco,sih/CNV/SIMNAO.CNV,sih/RD2008.DEF,X
 sih_aih_reduzida,ident,sih/CNV/IDENT.CNV,sih/RD2008.DEF,X

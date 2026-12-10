@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Dictionaries
+
+- `sih_aih_reduzida` 2.36.0: `gestor_cod` takes its map from `DBF/LIBGESTOR.dbf`, the
+  related DBF `RD2008.DEF` line 532 names (#305), now packaged, with a `dbf-parse` claim on
+  `sih-tab-8a58bc287031`, the `TAB_SIH.zip` the server republished on 2026-12-09 (newly
+  registered; `evidence/2026-12-10-tab-sih-republicado/`: 61 members changed, none
+  packaged). The map keeps both widths the table holds: three characters for 2008 to 2011
+  and five from 2012. `00000`, which most AIH carry, is not in it (issue
+  `gestor_cod-00000-sem-rotulo`). `vinculos.json` lists `RD2008.DEF` lines 389 to 406,
+  which relate `DIAGSEC1`-`DIAGSEC9` to two DBF columns at once, as out of layout. RJ stays
+  unbound: `GESTOR_COD` is blank in `RJSP2401` and `RJSP2512` too
+  (`evidence/2026-12-10-sih-rj-gestor-cod/`).
+
 ### Notebooks
 
 - `notebooks/tuberculose_colab.ipynb`: a didactic Colab notebook, in Portuguese, that

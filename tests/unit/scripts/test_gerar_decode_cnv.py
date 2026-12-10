@@ -15,7 +15,7 @@ import pytest
 import yaml
 
 from omnisus.sources.datasus_ftp.parse import dbc_bytes_to_lazyframe
-from omnisus.transforms.cnv import DefBinding, cnv_map, parse_cnv, parse_def
+from omnisus.transforms.cnv import DefBinding, cnv_map, parse_cnv, parse_def, parse_def_lookups
 
 ROOT = Path(__file__).resolve().parents[3]
 CNV = ROOT / "sources/cnv"
@@ -235,7 +235,9 @@ def test_every_field_the_sih_2008_def_binds_has_a_map_or_a_reason_true_to_the_de
 def test_the_listed_out_of_layout_def_lines_are_the_only_ones_dropped(monkeypatch):
     """APAC_Quimioterapia.DEF line 343, Servico_Especializado_200803_.def lines 56 and 81
     and APAC_Radioterapia.DEF line 330 lack the comma between description and field. Each
-    raw member fails on its first listed line; with the listed exclusions it parses."""
+    raw member fails on its first listed line; with the listed exclusions it parses.
+    RD2008.DEF lines 389 to 406 relate DIAGSEC1-9 to two DBF columns at once (#305): the
+    raw member fails on line 389 when its DBF lines are read; without them it reads."""
     from omnisus.transforms.cnv import CnvFormatError
 
     gerar = _load(monkeypatch)
@@ -246,8 +248,14 @@ def test_the_listed_out_of_layout_def_lines_are_the_only_ones_dropped(monkeypatc
         ("cnes/Servico_Especializado_200803_.def", 56),
         ("cnes/Servico_Especializado_200803_.def", 81),
         ("sia/APAC_Radioterapia.DEF", 330),
+        *[("sih/RD2008.DEF", n) for n in range(389, 407)],
     ]
-    firsts = [(e["membro"], e["linha"]) for e in entries if e["linha"] != 81]
+    rd = "sih/RD2008.DEF"
+    with pytest.raises(CnvFormatError, match="DEF line 389 names a DBF"):
+        parse_def_lookups((CNV / rd).read_bytes().decode("latin-1"))
+    lookups = parse_def_lookups(gerar.read_def(rd, vinculos))
+    assert [b.table for b in lookups if b.field == "GESTOR_COD"] == ["DBF\\LIBGESTOR.DBF"]
+    firsts = [(e["membro"], e["linha"]) for e in entries if e["linha"] != 81 and e["membro"] != rd]
     for member, first in firsts:
         raw = (CNV / member).read_bytes().decode("latin-1")
         with pytest.raises(CnvFormatError, match=f"DEF line {first} "):
@@ -362,7 +370,12 @@ def test_rd_cnv_maps_are_verified_and_the_hand_maps_they_replaced_resolved():
     from omnisus.transforms.dictionaries import load_dicionario
 
     vinculos = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
-    rd = vinculos["datasets"]["sih_aih_reduzida"]["campos"]
+    # GESTOR_COD is bound to the related DBF LIBGESTOR.dbf (dbf-parse, #305), not to a CNV.
+    rd = {
+        f: m
+        for f, m in vinculos["datasets"]["sih_aih_reduzida"]["campos"].items()
+        if not m.lower().endswith(".dbf")
+    }
     rj = vinculos["datasets"]["sih_aih_rejeitada"]["campos"]
     shared = {f for f in rd if rj.get(f) == rd[f]}
     # RJ has no tpdisec fields (RJ2008.DEF binds none to TP_DIAGSEC.CNV), and RJ2008.DEF

@@ -566,6 +566,11 @@
       "membro": "CNV/sitrejeicao.cnv",
       "sha256": "cce36f3c34fda62bb48ceffeb785496bb3752594d79f913c269b033bf4de59fc"
     },
+    "sih/DBF/LIBGESTOR.dbf": {
+      "fonte": "sih-tab-8a58bc287031",
+      "membro": "DBF/LIBGESTOR.dbf",
+      "sha256": "e29df9b481335819aaa3e65fbf5fbd77c8994e6361777ae3379ef20e2e9ced76"
+    },
     "sih/DBF/MOTERRO.dbf": {
       "fonte": "sih-tab-f05b32f32908",
       "membro": "DBF/MOTERRO.dbf",
@@ -1202,6 +1207,7 @@
         "faec_tp": "sih/CNV/TP_FINAN.CNV",
         "financ": "sih/CNV/FINANC.CNV",
         "fonte_orc": "sih/CNV/fonterem.CNV",
+        "gestor_cod": "sih/DBF/LIBGESTOR.dbf",
         "gestao": "sih/CNV/GESTAO.CNV",
         "gestrisco": "sih/CNV/SIMNAO.CNV",
         "ident": "sih/CNV/IDENT.CNV",
@@ -2210,6 +2216,114 @@
       "linha": 330,
       "texto": "CDivis\u00e3o Admistrativa Atend.       AP_UFMUN , 1,  CNV/BR_DIVADM.CNV",
       "motivo": "v\u00edrgula faltando entre descri\u00e7\u00e3o e campo; as linhas L e S de AP_UFMUN est\u00e3o bem formadas; ap_ufmun n\u00e3o tem x-decode"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 389,
+      "texto": "LCID Secundário 1,DIAGSEC1, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 390,
+      "texto": "LCID Secundário 2,DIAGSEC2, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 391,
+      "texto": "LCID Secundário 3,DIAGSEC3, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 392,
+      "texto": "LCID Secundário 4,DIAGSEC4, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 393,
+      "texto": "LCID Secundário 5,DIAGSEC5, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 394,
+      "texto": "LCID Secundário 6,DIAGSEC6, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 395,
+      "texto": "LCID Secundário 7,DIAGSEC7, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 396,
+      "texto": "LCID Secundário 8,DIAGSEC8, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 397,
+      "texto": "LCID Secundário 9,DIAGSEC9, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 398,
+      "texto": "SCID Secundário 1,DIAGSEC1, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 399,
+      "texto": "SCID Secundário 2,DIAGSEC2, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 400,
+      "texto": "SCID Secundário 3,DIAGSEC3, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 401,
+      "texto": "SCID Secundário 4,DIAGSEC4, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 402,
+      "texto": "SCID Secundário 5,DIAGSEC5, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 403,
+      "texto": "SCID Secundário 6,DIAGSEC6, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 404,
+      "texto": "SCID Secundário 7,DIAGSEC7, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 405,
+      "texto": "SCID Secundário 8,DIAGSEC8, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 406,
+      "texto": "SCID Secundário 9,DIAGSEC9, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
     }
   ]
 }
