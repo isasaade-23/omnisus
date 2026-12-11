@@ -404,6 +404,9 @@ sia_atencao_domiciliar,origem_pac,sia/CNV/origem.cnv,sia/Atencao_Domiciliar.def,
 sia_atencao_domiciliar,racacor,sia/CNV/RACA_COR.CNV,sia/Atencao_Domiciliar.def,L
 sia_atencao_domiciliar,sexopac,sia/CNV/SEXO.CNV,sia/Atencao_Domiciliar.def,L
 sih_aih_rejeitada_erro,co_erro,sih/DBF/MOTERRO.dbf,sih/Motivo_de_Erro.DEF,X
+sih_aih_reduzida_1992_1997,espec,sih_199201_199712/ESPECIAL1D.CNV,sih_199201_199712/RD.DEF,X
+sih_aih_reduzida_1992_1997,espec,sih_199201_199712/ESPECIAL1D.CNV,sih_199801_200307/RD.DEF,X
+sih_aih_reduzida_1992_1997,espec,sih_199201_199712/ESPECIAL1D.CNV,sih_200308_200712/RD.DEF,X
 sih_aih_reduzida_1992_1997,ident,sih_199201_199712/IDENT.CNV,sih_199201_199712/RD.DEF,X
 sih_aih_reduzida_1992_1997,ident,sih_199201_199712/IDENT.CNV,sih_199801_200307/RD.DEF,X
 sih_aih_reduzida_1992_1997,ident,sih_199201_199712/IDENT.CNV,sih_200308_200712/RD.DEF,X

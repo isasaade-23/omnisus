@@ -2,7 +2,7 @@ name: sih_aih_reduzida_1992_1997
 title: "SIHSUS: AIH reduzida (RD), 1992-01 a 1997-12"
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.3.0
+x-version: 1.4.0
 x-source-format: dbc
 x-evidence:
   physical_schema: >-
@@ -29,6 +29,36 @@ schema:
     type: string
   - name: espec
     type: string
+    x-decode:
+      '0': Não discriminado
+      '1': Clínica cirúrgica
+      '2': Obstetrícia
+      '3': Clínica médica
+      '4': Cuidados prolongados (Crônicos)
+      '5': Psiquiatria
+      '6': Tisiologia
+      '7': Pediatria
+      '8': Reabilitação
+      '9': Psiquiatria - hospital dia
+    x-metadata:
+      claims:
+      - target: /field/codes
+        value_sha256: e63d3888f1d08eeb1b7b169f29c1be431e0f38db8fc0ef3caa99fb68cb4efb8d
+        status: verified_in_source
+        checked_at: '2026-09-29'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF: XEspecialidad(<=99), ESPEC, 1, ESPECIAL1D.CNV; ESPECIAL1D.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF: XEspecialidad(<=99), ESPEC, 1, ESPECIAL1D.CNV; ESPECIAL1D.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF: XEspecialidad(<=99), ESPEC, 1, ESPECIAL1D.CNV; ESPECIAL1D.CNV'
+        note: Mapa do CNV.
   - name: cgc_hosp
     type: string
   - name: n_aih

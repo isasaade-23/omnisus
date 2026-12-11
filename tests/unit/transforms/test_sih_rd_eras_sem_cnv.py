@@ -12,7 +12,9 @@ packaged DEFs say, read line by line:
   D)``: exactly the lines that bind it there;
 - every member by name, or ``a N tabelas, entre elas X.CNV e Y.CNV``;
 - ``X.CNV a partir da posição N`` for each start other than 1;
-- that no member is packaged, and no member is;
+- that no member is packaged, and no member is, unless the reason says that a packaged
+  member's map is that of the other era (``O mapa do X.CNV, ..., é o de <dataset>``), and
+  that dataset binds the field to it (#306);
 - every ``aux_X`` it names: exactly the field's ``foreignKeys``;
 - ``decisão 4`` (a grouping table, no x-decode) only where a member is one of the tables
   the decision names; ``decisão 6`` (width changing inside the era) only where the census
@@ -48,6 +50,9 @@ _COUNT = re.compile(r"\ba (\d+) tabelas\b")
 _STARTS = re.compile(r"([\w-]+\.cnv) a partir da posição (\d+)", re.IGNORECASE)
 _UNPACKED = re.compile(r"\b(?:não|nenhum|nenhuma) está empacotad[oa]\b")
 _REFERENCES = re.compile(r"\baux_\w+")
+_ELSEWHERE = re.compile(
+    r"O mapa do ([\w-]+\.cnv), [^.]*, é o de (sih_aih_reduzida_\d{4}_\d{4})", re.IGNORECASE
+)
 
 
 def _vinculos() -> dict:
@@ -130,7 +135,12 @@ def test_each_reason_says_what_the_three_defs_say(dataset) -> None:
             if b.start not in (1, None)
         }
         assert {(m, int(p)) for m, p in _STARTS.findall(reason)} == starts, field
-        assert not {m.lower() for m in members} & packaged, field
+        elsewhere = {m.lower(): other for m, other in _ELSEWHERE.findall(reason)}
+        for member, other in elsewhere.items():
+            assert other in ERAS and other != dataset, field
+            bound_there = vinculos["datasets"][other]["campos"].get(field, "")
+            assert Path(bound_there).name.lower() == member, field
+        assert {m.lower() for m in members} & packaged == set(elsewhere), field
         assert len(_UNPACKED.findall(reason)) == len(re.findall("empacotad", reason)) == 1, field
         references = {fk["reference"]["resource"] for fk in fields[field].get("foreignKeys", [])}
         assert set(_REFERENCES.findall(reason)) == references, field

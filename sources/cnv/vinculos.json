@@ -596,6 +596,11 @@
       "membro": "SP2008.DEF",
       "sha256": "7744873b2324ed37cc281ad87ab51ea950b3c624733683ed36c4a5f8360f74f8"
     },
+    "sih_199201_199712/ESPECIAL1D.CNV": {
+      "fonte": "sih-tab-b433310785e0",
+      "membro": "ESPECIAL1D.CNV",
+      "sha256": "66daa447ca05796b1612a42d660d01ba7886fc3a8928e780f25490eed1b225d1"
+    },
     "sih_199201_199712/GESTAO.CNV": {
       "fonte": "sih-tab-b433310785e0",
       "membro": "GESTAO.CNV",
@@ -645,6 +650,12 @@
       "fonte": "sih-tab-b433310785e0",
       "membro": "VINCPREV.CNV",
       "sha256": "b6afc5eace583f2c122c74bdc1ab0ebdaf43a4b7d057a94d44eeb3a7c8817f29"
+    },
+    "sih_199801_200307/ESPECIAL1D.CNV": {
+      "fonte": "sih-tab-171271844c06",
+      "membro": "ESPECIAL1D.CNV",
+      "sha256": "66daa447ca05796b1612a42d660d01ba7886fc3a8928e780f25490eed1b225d1",
+      "mesmo_que": "sih_199201_199712/ESPECIAL1D.CNV"
     },
     "sih_199801_200307/GESTAO.CNV": {
       "fonte": "sih-tab-171271844c06",
@@ -698,6 +709,12 @@
       "membro": "VINCPREV.CNV",
       "sha256": "b6afc5eace583f2c122c74bdc1ab0ebdaf43a4b7d057a94d44eeb3a7c8817f29",
       "mesmo_que": "sih_199201_199712/VINCPREV.CNV"
+    },
+    "sih_200308_200712/ESPECIAL1D.CNV": {
+      "fonte": "sih-tab-80582969071f",
+      "membro": "ESPECIAL1D.CNV",
+      "sha256": "66daa447ca05796b1612a42d660d01ba7886fc3a8928e780f25490eed1b225d1",
+      "mesmo_que": "sih_199201_199712/ESPECIAL1D.CNV"
     },
     "sih_200308_200712/GESTAO.CNV": {
       "fonte": "sih-tab-80582969071f",
@@ -2093,6 +2110,7 @@
         "sih_200308_200712/RD.DEF"
       ],
       "campos": {
+        "espec": "sih_199201_199712/ESPECIAL1D.CNV",
         "ident": "sih_199201_199712/IDENT.CNV",
         "morte": "sih_199201_199712/MORTES.CNV",
         "natureza": "sih_199201_199712/NATUREZA.CNV",
@@ -2109,7 +2127,6 @@
         "dias_perm": "O RD.DEF de sih_199201_199712 (linha 243), de sih_199801_200307 (linha 245) e de sih_200308_200712 (linha 244) liga DIAS_PERM a PERM.CNV (PERM.CNV a partir da posição 2); não está empacotado. Issue 12.",
         "dt_inter": "O RD.DEF de sih_199201_199712 (linhas 235-238), de sih_199801_200307 (linhas 186 e 237-240) e de sih_200308_200712 (linhas 185 e 236-239) liga DT_INTER a ANO.CNV, ANOMESC.CNV e MESES.CNV (ANO.CNV a partir da posição 3, ANOMESC.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
         "dt_saida": "O RD.DEF de sih_199201_199712 (linhas 239-242), de sih_199801_200307 (linhas 241-244) e de sih_200308_200712 (linhas 240-243) liga DT_SAIDA a ANO.CNV e MESES.CNV (ANO.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
-        "espec": "O RD.DEF de sih_199201_199712 (linhas 226-227), de sih_199801_200307 (linhas 228-229) e de sih_200308_200712 (linhas 227-228) liga ESPEC a ESPECIAL.CNV e ESPECIAL1D.CNV; nenhum está empacotado. Empacotar ESPECIAL.CNV e ESPECIAL1D.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
         "mes_cmpt": "O RD.DEF de sih_199201_199712 (linha 181), de sih_199801_200307 (linha 182) e de sih_200308_200712 (linha 181) liga MES_CMPT a MESES.CNV; não está empacotado. Issue 12.",
         "munic_mov": "O RD.DEF de sih_199201_199712 (linhas 31-48), de sih_199801_200307 (linhas 31-48) e de sih_200308_200712 (linhas 31-48) liga MUNIC_MOV a 17 tabelas, entre elas UF.CNV e REGIAO.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_municipios.",
         "munic_res": "O RD.DEF de sih_199201_199712 (linhas 197-214), de sih_199801_200307 (linhas 199-216) e de sih_200308_200712 (linhas 198-215) liga MUNIC_RES a 17 tabelas, entre elas UF.CNV e REGIAO.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_municipios.",
@@ -2153,7 +2170,7 @@
         "dias_perm": "O RD.DEF de sih_199201_199712 (linha 243), de sih_199801_200307 (linha 245) e de sih_200308_200712 (linha 244) liga DIAS_PERM a PERM.CNV (PERM.CNV a partir da posição 2); não está empacotado. Issue 12.",
         "dt_inter": "O RD.DEF de sih_199201_199712 (linhas 235-238), de sih_199801_200307 (linhas 186 e 237-240) e de sih_200308_200712 (linhas 185 e 236-239) liga DT_INTER a ANO.CNV, ANOMESC.CNV e MESES.CNV (ANO.CNV a partir da posição 3, ANOMESC.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
         "dt_saida": "O RD.DEF de sih_199201_199712 (linhas 239-242), de sih_199801_200307 (linhas 241-244) e de sih_200308_200712 (linhas 240-243) liga DT_SAIDA a ANO.CNV e MESES.CNV (ANO.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
-        "espec": "O RD.DEF de sih_199201_199712 (linhas 226-227), de sih_199801_200307 (linhas 228-229) e de sih_200308_200712 (linhas 227-228) liga ESPEC a ESPECIAL.CNV e ESPECIAL1D.CNV; nenhum está empacotado. A largura do campo muda dentro da era (evidence/2026-10-01-rd-1992-2007-layouts/census.csv): se um mapa pode unir chaves de larguras diferentes é a decisão 6 da issue 12, em aberto.",
+        "espec": "O RD.DEF de sih_199201_199712 (linhas 226-227), de sih_199801_200307 (linhas 228-229) e de sih_200308_200712 (linhas 227-228) liga ESPEC a ESPECIAL.CNV e ESPECIAL1D.CNV; ESPECIAL.CNV não está empacotado. O mapa do ESPECIAL1D.CNV, de um caractere, é o de sih_aih_reduzida_1992_1997. A largura do campo muda dentro da era (evidence/2026-10-01-rd-1992-2007-layouts/census.csv): se um mapa pode unir chaves de larguras diferentes é a decisão 6 da issue 12, em aberto.",
         "gestor_cod": "O RD.DEF de sih_199201_199712 (linha 547), de sih_199801_200307 (linha 549) e de sih_200308_200712 (linha 548) liga GESTOR_COD a AUTORIZ.CNV; não está empacotado. A largura do campo muda dentro da era (evidence/2026-10-01-rd-1992-2007-layouts/census.csv): se um mapa pode unir chaves de larguras diferentes é a decisão 6 da issue 12, em aberto.",
         "gestrisco": "O RD.DEF de sih_199201_199712 (linha 545), de sih_199801_200307 (linha 547) e de sih_200308_200712 (linha 546) liga GESTRISCO a SIMNAO.CNV; não está empacotado. Issue 12.",
         "ind_vdrl": "O RD.DEF de sih_199201_199712 (linha 271), de sih_199801_200307 (linha 273) e de sih_200308_200712 (linha 272) liga IND_VDRL a SIMNAO.CNV; não está empacotado. Issue 12.",

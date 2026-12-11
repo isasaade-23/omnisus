@@ -28,8 +28,8 @@ What it shows:
 - No member has the DOS end-of-file byte `0x1A` that the issue's first comment
   suspected in other CNVs.
 
-**What is packaged.** Only `MARCAUTI.CNV`, as
-`src/omnisus/data/dicionarios/sources/cnv/sih_199201_199712/MARCAUTI.CNV`, with
+**What is packaged.** First `MARCAUTI.CNV`, as
+`sources/cnv/sih_199201_199712/MARCAUTI.CNV`, with
 `mesmo_que` entries for the two other packages in `vinculos.json`: it is the one member
 of the list whose field can take its map now. `MARCA_UTI` is C2 in every file of the
 census from 1998-01 to 2007-12 (`evidence/2026-10-01-rd-1992-2007-layouts/census.csv`),
@@ -37,8 +37,16 @@ the CNV compares 2 characters, and every value of the two RR fixtures of the era
 `01`, `06`, `07`) has a line. `tests/unit/transforms/test_sih_rd_eras_marca_uti.py`
 reads this file, the packaged member and the fixtures.
 
+`ESPECIAL1D.CNV` followed (#306), as
+`sources/cnv/sih_199201_199712/ESPECIAL1D.CNV`, also with
+`mesmo_que` entries: `ESPEC` is C1 in every file of 1992-01 to 1997-12, so the map of
+`sih_aih_reduzida_1992_1997.espec` has one width, and every value of the four RR fixtures
+of that era (`1`, `2`, `3`, `6`, `7`) has a line.
+`tests/unit/transforms/test_sih_rd_eras_espec.py` reads this file, the packaged member and
+the fixtures.
+
 The others stay out until their field can use them: `CARINT`/`CARINT1D`, `ESPECIAL`/
 `ESPECIAL1D` (1998-2007) and `AUTORIZ` wait on decision 6 (the field changes width
 inside the era); `COBRANCA.CNV` compares 1 character and the field is C2; the choice
-between `COBRANCA`, `COBRDET` and `COBRDETS` is not made; `IDADEBAS.CNV` and `ESPECIAL1D`
-for 1992-1997 were not checked against the fields here. The reasons are in `sem_cnv`.
+between `COBRANCA`, `COBRDET` and `COBRDETS` is not made; `IDADEBAS.CNV` was not checked against
+the field here. The reasons are in `sem_cnv`.
