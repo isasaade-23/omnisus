@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.5.4 — 2026-12-13
 
 ### Dictionaries
 
