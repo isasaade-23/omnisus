@@ -195,8 +195,8 @@ def test_declared_references_resolve_on_real_fixtures(con, dbc_fixture, dataset,
         if field not in frame.columns:  # declared for other years of the layout
             continue
         join = sus.reference_join_sql(dataset, field, alias="d")
-        joined = con.execute(f"SELECT count(*) FROM d {join}").fetchone()
-        assert joined == (frame.height,), f"{dataset}.{field} multiplies rows"
+        joined = con.execute(f"SELECT count(*) FROM d {join}").fetchall()
+        assert joined == [(frame.height,)], f"{dataset}.{field} multiplies rows"
         ref = f"ref_{field}"
         key = next(fk for fk in (load_dicionario(dataset).field_def(field) or {})["foreignKeys"])
         found += [
@@ -227,7 +227,7 @@ def test_a_declared_reference_fits_the_published_field(
             continue
         fk = next(iter((load_dicionario(dataset).field_def(field) or {})["foreignKeys"]))
         table, key = fk["reference"]["resource"], fk["reference"]["fields"]
-        (shortest,) = con.execute(f'SELECT min(length("{key}")) FROM lake.{table}').fetchone()
+        ((shortest,),) = con.execute(f'SELECT min(length("{key}")) FROM lake.{table}').fetchall()
         if widths[field] < shortest:
             narrow.append((field, widths[field], f"{table}.{key}", shortest))
     assert narrow == []
@@ -526,10 +526,10 @@ def _filled_and_resolved(con, frame, dataset, fields):
     for field in fields:
         assert field in frame.columns, f"{field} missing from the fixture"
         join = sus.reference_join_sql(dataset, field, alias="d")
-        counted[field] = con.execute(
+        (counted[field],) = con.execute(
             f"SELECT count(*) FILTER (WHERE d.\"{field}\" <> ''), count(ref_{field}.codigo) "
             f"FROM d {join}"
-        ).fetchone()
+        ).fetchall()
     con.unregister("d")
     return counted
 
@@ -549,7 +549,7 @@ def test_occupation_joins_cbo2002_from_2006_only(con, dbc_fixture):
     con.register("d", frame_2005.to_arrow())
     assert con.execute(
         f"SELECT count(ref_ocup.codigo) FROM d {join} WHERE d.ocup <> ''"
-    ).fetchone() == (0,)
+    ).fetchall() == [(0,)]
     con.unregister("d")
 
 
@@ -569,7 +569,7 @@ def test_mother_occupation_joins_cbo2002_from_2006_only(con, dbc_fixture):
     con.register("d", frame.with_columns(pl.lit(2005).alias("ano")).to_arrow())
     assert con.execute(
         f"SELECT count(ref_ocupmae.codigo) FROM d {join} WHERE d.ocupmae <> ''"
-    ).fetchone() == (0,)
+    ).fetchall() == [(0,)]
     con.unregister("d")
 
 
@@ -635,9 +635,9 @@ def test_procedures_join_the_sigtap_of_the_month_of_admission(con, dbc_fixture, 
         assert sorted(rows.fetchall()) == sorted((m, m) for m in frame["dt_inter"].str.slice(0, 6))
         _load_sigtap(con, ["202503"])
         resolved = f"SELECT count({ref}.co_procedimento) FROM d {join}"
-        assert con.execute(resolved).fetchone() == (0,)
+        assert con.execute(resolved).fetchall() == [(0,)]
         _load_sigtap(con, ["202502"])
-        assert con.execute(resolved).fetchone() == (21,)
+        assert con.execute(resolved).fetchall() == [(21,)]
     finally:
         con.execute("DROP TABLE IF EXISTS lake.aux_sigtap_procedimentos")
         con.unregister("d")

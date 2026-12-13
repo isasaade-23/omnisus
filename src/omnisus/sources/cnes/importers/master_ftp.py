@@ -229,10 +229,10 @@ def _publish_file(lake: Lake, competencia: str, source: SourceFile) -> None:
     file instead of repeating it; ``rows`` counts the table's rows from the file.
     """
     con = lake.connect()
-    counted = con.execute(
+    ((counted,),) = con.execute(
         f"SELECT count(*) FROM {lake.alias}.cnes_master WHERE sha256 = ?", [source.sha256]
-    ).fetchone()
-    rows = int(counted[0]) if counted else 0
+    ).fetchall()
+    rows = int(counted)
     if not rows:
         return
     if MANIFEST in lake.tables():

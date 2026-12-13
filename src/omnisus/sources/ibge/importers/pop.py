@@ -77,16 +77,16 @@ async def import_pop_year(*, year: int, lake: Lake, product: str) -> ImportResul
             "SELECT table_type FROM information_schema.tables "
             "WHERE table_catalog = ? AND table_schema = ? AND table_name = ?",
             [lake.alias, "main", "ibge_populacao"],
-        ).fetchone()
+        ).fetchall()
         if existing:
-            if existing[0] != "VIEW":
+            if existing[0][0] != "VIEW":
                 raise ValueError("legacy ibge_populacao table exists; explicit migration required")
             view = con.execute(
                 "SELECT sql FROM duckdb_views() WHERE database_name = ? "
                 "AND schema_name = ? AND view_name = ?",
                 [lake.alias, "main", "ibge_populacao"],
-            ).fetchone()
-            if not view or _VIEW_ERROR not in view[0]:
+            ).fetchall()
+            if not view or _VIEW_ERROR not in view[0][0]:
                 raise ValueError(
                     "unrecognized ibge_populacao view exists; explicit migration required"
                 )

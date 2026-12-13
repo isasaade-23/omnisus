@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = [
 #     "marimo>=0.25.1,<0.26",
-#     "omnisus==0.5.3",
+#     "omnisus==0.5.4",
 #     "polars>=1.44.2,<2.0",
 # ]
 # ///
@@ -157,7 +157,9 @@ def _(mo):
 def _(ANO, importadas, sus, pl):
     with sus.LakeReader() as _lake:
         populacao = (
-            _lake.connect().execute("SELECT * FROM lake.ibge_populacao WHERE ano = ?", [ANO]).pl()
+            _lake.connect()
+            .sql("SELECT * FROM lake.ibge_populacao WHERE ano = ?", params=[ANO])
+            .pl()
         )
     {
         "edicoes_importadas_agora": len(importadas),

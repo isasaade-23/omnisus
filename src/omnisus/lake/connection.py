@@ -74,8 +74,8 @@ def storage_mismatch(
     folder matches. A path in object storage is compared as text without its final
     slash, which DuckLake appends, so it never matches a local path.
     """
-    row = con.execute("SELECT data_path FROM ducklake_settings(?)", [alias]).fetchone()
-    recorded = None if row is None else row[0]
+    rows = con.execute("SELECT data_path FROM ducklake_settings(?)", [alias]).fetchall()
+    recorded = rows[0][0] if rows else None
     if recorded is None:
         return None
     if not _is_object_storage(recorded) and not _is_object_storage(storage_root):

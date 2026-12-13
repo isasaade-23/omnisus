@@ -19,7 +19,7 @@ def run_maintenance(
     if operation == "compact":
         if table is None:
             raise ValueError("compact requires a table")
-        cursor = con.execute("CALL ducklake_merge_adjacent_files(?, ?)", [alias, table])
+        result = con.sql("CALL ducklake_merge_adjacent_files(?, ?)", params=[alias, table])
     else:
         functions = {
             "expire": "ducklake_expire_snapshots",
@@ -31,7 +31,7 @@ def run_maintenance(
         # The extension binds named arguments before execution; constants are
         # rendered from validated datetime/bool values, never raw user SQL.
         cutoff = quote_literal(older_than.astimezone(UTC).isoformat())
-        cursor = con.execute(
+        result = con.sql(
             f"CALL {function}({quote_literal(alias)}, older_than => TIMESTAMPTZ {cutoff}, dry_run => {str(bool(dry_run)).lower()})"
         )
-    return cursor.to_arrow_table().to_pylist()
+    return result.to_arrow_table().to_pylist()

@@ -189,5 +189,5 @@ def test_legacy_manifest_url_migration_and_two_publications_in_one_transaction(t
                     parser_version="v1",
                     source_uri="ftp://example/source.dbc",
                 )
-        assert lake.connect().execute("SELECT count(*) FROM lake.t").fetchone()[0] == 2
+        assert lake.connect().execute("SELECT count(*) FROM lake.t").fetchall() == [(2,)]
         assert [p["source_uri"] for p in lake.publications()] == ["ftp://example/source.dbc"] * 2

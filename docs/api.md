@@ -163,7 +163,7 @@ import omnisus as sus
 
 with sus.LakeReader() as reader:
     latest = reader.snapshots()[-1]["snapshot_id"]
-    rows = reader.connect().execute("SELECT count(*) FROM lake.sim_obitos").fetchone()
+    rows = reader.connect().sql("SELECT count(*) FROM lake.sim_obitos").fetchall()
 
 with sus.LakeReader(snapshot_id=latest) as reader:
     ...  # every statement here sees exactly that snapshot

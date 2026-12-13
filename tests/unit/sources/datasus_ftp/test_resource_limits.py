@@ -67,10 +67,9 @@ def test_managed_runner_skip_and_replace(monkeypatch, tmp_path, dbc_fixture):
     third = import_dataset("sim_obitos", policy="replace", **kw)
     assert len(first.ok) == 1 and len(second.skipped) == 1 and len(third.ok) == 1
     with Lake.local(target) as lake:
-        assert (
-            lake.connect().execute("SELECT count(*) FROM lake.sim_obitos").fetchone()[0]
-            == first.rows
-        )
+        assert lake.connect().execute("SELECT count(*) FROM lake.sim_obitos").fetchall() == [
+            (first.rows,)
+        ]
         assert lake.publications(run_id=first.run_id)
 
 

@@ -188,13 +188,13 @@ def _delete_master_codes(lake: Lake, codes: set[str]) -> int:
     con = lake.connect()
     con.register("_cnes_master_drop", pa.table({"cnes": sorted(codes)}))
     try:
-        row = con.execute(
+        ((deleted,),) = con.execute(
             f"DELETE FROM {lake.alias}.cnes_master "
             "WHERE cnes IN (SELECT cnes FROM _cnes_master_drop)"
-        ).fetchone()
+        ).fetchall()
     finally:
         con.unregister("_cnes_master_drop")
-    return int(row[0]) if row else 0
+    return int(deleted)
 
 
 def _delete_cpf_names(lake: Lake) -> int:

@@ -125,10 +125,10 @@ class Lake(Session):
         return self._in_transaction
 
     def _read_snapshot(self) -> int | None:
-        row = self._con.execute(
+        rows = self._con.execute(
             "SELECT id FROM ducklake_last_committed_snapshot(?)", [self._alias]
-        ).fetchone()
-        return None if row is None or row[0] is None else int(row[0])
+        ).fetchall()
+        return None if not rows or rows[0][0] is None else int(rows[0][0])
 
     @contextlib.contextmanager
     def transaction(self) -> Iterator[TransactionReceipt]:
@@ -406,7 +406,7 @@ class Lake(Session):
         conflict = self._con.execute(
             latest_cte
             + "SELECT cnes FROM checked WHERE variants > 1 OR yyyymm_max IS NULL LIMIT 1"
-        ).fetchone()
+        ).fetchall()
         if conflict:
             raise ValueError(
                 "ambiguous or conflicting latest CNES rows; reconcile source versions before refreshing"
@@ -585,11 +585,11 @@ class Lake(Session):
                 return self.ingest_parquet(table, staging, partition_by=partition_by)
         start = time.monotonic()
         self._ensure_table(table, str(staging), partition_by)
-        inserted = self._con.execute(
+        ((inserted,),) = self._con.execute(
             f"INSERT INTO {qualified(self._alias, table)} BY NAME SELECT * FROM read_parquet({quote_literal(str(staging))})"
-        ).fetchone()
+        ).fetchall()
         result = ImportResult(
-            rows=0 if inserted is None else int(inserted[0]),
+            rows=int(inserted),
             bytes_written=staging.stat().st_size,
             duration_seconds=time.monotonic() - start,
         )
