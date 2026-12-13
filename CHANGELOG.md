@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Notebooks
+
+- `notebooks/tuberculose_colab.ipynb`: a didactic Colab notebook, in Portuguese, that
+  follows tuberculosis through `sinan_tuberculose`, `sim_obitos` (by `causabas`) and
+  `sih_aih_reduzida` (by `diag_princ`), with the lake on Google Drive in the folder
+  `colab.ipynb` and `explorar_colab.ipynb` use. The codes are the block whose
+  `bloco_descricao` is "Tuberculose" in the packaged `aux_cid10` (A15-A19); the notebook
+  labels the SINAN fields, uses the harmonised categories of the SIM when the source is
+  validated, computes deaths per 100,000 with the 2022 census and cites every file.
+  `tests/unit/notebooks/test_tuberculose_colab.py` runs it offline on the fixtures
+  `sinan_tuberculose_br_2020_excerpt`, `sim_rr_2022_mini` and `sih_rr_2024_01_mini`,
+  the default cut, except the IBGE import. `notebooks/README.md` and
+  `docs/pesquisa/index.md` link it.
+- `tests/support/fake_datasus.py`: `serve_many` serves several datasets in one test.
+
 ## v0.5.4 — 2026-12-13
 
 ### Dictionaries

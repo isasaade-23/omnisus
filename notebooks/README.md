@@ -41,6 +41,12 @@ e o censo 2022 do IBGE, do download à taxa por 100 mil habitantes e à citaçã
 faz no Colab o que `explorar.py` faz no computador, com o lake no seu Google Drive:
 importa escopos, mostra as linhas de um recorte com rótulos, o perfil de uma coluna e a
 citação.
+O [notebook de tuberculose do Colab](tuberculose_colab.ipynb)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/raphaelfh/omnisus/blob/main/notebooks/tuberculose_colab.ipynb)
+é um roteiro didático com o mesmo lake no Google Drive: tira os códigos de tuberculose da
+CID-10 do pacote e conta as notificações do SINAN, os óbitos do SIM pela causa básica e as
+AIH do SIH pelo diagnóstico principal, com rótulos, uma taxa por 100 mil habitantes e a
+citação.
 
 ## Como abrir
 

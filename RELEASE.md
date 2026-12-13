@@ -63,7 +63,7 @@ The version rises slowly, one patch at a time.
 ### Procedure
 
 The version has one home, `src/omnisus/_version.py`. Update the changelog and
-lockfile with it, and the `omnisus[colab]==<version>` pin that `notebooks/colab.ipynb` installs, the
+lockfile with it, and the `omnisus[colab]==<version>` pin that each Colab notebook (`notebooks/*.ipynb`) installs, the
 `omnisus==<version>` pin of the PEP 723 header of every notebook (tests check both). The docs
 site reads the version at build time and is deployed only by a `v*` tag
 (`docs.yml`), so it describes the release on PyPI; the `github-pages`
