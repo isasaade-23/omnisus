@@ -248,6 +248,9 @@ def decode_coverage(dataset: str, relation: duckdb.DuckDBPyRelation) -> list[Unc
             "coverage",
             f"SELECT CAST({column} AS VARCHAR), count(*) FROM coverage "
             f"WHERE {column} IS NOT NULL GROUP BY 1 ORDER BY 1",
-        ).fetchall()
-        uncovered += [Uncovered(field["name"], v, n) for v, n in counts if v not in keys]
+        )
+        assert counts is not None  # a SELECT gives a relation; duckdb types query() as optional
+        uncovered += [
+            Uncovered(field["name"], v, n) for v, n in counts.fetchall() if v not in keys
+        ]
     return uncovered

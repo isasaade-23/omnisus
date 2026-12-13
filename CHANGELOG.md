@@ -152,6 +152,25 @@
   (`sim_obitos` 2.19.1, its three subsets 1.14.1 and `sim_obitos_fetais` 1.6.1 change
   only that identifier).
 
+### Packaging
+
+- **Breaking:** `omnisus` requires `duckdb>=2.0.1,<3.0` (it was `>=1.5.5,<2.0`). With
+  DuckDB 1.5, DuckLake on Windows reads a remote `data_path` with backslashes when the
+  catalog is attached without `DATA_PATH` (duckdb/ducklake#1032); the DuckLake that DuckDB
+  2.0 ships fixes it (#319). What a user of 0.5.3 must do:
+  - Your SQL on `connect()` follows the DuckDB 2.0 Python API. A connection has no
+    `.pl()`: write `con.sql(query, params=[...]).pl()` where you wrote
+    `con.execute(query, [...]).pl()`. A result of `execute()` read with `fetchone()` keeps
+    the connection busy until it is read to its end, and a library call on the same
+    connection then raises `ResourceInUseException`: read with `fetchall()`, as the
+    library and the docs now do.
+  - A lake you already have needs nothing. Measured on a lake that omnisus built with
+    DuckDB 1.5.6 (SQLite catalog): DuckDB 2.0.1 reads it and writes to it without changing
+    its format (DuckLake 1.0), the snapshots, `sus.cite` and the publications read the same,
+    and a computer still on omnisus 0.5.3 keeps reading and writing it.
+  - A lake that omnisus creates from now on has the DuckLake 1.1 format, which
+    omnisus 0.5.3 does not open: upgrade every computer that uses that lake.
+
 ## v0.5.3 — 2026-12-06
 
 ### omnisus-dbf 0.2.2

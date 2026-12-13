@@ -53,5 +53,7 @@ def test_late_native_parse_error_preserves_prior_publication(monkeypatch, tmp_pa
         monkeypatch.setattr("omnisus.sources.datasus_ftp.dbc.decompress_bytes", lambda _: broken)
         with pytest.raises(ValueError):
             ingest_raw(dataset, scope, listed(dataset, scope, b"changed"), lake, policy="replace")
-        assert lake.connect().execute("SELECT count(*) FROM lake.sim_obitos").fetchone() == (3311,)
+        assert lake.connect().execute("SELECT count(*) FROM lake.sim_obitos").fetchall() == [
+            (3311,)
+        ]
         assert lake.publications() == before

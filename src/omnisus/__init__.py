@@ -392,7 +392,7 @@ def _read_with_harmonised(
             f", {column.expression} AS {quote_identifier(column.name)}"
             for column in projection.columns
         )
-        rows = con.execute(f"SELECT *{derived} FROM {table} WHERE {where}", args).pl()
+        rows = con.sql(f"SELECT *{derived} FROM {table} WHERE {where}", params=args).pl()
     present = {source.scope for source in sources}
     missing = [scope for scope in scopes if scope not in present]
     left_out = [u for u in projection.unavailable if u.reason != "unsupported_dataset"]

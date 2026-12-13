@@ -629,9 +629,9 @@ def _(colunas, con, filtros, linhas, mo, projecoes, todas):
     for _base, (_onde, _parametros) in filtros.items():
         _selecao = ", ".join(f'"{c}"' for c in colunas.value[_base]) or "NULL AS sem_colunas"
         _categorias = "".join(f', {c.expression} AS "{c.name}"' for c in projecoes[_base].columns)
-        brutas[_base] = con.execute(
+        brutas[_base] = con.sql(
             f'SELECT {_selecao}{_categorias} FROM lake."{_base}" WHERE {_onde}{_limite}',
-            _parametros,
+            params=_parametros,
         ).pl()
     return (brutas,)
 
@@ -793,12 +793,12 @@ def _(base_perfil, coluna_perfil, con, filtros, sus):
     _onde, _parametros = filtros[base_perfil.value]
     perfil = sus.label(
         base_perfil.value,
-        con.execute(
+        con.sql(
             f'SELECT "{coluna_perfil.value}", count(*) AS registros, '
             "round(100 * count(*) / sum(count(*)) OVER (), 2) AS pct "
             f'FROM lake."{base_perfil.value}" WHERE {_onde} '
             "GROUP BY ALL ORDER BY registros DESC LIMIT 1000",
-            _parametros,
+            params=_parametros,
         ).pl(),
     )
     perfil

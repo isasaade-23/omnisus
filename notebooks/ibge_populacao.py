@@ -157,7 +157,9 @@ def _(mo):
 def _(ANO, importadas, sus, pl):
     with sus.LakeReader() as _lake:
         populacao = (
-            _lake.connect().execute("SELECT * FROM lake.ibge_populacao WHERE ano = ?", [ANO]).pl()
+            _lake.connect()
+            .sql("SELECT * FROM lake.ibge_populacao WHERE ano = ?", params=[ANO])
+            .pl()
         )
     {
         "edicoes_importadas_agora": len(importadas),

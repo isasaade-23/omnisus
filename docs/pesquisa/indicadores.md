@@ -153,7 +153,7 @@ alvo = "ducklake:./data/raw/omnisus.ducklake"  # o padrão de Lake.local() e loa
 with sus.LakeReader(alvo) as leitor:
     snapshot_id = leitor.snapshots()[-1]["snapshot_id"]
 with sus.LakeReader(alvo, snapshot_id=snapshot_id) as leitor:
-    taxa = leitor.connect().execute(sql, [2022, 2022, "14"]).pl()
+    taxa = leitor.connect().sql(sql, params=[2022, 2022, "14"]).pl()
 ```
 
 ### Cuidados

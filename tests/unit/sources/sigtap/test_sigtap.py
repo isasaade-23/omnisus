@@ -72,12 +72,12 @@ def test_import_publishes_once_then_reports_unchanged(tmp_path, monkeypatch):
     with Lake.local(target) as lake:
         first = sigtap.import_sigtap([(2008, 1), (1999, 1)], lake=lake)
         again = sigtap.import_sigtap([(2008, 1)], lake=lake)
-        rows = (
+        (rows,) = (
             lake.connect()
             .execute(
                 "SELECT count(*), min(_source_ano), min(_source_mes) FROM lake.aux_sigtap_procedimentos"
             )
-            .fetchone()
+            .fetchall()
         )
         publications = [p for p in lake.publications() if p["dataset"] == sigtap.TABLE]
         citation = cite(lake, dataset=sigtap.TABLE)

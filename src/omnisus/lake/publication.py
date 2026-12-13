@@ -190,7 +190,7 @@ def _ensure_manifest(lake: "Lake") -> str:
 def _select(session: "Session", sql: str, args: list[object]) -> list[dict] | None:
     """The rows, or ``None`` when a table the query reads does not exist at that snapshot."""
     try:
-        return session.connect().execute(sql, args).to_arrow_table().to_pylist()
+        return session.connect().sql(sql, params=args).to_arrow_table().to_pylist()
     except duckdb.CatalogException:
         return None
 
@@ -326,11 +326,10 @@ def unchanged_since_listing(
     if [tuple(row) for row in recorded] != [tuple(file) for file in listed]:
         return False
     predicate, args = _predicate(fields)
-    existing = con.execute(
+    ((existing,),) = con.execute(
         f"SELECT count(*) FROM {qualified(lake.alias, table)} WHERE {predicate}", args
-    ).fetchone()
-    assert existing is not None
-    return existing[0] == rows
+    ).fetchall()
+    return existing == rows
 
 
 def publish_scope(
@@ -381,12 +380,10 @@ def publish_scope(
     if not fields.keys() <= columns.keys():
         raise ValueError("staging is missing source scope columns")
     predicate, args = _predicate(fields)
-    counts = con.execute(
+    ((total, matching),) = con.execute(
         f"SELECT count(*), count(*) FILTER (WHERE {predicate}) FROM read_parquet({quote_literal(str(staging))})",
         args,
-    ).fetchone()
-    assert counts is not None
-    total, matching = counts
+    ).fetchall()
     if total == 0 or matching != total:
         raise ValueError("empty or inconsistent source scope; previous data preserved")
     scope_json = json.dumps(fields, sort_keys=True, separators=(",", ":"))
@@ -396,11 +393,9 @@ def publish_scope(
         national_table = "_source_ano" in lake._table_columns(table)
         if national_table != (scope.uf is None):
             raise ValueError("incompatible national/state publication scope")
-        existing_row = con.execute(
+        ((existing,),) = con.execute(
             f"SELECT count(*) FROM {qualified(lake.alias, table)} WHERE {predicate}", args
-        ).fetchone()
-        assert existing_row is not None
-        existing = existing_row[0]
+        ).fetchall()
     manifest = _ensure_manifest(lake)
     previous = con.execute(
         f"SELECT source_sha256, parser_version, rows, managed FROM {manifest} WHERE dataset=? AND scope_json=? AND active",
@@ -543,8 +538,7 @@ def delete_scope(lake: "Lake", table: str, scope: ScopeKey) -> DeletionResult:
     fields = scope_fields(scope)
     predicate, args = _predicate(fields)
     data = qualified(lake.alias, table)
-    counted = con.execute(f"SELECT count(*) FROM {data} WHERE {predicate}", args).fetchone()
-    assert counted is not None
+    ((counted,),) = con.execute(f"SELECT count(*) FROM {data} WHERE {predicate}", args).fetchall()
     con.execute(f"DELETE FROM {data} WHERE {predicate}", args)
     retired = 0
     if MANIFEST in lake.tables():
@@ -563,7 +557,7 @@ def delete_scope(lake: "Lake", table: str, scope: ScopeKey) -> DeletionResult:
                 f"UPDATE {manifest} SET active = false WHERE publication_id = ?", [publication_id]
             )
         retired = len(within)
-    return DeletionResult(rows_deleted=int(counted[0]), publications_retired=retired)
+    return DeletionResult(rows_deleted=int(counted), publications_retired=retired)
 
 
 def _contains(dimensions: object, fields: Mapping[str, object]) -> bool:
@@ -606,7 +600,7 @@ def attempts(session: "Session", *, run_id: str | None = None) -> list[dict]:
         params.append(run_id)
     return (
         session.connect()
-        .execute(sql + " ORDER BY recorded_at, input_index", params)
+        .sql(sql + " ORDER BY recorded_at, input_index", params=params)
         .to_arrow_table()
         .to_pylist()
     )
