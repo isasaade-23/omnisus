@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import datetime
 
 import pytest
@@ -30,9 +30,37 @@ def serve(
     A scope missing from ``payloads`` is not listed. ``modified`` is every file's
     server time (default: :func:`fixture_entry`'s). Returns the fetched paths.
     """
-    d = resolve(dataset)
-    directory = d.directories()[release]
     content: dict[str, bytes] = {}
+    sources = _listing(resolve(dataset), payloads, release, modified, content)
+    return _patch(monkeypatch, lambda d: sources, content)
+
+
+def serve_many(
+    monkeypatch: pytest.MonkeyPatch,
+    served: Sequence[tuple[str, Mapping[ScopeKey, bytes], Release]],
+) -> list[str]:
+    """Serve several datasets at once: ``(dataset, payloads, release)`` each.
+
+    Each dataset lists only its own payloads, so a notebook that loads three bases
+    in one run sees each file under its own server name. Returns the fetched paths.
+    """
+    content: dict[str, bytes] = {}
+    by_name = {
+        name: _listing(resolve(name), payloads, release, None, content)
+        for name, payloads, release in served
+    }
+    return _patch(monkeypatch, lambda d: by_name[d.name], content)
+
+
+def _listing(
+    d: Dataset,
+    payloads: Mapping[ScopeKey, bytes | Sequence[bytes]],
+    release: Release,
+    modified: datetime | None,
+    content: dict[str, bytes],
+) -> dict[ScopeKey, ResolvedSource]:
+    """The listing of ``payloads`` in ``d``'s ``release`` directory; bytes go to ``content``."""
+    directory = d.directories()[release]
     sources: dict[ScopeKey, ResolvedSource] = {}
     for scope, value in payloads.items():
         parts = [value] if isinstance(value, (bytes, bytearray)) else list(value)
@@ -43,6 +71,14 @@ def serve(
             content[entry.path] = raw
             entries.append(entry)
         sources[scope] = ResolvedSource(release=release, files=tuple(entries))
+    return sources
+
+
+def _patch(
+    monkeypatch: pytest.MonkeyPatch,
+    listing: Callable[[Dataset], dict[ScopeKey, ResolvedSource]],
+    content: Mapping[str, bytes],
+) -> list[str]:
     fetched: list[str] = []
 
     async def fetch(entry: FtpEntry, **_kw: object) -> bytes:
@@ -50,7 +86,7 @@ def serve(
         return content[entry.path]
 
     monkeypatch.setattr(
-        "omnisus.sources.datasus_ftp._runner.list_sources", lambda d, **_kw: sources
+        "omnisus.sources.datasus_ftp._runner.list_sources", lambda d, **_kw: listing(d)
     )
     monkeypatch.setattr("omnisus.sources.datasus_ftp._runner.fetch_dbc_bytes", fetch)
     return fetched

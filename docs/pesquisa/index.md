@@ -168,6 +168,12 @@ Google Drive, o notebook
 [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/raphaelfh/omnisus/blob/main/notebooks/explorar_colab.ipynb)
 faz o mesmo no Colab: importa, mostra as linhas de um recorte, o perfil de uma coluna e
 a citação.
+Com o mesmo lake no Drive,
+[tuberculose_colab.ipynb](https://github.com/raphaelfh/omnisus/blob/main/notebooks/tuberculose_colab.ipynb)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/raphaelfh/omnisus/blob/main/notebooks/tuberculose_colab.ipynb)
+é um roteiro didático da tuberculose no SINAN, no SIM e no SIH: os códigos saem da CID-10
+do pacote, e cada sistema é contado com a sua unidade (notificação, declaração de óbito,
+AIH), sem somar uma com a outra.
 
 ## Cuidados gerais
 
