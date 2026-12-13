@@ -215,3 +215,13 @@ def test_medico_publishes_names_in_dofet14() -> None:
     (issue,) = [i for i in _column("medico")["issues"] if i["id"] == "nome-de-pessoa"]
     assert issue["status"] == "open"
     assert "31.403" in issue["description"] and "DOFET14" in issue["description"]
+
+
+@pytest.mark.parametrize("name", OUTSIDE)
+def test_the_issue_does_not_say_sim_obitos_lacks_a_column_it_declares(name: str) -> None:
+    """#322 declared the registry columns in sim_obitos; a DOFET issue that still says
+    sim_obitos does not declare one is false."""
+    declared = {f["field"]["name"] for f in sus.describe_dataset("sim_obitos")["fields"]}
+    (issue,) = [i for i in _column(name)["issues"] if i["id"] == "fora-da-estrutura-do-sim"]
+    if name in declared:
+        assert "sim_obitos não declara a coluna" not in issue["description"]

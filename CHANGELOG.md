@@ -4,6 +4,9 @@
 
 ### Dictionaries
 
+- `sim_obitos_fetais` 1.6.3: the resolved issue `fora-da-estrutura-do-sim` of `codcart`,
+  `codmuncart`, `numregcart`, `dtregcart` and `dtrecorig` no longer says `sim_obitos` does
+  not declare the column; it did not until 2.19.0 (#322), which declares all five.
 - `aux_cid10` 2.5.0 (#151): 13 codes of the CID-10 update of 2009-2010 that the SIM files
   write and neither `CID10.DBF` nor the SIGTAP has enter with the title of
   the Boletim of the CBCD, vol. 28 (2010, pp. 9 to 11): `L890`, `L899`, `N181`, `O142`,
