@@ -430,12 +430,16 @@ def _range_keys(dataset: str) -> dict[str, frozenset[str]]:
     if dataset in ("sim_obitos_infantis", "sim_obitos_maternos", "sim_obitos_externos"):
         dataset = "sim_obitos"
     campos = VINCULOS["datasets"].get(dataset, {}).get("campos", {})
-    read_member = _gerar_decode_cnv().read_member
-    return {
-        field: range_keys(parse_cnv(read_member(member, VINCULOS["membros"])))
-        for field, member in campos.items()
-        if not member.lower().endswith(".dbf")
-    }
+    gerar = _gerar_decode_cnv()
+    out = {}
+    for field, value in campos.items():
+        members = gerar.members_of(value)
+        if members[0].lower().endswith(".dbf"):
+            continue
+        out[field] = set().union(
+            *(range_keys(parse_cnv(gerar.read_member(m, VINCULOS["membros"]))) for m in members)
+        )
+    return out
 
 
 @pytest.mark.parametrize("dataset", sorted({dataset for dataset, _ in REMAINING}))

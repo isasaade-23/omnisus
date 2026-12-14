@@ -8,7 +8,8 @@ which bind ESPEC to it at position 1 ("Especialidad(<=99)"); the census
 1997-12; and the four RR fixtures of the era.
 
 ESPEC is C1 in every file of this dataset, so the map's one width does not depend on
-decision 6 of issue #12 (a map with keys of two widths), which stays open for 1998-2007.
+decision 6 of issue #12 (a map with keys of two widths), decided for 1998-2007 in #306
+(``test_sih_rd_eras_cobranca_larguras.py``).
 """
 
 from __future__ import annotations

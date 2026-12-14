@@ -678,3 +678,100 @@ def test_a_bare_cnv_name_resolves_beside_the_def_not_in_its_cnv_folder(monkeypat
     assert "ap_mn_ind" not in abo["campos"] and "ap_mn_ind" in abo["sem_cnv"]
     ab = vinculos["datasets"]["sia_apac_acompanhamento_bariatrica"]
     assert ab["campos"]["ap_mn_ind"] == "sia/CNV/MANT_IND.CNV"
+
+
+ERA_DEFS = ["sih_199201_199712/RD.DEF", "sih_199801_200307/RD.DEF", "sih_200308_200712/RD.DEF"]
+COBRDETS_SHA = "379d0efb619e699cf1e07efb2a6e45bac90dfff8c0f38e1b84ad740cf5b73227"
+
+
+def _vinculos_with_cobrdets() -> dict[str, Any]:
+    """vinculos.json with COBRDETS.CNV as a member of the two era packages that publish it
+    (evidence/2026-11-29-rd-1992-2007-cnv-da-era/members.csv) and with the third package's
+    key in `fora_do_pacote`, whatever the committed file already holds."""
+    vinculos = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
+    membros = vinculos["membros"]
+    membros["sih_199201_199712/COBRDETS.CNV"] = {
+        "fonte": "sih-tab-b433310785e0",
+        "membro": "COBRDETS.CNV",
+        "sha256": COBRDETS_SHA,
+    }
+    membros["sih_199801_200307/COBRDETS.CNV"] = {
+        "fonte": "sih-tab-171271844c06",
+        "membro": "COBRDETS.CNV",
+        "sha256": COBRDETS_SHA,
+        "mesmo_que": "sih_199201_199712/COBRDETS.CNV",
+    }
+    vinculos.setdefault("fora_do_pacote", {})["sih_200308_200712/COBRDETS.CNV"] = "motivo"
+    return vinculos
+
+
+def test_a_def_whose_package_lacks_the_member_is_skipped_only_if_listed(monkeypatch):
+    """TAB_SIH_200308-200712.zip has no COBRDETS.CNV, though its RD.DEF binds COBRANCA to it
+    (lines 247-248). Listed in `fora_do_pacote`, that package's DEF is not cited, and the
+    two packages that publish the member are (decision of #306); unlisted, the generator
+    refuses, as for any DEF whose member is missing."""
+    gerar = _load(monkeypatch)
+    vinculos = _vinculos_with_cobrdets()
+    member = "sih_199201_199712/COBRDETS.CNV"
+    evidence = gerar.evidence_for(ERA_DEFS, "cobranca", member, vinculos)
+    assert [e["source_id"] for e in evidence] == ["sih-tab-b433310785e0", "sih-tab-171271844c06"]
+    assert gerar.cited_defs(ERA_DEFS, member, vinculos) == ERA_DEFS[:2]
+    del vinculos["fora_do_pacote"]["sih_200308_200712/COBRDETS.CNV"]
+    with pytest.raises(ValueError, match=r"sih_200308_200712/COBRDETS\.CNV is not a member"):
+        gerar.evidence_for(ERA_DEFS, "cobranca", member, vinculos)
+
+
+def test_an_absence_whose_member_is_registered_is_refused(monkeypatch):
+    """`fora_do_pacote` says a package lacks a member; a key that `membros` also lists
+    contradicts it."""
+    gerar = _load(monkeypatch)
+    vinculos = _vinculos_with_cobrdets()
+    membros = vinculos["membros"]
+    membros["sih_200308_200712/COBRDETS.CNV"] = dict(membros["sih_199801_200307/COBRDETS.CNV"])
+    with pytest.raises(ValueError, match=r"fora_do_pacote lists sih_200308_200712/COBRDETS"):
+        gerar.evidence_for(ERA_DEFS, "cobranca", "sih_199201_199712/COBRDETS.CNV", vinculos)
+
+
+def test_an_unused_absence_is_refused(monkeypatch):
+    """An entry of `fora_do_pacote` that no binding reaches excuses nothing."""
+    gerar = _load(monkeypatch)
+    vinculos = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
+    vinculos.setdefault("fora_do_pacote", {})["sih_200308_200712/NADA.CNV"] = "motivo"
+    with pytest.raises(ValueError, match=r"fora_do_pacote: sih_200308_200712/NADA\.CNV"):
+        gerar.generate(vinculos)
+
+
+def test_a_field_bound_to_two_cnvs_takes_the_union_of_their_maps(monkeypatch):
+    """The era's RD.DEF binds ESPEC to ESPECIAL1D.CNV (one character) and ESPECIAL.CNV
+    (two): their keys do not collide, so one map labels both widths (decision of #306)."""
+    gerar = _load(monkeypatch)
+    membros = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))["membros"]
+    one, two = "sih_199201_199712/ESPECIAL1D.CNV", "sih_199201_199712/ESPECIAL.CNV"
+    labels = gerar.labels_for([one, two], membros)
+    first = cnv_map(parse_cnv((CNV / one).read_bytes().decode("latin-1")))
+    second = cnv_map(parse_cnv((CNV / two).read_bytes().decode("latin-1")))
+    assert labels == first | second and len(labels) == len(first) + len(second)
+    assert {len(k) for k in first} == {1} and {len(k) for k in second} == {2}
+
+
+def test_two_cnvs_with_a_shared_key_are_refused(monkeypatch):
+    """A key in both tables would get one of two labels; the generator refuses. The same
+    ESPECIAL1D.CNV, read from two packages, shares every key with itself."""
+    gerar = _load(monkeypatch)
+    membros = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))["membros"]
+    pair = ["sih_199201_199712/ESPECIAL1D.CNV", "sih_199801_200307/ESPECIAL1D.CNV"]
+    with pytest.raises(ValueError, match="share keys"):
+        gerar.labels_for(pair, membros)
+
+
+def test_a_list_of_members_holds_two_or_more_cnvs(monkeypatch):
+    """A field bound to one table names it as a string; a list is for two or more CNVs
+    (AGENTS.md rule 5: the list is not a second way to write one member)."""
+    gerar = _load(monkeypatch)
+    membros = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))["membros"]
+    with pytest.raises(ValueError, match="two or more"):
+        gerar.labels_for(["sih_199201_199712/ESPECIAL1D.CNV"], membros)
+    with pytest.raises(ValueError, match="two or more"):
+        gerar.members_of(["sih_199201_199712/ESPECIAL1D.CNV"])
+    with pytest.raises(ValueError, match="CNV"):
+        gerar.members_of(["sih/DBF/MOTERRO.dbf", "sih_199201_199712/ESPECIAL1D.CNV"])

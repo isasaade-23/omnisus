@@ -127,13 +127,15 @@ def links(vinculos: dict, gerar) -> list[list[object]]:
     """Dataset, field, table, DEF, initial: the line gerar_decode_cnv.py cites for each link."""
     rows = []
     for dataset, spec in vinculos["datasets"].items():
-        for field, member in spec["campos"].items():
+        for field, value in spec["campos"].items():
             defs = gerar.defs_for(spec, field, vinculos)
-            # One evidence entry per DEF, in the order of `defs` (one per package).
-            evidence = gerar.evidence_for(defs, field, member, vinculos)
-            for def_path, entry in zip(defs, evidence, strict=True):
-                line = entry["locator"].split(": ", 1)[1]
-                rows.append([dataset, field, member, def_path, line[0]])
+            for member in gerar.members_of(value):
+                # One evidence entry per DEF whose package has the member, in order.
+                cited = gerar.cited_defs(defs, member, vinculos)
+                evidence = gerar.evidence_for(defs, field, member, vinculos)
+                for def_path, entry in zip(cited, evidence, strict=True):
+                    line = entry["locator"].split(": ", 1)[1]
+                    rows.append([dataset, field, member, def_path, line[0]])
     return rows
 
 

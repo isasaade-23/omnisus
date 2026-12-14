@@ -2,7 +2,7 @@ name: sih_aih_reduzida_1998_2007
 title: "SIHSUS: AIH reduzida (RD), 1998-01 a 2007-12"
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.7.0
+x-version: 1.8.0
 x-source-format: dbc
 x-evidence:
   physical_schema: >-
@@ -34,6 +34,145 @@ schema:
     type: string
   - name: espec
     type: string
+    x-decode:
+      '0': Não discriminado
+      '00': Não discriminado
+      '01': Clínica cirúrgica
+      '02': Obstetrícia
+      '03': Clínica médica
+      '04': Cuidados prolongados (Crônicos)
+      '05': Psiquiatria
+      '06': Tisiologia
+      '07': Pediatria
+      '08': Reabilitação
+      '09': Psiquiatria - hospital dia
+      '1': Clínica cirúrgica
+      '10': Não discriminado
+      '11': Não discriminado
+      '12': Não discriminado
+      '13': Não discriminado
+      '14': Não discriminado
+      '15': Não discriminado
+      '16': Não discriminado
+      '17': Não discriminado
+      '18': Não discriminado
+      '19': Não discriminado
+      '2': Obstetrícia
+      '20': Não discriminado
+      '21': Não discriminado
+      '22': Não discriminado
+      '23': Não discriminado
+      '24': Não discriminado
+      '25': Não discriminado
+      '26': Não discriminado
+      '27': Não discriminado
+      '28': Não discriminado
+      '29': Não discriminado
+      '3': Clínica médica
+      '30': Não discriminado
+      '31': Não discriminado
+      '32': Não discriminado
+      '33': Não discriminado
+      '34': Não discriminado
+      '35': Não discriminado
+      '36': Não discriminado
+      '37': Não discriminado
+      '38': Não discriminado
+      '39': Não discriminado
+      '4': Cuidados prolongados (Crônicos)
+      '40': Não discriminado
+      '41': Não discriminado
+      '42': Não discriminado
+      '43': Não discriminado
+      '44': Não discriminado
+      '45': Não discriminado
+      '46': Não discriminado
+      '47': Não discriminado
+      '48': Não discriminado
+      '49': Não discriminado
+      '5': Psiquiatria
+      '50': Não discriminado
+      '51': Não discriminado
+      '52': Não discriminado
+      '53': Não discriminado
+      '54': Não discriminado
+      '55': Não discriminado
+      '56': Não discriminado
+      '57': Não discriminado
+      '58': Não discriminado
+      '59': Não discriminado
+      '6': Tisiologia
+      '60': Não discriminado
+      '61': Não discriminado
+      '62': Não discriminado
+      '63': Não discriminado
+      '64': Não discriminado
+      '65': Não discriminado
+      '66': Não discriminado
+      '67': Não discriminado
+      '68': Não discriminado
+      '69': Não discriminado
+      '7': Pediatria
+      '70': Não discriminado
+      '71': Não discriminado
+      '72': Não discriminado
+      '73': Não discriminado
+      '74': Não discriminado
+      '75': Não discriminado
+      '76': Não discriminado
+      '77': Não discriminado
+      '78': Não discriminado
+      '79': Não discriminado
+      '8': Reabilitação
+      '80': Não discriminado
+      '81': Não discriminado
+      '82': Não discriminado
+      '83': Não discriminado
+      '84': Não discriminado
+      '85': Não discriminado
+      '86': Não discriminado
+      '87': Não discriminado
+      '88': Não discriminado
+      '89': Não discriminado
+      '9': Psiquiatria - hospital dia
+      '90': Não discriminado
+      '91': Não discriminado
+      '92': Não discriminado
+      '93': Não discriminado
+      '94': Não discriminado
+      '95': Não discriminado
+      '96': Não discriminado
+      '97': Não discriminado
+      '98': Não discriminado
+      '99': Não discriminado
+    x-metadata:
+      claims:
+      - target: /field/codes
+        value_sha256: aa7c33db3de7bfd4340c4f052d52ff70d26edf9e83d70166c29e3513a63b3863
+        status: verified_in_source
+        checked_at: '2026-09-29'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF: XEspecialidad(<=99), ESPEC, 1, ESPECIAL1D.CNV; ESPECIAL1D.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF: XEspecialidad(<=99), ESPEC, 1, ESPECIAL1D.CNV; ESPECIAL1D.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF: XEspecialidad(<=99), ESPEC, 1, ESPECIAL1D.CNV; ESPECIAL1D.CNV'
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF: XEspecialidade, ESPEC, 1, ESPECIAL.CNV; ESPECIAL.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF: XEspecialidade, ESPEC, 1, ESPECIAL.CNV; ESPECIAL.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF: XEspecialidade, ESPEC, 1, ESPECIAL.CNV; ESPECIAL.CNV'
+        note: Mapa do CNV.
   - name: cgc_hosp
     type: string
   - name: n_aih
@@ -461,6 +600,68 @@ schema:
     - { fields: diag_secun, reference: { resource: aux_cid10, fields: codigo } }
   - name: cobranca
     type: string
+    x-decode:
+      '11': Alta - curado
+      '12': Alta - melhorado
+      '13': Alta - inalterado
+      '14': Alta - a pedido
+      '15': Alta - internado para diagnóstico
+      '16': Alta - administrativa
+      '17': Alta - por indisciplina
+      '18': Alta - por evasão
+      '19': Alta - para completação tratamento ambulatorial
+      '21': Permanência - por características próprias doença
+      '22': Permanência - por intercorrência procedimento
+      '23': Permanência - por motivo social
+      '24': Permanência - por doenca crônica
+      '25': Permanência - por impossib vivência sócio-familiar
+      '26': Permanência - para outra internação/outro diagnóst
+      '31': Transferência - tisiologia
+      '32': Transferência - psiquiatria
+      '33': Transferência - clínica médica
+      '34': Transferência - cirurgia
+      '35': Transferência - obstetrícia
+      '36': Transferência - berçário
+      '37': Transferência - pediatria
+      '38': Transferência - isolamento
+      '39': Transferência - outros
+      '41': Óbitos c/necrópsia - 1as. 48 h, chegou agônico
+      '42': Óbitos c/necrópsia - 1as. 48 h, não chegou agônico
+      '43': Óbitos c/necrópsia - ocorreu após 48 horas
+      '51': Óbitos s/necrópsia - 1as. 48 h, chegou agônico
+      '52': Óbitos s/necrópsia - 1as. 48 h, não chegou agônico
+      '53': Óbitos s/necrópsia - ocorreu após 48 horas
+      '54': Óbitos s/necrópsia - do parturiente, perm RN
+      '61': Alta p/reoperação - politraum c/menos 24hs 1a.cir
+      '62': Alta p/reoperação - politraum 24-48hs após 1a.cir
+      '63': Alta p/reoperação - politraum 48-72hs após 1a.cir
+      '64': Alta p/reoperação - politraum c/mais 72hs 1a.cir
+      '65': Alta p/reoperação - cir.emerg c/menos 24hs 1a.cir
+      '66': Alta p/reoperação - cir.emerg 24-48hs após 1a.cir
+      '67': Alta p/reoperação - cir.emerg 48-72hs após 1a.cir
+      '68': Alta p/reoperação - cir.emerg c/mais 72hs 1a.cir
+      '69': Alta p/reoperação - em parturiente c/perm RN
+      '71': Alta da parturiente c/permanência do recém-nascido
+    x-metadata:
+      claims:
+      - target: /field/codes
+        value_sha256: c73edbc1751fc5a2138703a1bd044802e896f917b707e9be84d36a09a77297cd
+        status: verified_in_source
+        checked_at: '2026-09-29'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF: CCobrança detalhada, COBRANCA, 1, COBRDETS.CNV; COBRDETS.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF: CCobrança detalhada, COBRANCA, 1, COBRDETS.CNV; COBRDETS.CNV'
+        note: Mapa do CNV.
+      issues:
+      - id: cobrdets-44-sem-rotulo
+        status: open
+        description: 'COBRDETS.CNV (sih-tab-b433310785e0, sih-tab-171271844c06), a tabela que o RD.DEF da era liga a COBRANCA, escreve o código 54 duas vezes: na entrada 28, "Óbitos c/necrópsia - do parturiente, perm RN", e na 32, "Óbitos s/necrópsia - do parturiente, perm RN"; não tem 44. O COBRDET.CNV dos mesmos pacotes dá 44 a "Óbito com necrópsia .. do parturiente com permanência do recém-nascido" e 54 ao óbito sem necrópsia. O mapa fica com o rótulo da última linha de 54, o sem necrópsia, e 44 fica sem rótulo; o CNV não é corrigido à mão (#306).'
   - name: natureza
     type: string
     x-decode:
@@ -661,6 +862,145 @@ schema:
     type: string
   - name: car_int
     type: string
+    x-decode:
+      '0': Ignorado
+      '00': Ignorado
+      '01': Eletiva
+      '02': Urg/Emerg (Hosp referência)
+      '03': Urg/Emerg (AIH pré-emitida)
+      '04': AIH de alta complexidade
+      '05': Urg/Emerg (AIH pós-emitida)
+      '06': Acidente local de trabalho
+      '07': Acidente de trajeto
+      '08': Outros acid de trânsito
+      '09': Outras causas externas
+      '1': Eletiva
+      '10': Ignorado
+      '11': Hospital-Dia - Eletivo
+      '12': Ignorado
+      '13': Ignorado
+      '14': Ignorado
+      '15': Ignorado
+      '16': Ignorado
+      '17': Ignorado
+      '18': Ignorado
+      '19': Ignorado
+      '2': Urg/Emerg (Hosp referência)
+      '20': Urg/Emerg (Hosp referência)
+      '21': Hospital-Dia - Urg/Emerg
+      '22': Ignorado
+      '23': Ignorado
+      '24': Ignorado
+      '25': Ignorado
+      '26': Urg/Emerg - Acid local trab
+      '27': Urg/Emerg - Acid trajeto
+      '28': Urg/Emerg - Outr acid trâns
+      '29': Urg/Emerg - Outr causas extern
+      '3': Urg/Emerg (AIH pré-emitida)
+      '30': Ignorado
+      '31': Ignorado
+      '32': Ignorado
+      '33': Ignorado
+      '34': Ignorado
+      '35': Ignorado
+      '36': Ignorado
+      '37': Ignorado
+      '38': Ignorado
+      '39': Ignorado
+      '4': AIH de alta complexidade
+      '40': Ignorado
+      '41': Hospital-Dia - Alta complexidade
+      '42': Ignorado
+      '43': Ignorado
+      '44': Ignorado
+      '45': Ignorado
+      '46': Ignorado
+      '47': Ignorado
+      '48': Ignorado
+      '49': Ignorado
+      '5': Urg/Emerg (AIH pós-emitida)
+      '50': Ignorado
+      '51': Ignorado
+      '52': Ignorado
+      '53': Ignorado
+      '54': Ignorado
+      '55': Ignorado
+      '56': Ignorado
+      '57': Ignorado
+      '58': Ignorado
+      '59': Ignorado
+      '6': Acidente local de trabalho
+      '60': Ignorado
+      '61': Ignorado
+      '62': Ignorado
+      '63': Ignorado
+      '64': Ignorado
+      '65': Ignorado
+      '66': Ignorado
+      '67': Ignorado
+      '68': Ignorado
+      '69': Ignorado
+      '7': Acidente de trajeto
+      '70': Ignorado
+      '71': Ignorado
+      '72': Ignorado
+      '73': Ignorado
+      '74': Ignorado
+      '75': Ignorado
+      '76': Ignorado
+      '77': Ignorado
+      '78': Ignorado
+      '79': Ignorado
+      '8': Outros acid de trânsito
+      '80': Ignorado
+      '81': Ignorado
+      '82': Ignorado
+      '83': Ignorado
+      '84': Ignorado
+      '85': Ignorado
+      '86': Ignorado
+      '87': Ignorado
+      '88': Ignorado
+      '89': Ignorado
+      '9': Outras causas externas
+      '90': Ignorado
+      '91': Ignorado
+      '92': Ignorado
+      '93': Ignorado
+      '94': Ignorado
+      '95': Ignorado
+      '96': Ignorado
+      '97': Ignorado
+      '98': Ignorado
+      '99': Ignorado
+    x-metadata:
+      claims:
+      - target: /field/codes
+        value_sha256: 1cb6c8d6dc60e4289dbd380f7b4f5522495ae28384e31e88f89ed37d8ead3c9c
+        status: verified_in_source
+        checked_at: '2026-09-29'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF: XCarát inter(98-99), CAR_INT, 1, CARINT1D.CNV; CARINT1D.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF: XCarát inter(98-99), CAR_INT, 1, CARINT1D.CNV; CARINT1D.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF: XCarát inter(98-99), CAR_INT, 1, CARINT1D.CNV; CARINT1D.CNV'
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF: XCaráter internação, CAR_INT, 1, CARINT.CNV; CARINT.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF: XCaráter internação, CAR_INT, 1, CARINT.CNV; CARINT.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF: XCaráter internação, CAR_INT, 1, CARINT.CNV; CARINT.CNV'
+        note: Mapa do CNV.
   - name: tot_pt_sp
     type: integer
   - name: cpf_aut

@@ -4,6 +4,23 @@
 
 ### Dictionaries
 
+- `scripts/metadados/gerar_decode_cnv.py`: a field of `campos` may name a list of two or
+  more CNV the DEF binds to it; the map is their union, refused if two tables share a key,
+  and the claim cites the lines of each. `fora_do_pacote`, at the top of `vinculos.json`,
+  lists with a reason a member that a DEF's package does not publish though the DEF binds
+  it: that DEF is not cited; an entry `membros` also lists, or that no binding reaches, is
+  refused (#306).
+- `sih_aih_reduzida_1992_1997` 1.5.0 and `sih_aih_reduzida_1998_2007` 1.8.0: `cobranca`
+  takes its map from the era's `COBRDETS.CNV`, citing the two packages that publish it
+  (`TAB_SIH_200308-200712.zip` does not); the table writes `54` twice and has no `44`
+  (issue `cobrdets-44-sem-rotulo`). `espec` and `car_int` of 1998-2007 unite the one- and
+  two-character tables the era's `RD.DEF` binds (`ESPECIAL1D.CNV` and `ESPECIAL.CNV`,
+  `CARINT1D.CNV` and `CARINT.CNV`). The four CNVs are packaged under
+  `sources/cnv/sih_199201_199712/` with `mesmo_que` members, their SHA-256 the ones
+  `members.csv` records; every value of these fields in the six RR fixtures of the era has
+  a label. `evidence/2026-12-06-def-linha-x/` is measured again: 424 bound fields, 339 by
+  an `X` line (#306). Deleted: the exception `test_sih_rd_eras_sem_cnv.py` made for the
+  `sem_cnv` reason of `espec` in 1998-2007, whose last case this removes.
 - `sih_aih_reduzida_1998_2007` 1.7.0: `gestor_cod` takes its map from the era's
   `AUTORIZ.CNV` (`RD.DEF` of the three packages, `GESTOR_COD` at position 1), packaged
   under `sources/cnv/sih_199201_199712/` with `mesmo_que` members; its SHA-256 is the one

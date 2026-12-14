@@ -49,7 +49,13 @@ the fixtures.
 it has only two-character codes, so the three-character codes of 2006-04 to 2007-12 stay
 unlabeled (`tests/unit/transforms/test_sih_rd_eras_gestor_cod.py`).
 
-The others stay out until their field can use them: `CARINT`/`CARINT1D` and `ESPECIAL`/
-`ESPECIAL1D` (1998-2007) wait on decision 6 (the field changes width inside the era); `COBRANCA.CNV` compares 1 character and the field is C2; the choice
-between `COBRANCA`, `COBRDET` and `COBRDETS` is not made; `IDADEBAS.CNV` stays out for good (#306):
-it compares three characters from `COD_IDADE`, which has one. The reasons are in `sem_cnv`.
+`ESPECIAL.CNV`, `CARINT.CNV`, `CARINT1D.CNV` and `COBRDETS.CNV` followed (#306), in the
+same way: `espec` and `car_int` of 1998-2007 unite the one- and two-character tables, and
+`cobranca` of both eras takes `COBRDETS.CNV`, which `TAB_SIH_200308-200712.zip` does not
+publish (`fora_do_pacote` in `vinculos.json`;
+`tests/unit/transforms/test_sih_rd_eras_cobranca_larguras.py`).
+
+The others stay out: `COBRANCA.CNV` compares 1 character and the field is C2, and
+`COBRDET.CNV` is hierarchical (its codes are labelled under a group); `IDADEBAS.CNV`
+compares three characters from `COD_IDADE`, which has one. The reasons of the fields still
+without a map are in `sem_cnv`.

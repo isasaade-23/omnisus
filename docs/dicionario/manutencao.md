@@ -146,6 +146,20 @@ gerador procura o membro na mesma posição relativa à pasta do DEF, exige o me
 e escreve uma evidência por pacote, na ordem da lista; `checked_at` é a data de coleta
 mais recente entre essas fontes.
 
+`fora_do_pacote` (no topo de `vinculos.json`) lista, com o motivo, o membro que o pacote
+de um DEF da lista não publica, embora o DEF o ligue ao campo. O `RD.DEF` do
+`TAB_SIH_200308-200712.zip` liga `COBRANCA` a `COBRDETS.CNV`, que esse pacote não traz
+(`evidence/2026-11-29-rd-1992-2007-cnv-da-era/members.csv`): o mapa de `cobranca` cita só
+os outros dois pacotes (#306). O gerador recusa a entrada que `membros` também lista e a
+que nenhum vínculo alcança; um membro que falta sem estar na lista continua recusado.
+
+Um campo de `campos` pode nomear uma lista de dois ou mais CNV, quando o DEF liga o campo
+a tabelas de larguras diferentes. O `RD.DEF` da era liga `ESPEC` a `ESPECIAL1D.CNV` (um
+caractere, de 1998-01 a 1999-12) e a `ESPECIAL.CNV` (dois, de 2000-01 em diante), e
+`CAR_INT` a `CARINT1D.CNV` e `CARINT.CNV`: o mapa de `sih_aih_reduzida_1998_2007` é a
+união dos dois, e a claim cita as linhas de cada um. O gerador recusa tabelas com chave em
+comum, porque uma chave teria dois rótulos (#306).
+
 `def_do_campo` (por dataset, por campo) nomeia o DEF que liga um campo quando os DEF do
 dataset não o ligam pelo nome que os arquivos publicam. O `APAC_Dados_Comuns.DEF` liga
 `AP_NATJUR` a `NATJURC.CNV`; o DEF de cada APAC escreve `AP_NAT_JUR`, nome que nenhum
@@ -242,12 +256,12 @@ guarda a letra como escrita, e a claim `/field/codes` cita a linha com ela.
 Nenhum documento registrado define a linha `X`. O que sustenta a leitura é uma medida, não
 um documento (`evidence/2026-12-06-def-linha-x/`):
 
-- Os 39 DEF de `sources/cnv/` têm 2.243 linhas que começam com `X` e 78 com `x`. Dos 420
-  campos que `vinculos.json` liga, 341 vêm de uma linha `X` (337) ou `x` (4): os 21 do
-  SINASC, 73 dos 75 do CNES, 121 dos 167 do SIA, 53 dos 82 do SIH, os 70 do SIM e 3
+- Os 39 DEF de `sources/cnv/` têm 2.243 linhas que começam com `X` e 78 com `x`. Dos 424
+  campos que `vinculos.json` liga, 343 vêm de uma linha `X` (339) ou `x` (4): os 21 do
+  SINASC, 73 dos 75 do CNES, 121 dos 167 do SIA, 55 dos 86 do SIH, os 70 do SIM e 3
   dos 5 do SINAN.
 - Nas 43 fixtures DBC de `tests/unit/transforms/test_decode_coverage.py`, os campos
-  ligados por linha `X` ou `x` têm 979.313 valores não brancos; 4.893 não são chave do
+  ligados por linha `X` ou `x` têm 982.487 valores não brancos; 4.893 não são chave do
   mapa, `etnia` `X389`, `fonte_orc` `00`, `gestor_cod` `00000` e os `gestor_cod` de três
   caracteres de 2006 e 2007, cada um com issue aberto. A medida vale só para essas
   fixtures.

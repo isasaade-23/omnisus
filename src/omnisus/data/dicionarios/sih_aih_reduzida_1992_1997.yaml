@@ -2,7 +2,7 @@ name: sih_aih_reduzida_1992_1997
 title: "SIHSUS: AIH reduzida (RD), 1992-01 a 1997-12"
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.4.0
+x-version: 1.5.0
 x-source-format: dbc
 x-evidence:
   physical_schema: >-
@@ -216,6 +216,68 @@ schema:
           1998-01 em diante, a coluna grava CID-10 em sih_aih_reduzida_1998_2007.
   - name: cobranca
     type: string
+    x-decode:
+      '11': Alta - curado
+      '12': Alta - melhorado
+      '13': Alta - inalterado
+      '14': Alta - a pedido
+      '15': Alta - internado para diagnóstico
+      '16': Alta - administrativa
+      '17': Alta - por indisciplina
+      '18': Alta - por evasão
+      '19': Alta - para completação tratamento ambulatorial
+      '21': Permanência - por características próprias doença
+      '22': Permanência - por intercorrência procedimento
+      '23': Permanência - por motivo social
+      '24': Permanência - por doenca crônica
+      '25': Permanência - por impossib vivência sócio-familiar
+      '26': Permanência - para outra internação/outro diagnóst
+      '31': Transferência - tisiologia
+      '32': Transferência - psiquiatria
+      '33': Transferência - clínica médica
+      '34': Transferência - cirurgia
+      '35': Transferência - obstetrícia
+      '36': Transferência - berçário
+      '37': Transferência - pediatria
+      '38': Transferência - isolamento
+      '39': Transferência - outros
+      '41': Óbitos c/necrópsia - 1as. 48 h, chegou agônico
+      '42': Óbitos c/necrópsia - 1as. 48 h, não chegou agônico
+      '43': Óbitos c/necrópsia - ocorreu após 48 horas
+      '51': Óbitos s/necrópsia - 1as. 48 h, chegou agônico
+      '52': Óbitos s/necrópsia - 1as. 48 h, não chegou agônico
+      '53': Óbitos s/necrópsia - ocorreu após 48 horas
+      '54': Óbitos s/necrópsia - do parturiente, perm RN
+      '61': Alta p/reoperação - politraum c/menos 24hs 1a.cir
+      '62': Alta p/reoperação - politraum 24-48hs após 1a.cir
+      '63': Alta p/reoperação - politraum 48-72hs após 1a.cir
+      '64': Alta p/reoperação - politraum c/mais 72hs 1a.cir
+      '65': Alta p/reoperação - cir.emerg c/menos 24hs 1a.cir
+      '66': Alta p/reoperação - cir.emerg 24-48hs após 1a.cir
+      '67': Alta p/reoperação - cir.emerg 48-72hs após 1a.cir
+      '68': Alta p/reoperação - cir.emerg c/mais 72hs 1a.cir
+      '69': Alta p/reoperação - em parturiente c/perm RN
+      '71': Alta da parturiente c/permanência do recém-nascido
+    x-metadata:
+      claims:
+      - target: /field/codes
+        value_sha256: c73edbc1751fc5a2138703a1bd044802e896f917b707e9be84d36a09a77297cd
+        status: verified_in_source
+        checked_at: '2026-09-29'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF: CCobrança detalhada, COBRANCA, 1, COBRDETS.CNV; COBRDETS.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF: CCobrança detalhada, COBRANCA, 1, COBRDETS.CNV; COBRDETS.CNV'
+        note: Mapa do CNV.
+      issues:
+      - id: cobrdets-44-sem-rotulo
+        status: open
+        description: 'COBRDETS.CNV (sih-tab-b433310785e0, sih-tab-171271844c06), a tabela que o RD.DEF da era liga a COBRANCA, escreve o código 54 duas vezes: na entrada 28, "Óbitos c/necrópsia - do parturiente, perm RN", e na 32, "Óbitos s/necrópsia - do parturiente, perm RN"; não tem 44. O COBRDET.CNV dos mesmos pacotes dá 44 a "Óbito com necrópsia .. do parturiente com permanência do recém-nascido" e 54 ao óbito sem necrópsia. O mapa fica com o rótulo da última linha de 54, o sem necrópsia, e 44 fica sem rótulo; o CNV não é corrigido à mão (#306).'
   - name: natureza
     type: string
     x-decode:
