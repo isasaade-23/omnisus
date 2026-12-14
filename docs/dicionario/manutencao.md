@@ -242,13 +242,14 @@ guarda a letra como escrita, e a claim `/field/codes` cita a linha com ela.
 Nenhum documento registrado define a linha `X`. O que sustenta a leitura é uma medida, não
 um documento (`evidence/2026-12-06-def-linha-x/`):
 
-- Os 39 DEF de `sources/cnv/` têm 2.243 linhas que começam com `X` e 78 com `x`. Dos 419
-  campos que `vinculos.json` liga, 340 vêm de uma linha `X` (336) ou `x` (4): os 21 do
-  SINASC, 73 dos 75 do CNES, 121 dos 167 do SIA, 52 dos 81 do SIH, os 70 do SIM e 3
+- Os 39 DEF de `sources/cnv/` têm 2.243 linhas que começam com `X` e 78 com `x`. Dos 420
+  campos que `vinculos.json` liga, 341 vêm de uma linha `X` (337) ou `x` (4): os 21 do
+  SINASC, 73 dos 75 do CNES, 121 dos 167 do SIA, 53 dos 82 do SIH, os 70 do SIM e 3
   dos 5 do SINAN.
 - Nas 43 fixtures DBC de `tests/unit/transforms/test_decode_coverage.py`, os campos
-  ligados por linha `X` ou `x` têm 977.726 valores não brancos; 3.397 não são chave do
-  mapa, `etnia` `X389`, `fonte_orc` `00` e `gestor_cod` `00000`, cada um com issue aberto. A medida vale só para essas
+  ligados por linha `X` ou `x` têm 979.313 valores não brancos; 4.893 não são chave do
+  mapa, `etnia` `X389`, `fonte_orc` `00`, `gestor_cod` `00000` e os `gestor_cod` de três
+  caracteres de 2006 e 2007, cada um com issue aberto. A medida vale só para essas
   fixtures.
 - Nos 186 arquivos DO de #184 (`evidence/2026-11-18-sim-valores-do/`), os 30 campos de
   `sim_obitos` ligados por linha `X` ou `x` têm 28.630.246 valores não brancos; 18.368

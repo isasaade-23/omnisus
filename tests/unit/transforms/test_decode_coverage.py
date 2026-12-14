@@ -298,7 +298,13 @@ REMAINING = {
     ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1994_12_mini"): [],
     ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1997_09_mini"): [],
     ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2004_07_excerpt"): [],
-    ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2007_12_mini"): [],
+    # AUTORIZ.CNV has only two-character codes; GESTOR_COD is C3 from 2006-04 (issue
+    # gestor_cod-tres-caracteres-sem-rotulo, #306).
+    ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2007_12_mini"): [
+        ("gestor_cod", "000", 1422),
+        ("gestor_cod", "001", 72),
+        ("gestor_cod", "002", 2),
+    ],
     # SIA families of Informe Técnico SIASUS 2019-07, same rule; AMP has no DEF.
     ("sia_apac_acompanhamento_bariatrica", "sia_ab_se_2025_07_mini"): [],
     ("sia_apac_fistula_arteriovenosa", "sia_acf_rr_2024_01_mini"): [],

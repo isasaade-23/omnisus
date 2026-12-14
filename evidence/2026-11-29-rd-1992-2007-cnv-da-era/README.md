@@ -45,8 +45,11 @@ of that era (`1`, `2`, `3`, `6`, `7`) has a line.
 `tests/unit/transforms/test_sih_rd_eras_espec.py` reads this file, the packaged member and
 the fixtures.
 
-The others stay out until their field can use them: `CARINT`/`CARINT1D`, `ESPECIAL`/
-`ESPECIAL1D` (1998-2007) and `AUTORIZ` wait on decision 6 (the field changes width
-inside the era); `COBRANCA.CNV` compares 1 character and the field is C2; the choice
-between `COBRANCA`, `COBRDET` and `COBRDETS` is not made; `IDADEBAS.CNV` was not checked against
-the field here. The reasons are in `sem_cnv`.
+`AUTORIZ.CNV` followed (#306), in the same way, for `sih_aih_reduzida_1998_2007.gestor_cod`:
+it has only two-character codes, so the three-character codes of 2006-04 to 2007-12 stay
+unlabeled (`tests/unit/transforms/test_sih_rd_eras_gestor_cod.py`).
+
+The others stay out until their field can use them: `CARINT`/`CARINT1D` and `ESPECIAL`/
+`ESPECIAL1D` (1998-2007) wait on decision 6 (the field changes width inside the era); `COBRANCA.CNV` compares 1 character and the field is C2; the choice
+between `COBRANCA`, `COBRDET` and `COBRDETS` is not made; `IDADEBAS.CNV` stays out for good (#306):
+it compares three characters from `COD_IDADE`, which has one. The reasons are in `sem_cnv`.

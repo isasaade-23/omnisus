@@ -596,6 +596,11 @@
       "membro": "SP2008.DEF",
       "sha256": "7744873b2324ed37cc281ad87ab51ea950b3c624733683ed36c4a5f8360f74f8"
     },
+    "sih_199201_199712/AUTORIZ.CNV": {
+      "fonte": "sih-tab-b433310785e0",
+      "membro": "AUTORIZ.CNV",
+      "sha256": "d6ce18437232b5f0d8c6bf7daf44feba24d89ecefbda953820bd9bf6d792857b"
+    },
     "sih_199201_199712/ESPECIAL1D.CNV": {
       "fonte": "sih-tab-b433310785e0",
       "membro": "ESPECIAL1D.CNV",
@@ -650,6 +655,12 @@
       "fonte": "sih-tab-b433310785e0",
       "membro": "VINCPREV.CNV",
       "sha256": "b6afc5eace583f2c122c74bdc1ab0ebdaf43a4b7d057a94d44eeb3a7c8817f29"
+    },
+    "sih_199801_200307/AUTORIZ.CNV": {
+      "fonte": "sih-tab-171271844c06",
+      "membro": "AUTORIZ.CNV",
+      "sha256": "d6ce18437232b5f0d8c6bf7daf44feba24d89ecefbda953820bd9bf6d792857b",
+      "mesmo_que": "sih_199201_199712/AUTORIZ.CNV"
     },
     "sih_199801_200307/ESPECIAL1D.CNV": {
       "fonte": "sih-tab-171271844c06",
@@ -709,6 +720,12 @@
       "membro": "VINCPREV.CNV",
       "sha256": "b6afc5eace583f2c122c74bdc1ab0ebdaf43a4b7d057a94d44eeb3a7c8817f29",
       "mesmo_que": "sih_199201_199712/VINCPREV.CNV"
+    },
+    "sih_200308_200712/AUTORIZ.CNV": {
+      "fonte": "sih-tab-80582969071f",
+      "membro": "AUTORIZ.CNV",
+      "sha256": "d6ce18437232b5f0d8c6bf7daf44feba24d89ecefbda953820bd9bf6d792857b",
+      "mesmo_que": "sih_199201_199712/AUTORIZ.CNV"
     },
     "sih_200308_200712/ESPECIAL1D.CNV": {
       "fonte": "sih-tab-80582969071f",
@@ -2121,7 +2138,7 @@
         "ano_cmpt": "O RD.DEF de sih_199201_199712 (linhas 179-180 e 182-187), de sih_199801_200307 (linhas 180-181, 183-185 e 187-189) e de sih_200308_200712 (linhas 179-180, 182-184 e 186-188) liga ANO_CMPT a ANO.CNV, ANOMES.CNV e ANOMESC.CNV (ANO.CNV a partir da posição 3, ANOMES.CNV a partir da posição 3 e ANOMESC.CNV a partir da posição 3); nenhum está empacotado. Issue 12.",
         "cgc_hosp": "O RD.DEF de sih_199801_200307 (linha 163) liga CGC_HOSP a CRISTALIA.CNV; não está empacotado. Issue 12.",
         "cobranca": "O RD.DEF de sih_199201_199712 (linhas 244-247), de sih_199801_200307 (linhas 246-249) e de sih_200308_200712 (linhas 245-248) liga COBRANCA a COBRANCA.CNV, COBRDET.CNV e COBRDETS.CNV; nenhum está empacotado. Empacotar COBRANCA.CNV, COBRDET.CNV e COBRDETS.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
-        "cod_idade": "O RD.DEF de sih_199201_199712 (linhas 193-196), de sih_199801_200307 (linhas 195-198) e de sih_200308_200712 (linhas 194-197) liga COD_IDADE a IDADE18.CNV, IDADEBAS.CNV, IDADEDET.CNV e IDADEPUB.CNV; nenhum está empacotado. Empacotar IDADEBAS.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
+        "cod_idade": "O RD.DEF de sih_199201_199712 (linhas 193-196), de sih_199801_200307 (linhas 195-198) e de sih_200308_200712 (linhas 194-197) liga COD_IDADE a IDADE18.CNV, IDADEBAS.CNV, IDADEDET.CNV e IDADEPUB.CNV; nenhum está empacotado. Todos comparam três caracteres a partir de COD_IDADE, que tem um, e ficam de fora (issue 306), como no RD2008.DEF (issue 6).",
         "diag_princ": "O RD.DEF de sih_199201_199712 (linhas 280-344 e 348-395), de sih_199801_200307 (linhas 282-346 e 350-397) e de sih_200308_200712 (linhas 281-345 e 349-396) liga DIAG_PRINC a 106 tabelas, entre elas CID10_3D.CNV e CID10CAP.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4).",
         "diag_sec": "O RD.DEF de sih_199201_199712 (linhas 461-506), de sih_199801_200307 (linhas 463-508) e de sih_200308_200712 (linhas 462-507) liga DIAG_SEC a 43 tabelas, entre elas CID9_CAP.CNV e CID9_01.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4).",
         "dias_perm": "O RD.DEF de sih_199201_199712 (linha 243), de sih_199801_200307 (linha 245) e de sih_200308_200712 (linha 244) liga DIAS_PERM a PERM.CNV (PERM.CNV a partir da posição 2); não está empacotado. Issue 12.",
@@ -2144,6 +2161,7 @@
       ],
       "campos": {
         "gestao": "sih_199201_199712/GESTAO.CNV",
+        "gestor_cod": "sih_199201_199712/AUTORIZ.CNV",
         "ident": "sih_199201_199712/IDENT.CNV",
         "instru": "sih_199201_199712/INSTRU.CNV",
         "marca_uti": "sih_199201_199712/MARCAUTI.CNV",
@@ -2162,7 +2180,7 @@
         "cid_notif": "O RD.DEF de sih_199201_199712 (linhas 538-542), de sih_199801_200307 (linhas 540-544) e de sih_200308_200712 (linhas 539-543) liga CID_NOTIF a 5 tabelas, entre elas CID10_3D.CNV e CID10_09.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_cid10.",
         "cnaer": "O RD.DEF de sih_199201_199712 (linhas 219-221), de sih_199801_200307 (linhas 221-223) e de sih_200308_200712 (linhas 220-222) liga CNAER a CNAE.CNV e CNAEG.CNV; nenhum está empacotado. Issue 12.",
         "cobranca": "O RD.DEF de sih_199201_199712 (linhas 244-247), de sih_199801_200307 (linhas 246-249) e de sih_200308_200712 (linhas 245-248) liga COBRANCA a COBRANCA.CNV, COBRDET.CNV e COBRDETS.CNV; nenhum está empacotado. Empacotar COBRANCA.CNV, COBRDET.CNV e COBRDETS.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
-        "cod_idade": "O RD.DEF de sih_199201_199712 (linhas 193-196), de sih_199801_200307 (linhas 195-198) e de sih_200308_200712 (linhas 194-197) liga COD_IDADE a IDADE18.CNV, IDADEBAS.CNV, IDADEDET.CNV e IDADEPUB.CNV; nenhum está empacotado. Empacotar IDADEBAS.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
+        "cod_idade": "O RD.DEF de sih_199201_199712 (linhas 193-196), de sih_199801_200307 (linhas 195-198) e de sih_200308_200712 (linhas 194-197) liga COD_IDADE a IDADE18.CNV, IDADEBAS.CNV, IDADEDET.CNV e IDADEPUB.CNV; nenhum está empacotado. Todos comparam três caracteres a partir de COD_IDADE, que tem um, e ficam de fora (issue 306), como no RD2008.DEF (issue 6).",
         "contracep1": "O RD.DEF de sih_199201_199712 (linha 543), de sih_199801_200307 (linha 545) e de sih_200308_200712 (linha 544) liga CONTRACEP1 a CONTRAC.CNV; não está empacotado. Issue 12.",
         "contracep2": "O RD.DEF de sih_199201_199712 (linha 544), de sih_199801_200307 (linha 546) e de sih_200308_200712 (linha 545) liga CONTRACEP2 a CONTRAC.CNV; não está empacotado. Issue 12.",
         "diag_princ": "O RD.DEF de sih_199201_199712 (linhas 280-344 e 348-395), de sih_199801_200307 (linhas 282-346 e 350-397) e de sih_200308_200712 (linhas 281-345 e 349-396) liga DIAG_PRINC a 106 tabelas, entre elas CID10_3D.CNV e CID10CAP.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_cid10.",
@@ -2171,7 +2189,6 @@
         "dt_inter": "O RD.DEF de sih_199201_199712 (linhas 235-238), de sih_199801_200307 (linhas 186 e 237-240) e de sih_200308_200712 (linhas 185 e 236-239) liga DT_INTER a ANO.CNV, ANOMESC.CNV e MESES.CNV (ANO.CNV a partir da posição 3, ANOMESC.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
         "dt_saida": "O RD.DEF de sih_199201_199712 (linhas 239-242), de sih_199801_200307 (linhas 241-244) e de sih_200308_200712 (linhas 240-243) liga DT_SAIDA a ANO.CNV e MESES.CNV (ANO.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
         "espec": "O RD.DEF de sih_199201_199712 (linhas 226-227), de sih_199801_200307 (linhas 228-229) e de sih_200308_200712 (linhas 227-228) liga ESPEC a ESPECIAL.CNV e ESPECIAL1D.CNV; ESPECIAL.CNV não está empacotado. O mapa do ESPECIAL1D.CNV, de um caractere, é o de sih_aih_reduzida_1992_1997. A largura do campo muda dentro da era (evidence/2026-10-01-rd-1992-2007-layouts/census.csv): se um mapa pode unir chaves de larguras diferentes é a decisão 6 da issue 12, em aberto.",
-        "gestor_cod": "O RD.DEF de sih_199201_199712 (linha 547), de sih_199801_200307 (linha 549) e de sih_200308_200712 (linha 548) liga GESTOR_COD a AUTORIZ.CNV; não está empacotado. A largura do campo muda dentro da era (evidence/2026-10-01-rd-1992-2007-layouts/census.csv): se um mapa pode unir chaves de larguras diferentes é a decisão 6 da issue 12, em aberto.",
         "gestrisco": "O RD.DEF de sih_199201_199712 (linha 545), de sih_199801_200307 (linha 547) e de sih_200308_200712 (linha 546) liga GESTRISCO a SIMNAO.CNV; não está empacotado. Issue 12.",
         "ind_vdrl": "O RD.DEF de sih_199201_199712 (linha 271), de sih_199801_200307 (linha 273) e de sih_200308_200712 (linha 272) liga IND_VDRL a SIMNAO.CNV; não está empacotado. Issue 12.",
         "infehosp": "O RD.DEF de sih_199201_199712 (linha 272), de sih_199801_200307 (linha 274) e de sih_200308_200712 (linha 273) liga INFEHOSP a SIMNAO.CNV; não está empacotado. Issue 12.",

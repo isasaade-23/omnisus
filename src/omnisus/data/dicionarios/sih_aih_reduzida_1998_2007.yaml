@@ -2,7 +2,7 @@ name: sih_aih_reduzida_1998_2007
 title: "SIHSUS: AIH reduzida (RD), 1998-01 a 2007-12"
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.6.0
+x-version: 1.7.0
 x-source-format: dbc
 x-evidence:
   physical_schema: >-
@@ -777,6 +777,35 @@ schema:
         note: Mapa do CNV.
   - name: gestor_cod
     type: string
+    x-decode:
+      '00': Sem autorização especial
+      '01': Permanência < permitido
+      '02': Idade abaixo da permitida
+      '03': Idade acima da permitida
+      '99': Não disponível
+    x-metadata:
+      claims:
+      - target: /field/codes
+        value_sha256: 44054ffd4b6407a4f9494cb787eacf871ebc4b2346f47f28e6d7790e5a9c80d2
+        status: verified_in_source
+        checked_at: '2026-09-29'
+        method: cnv-parse
+        reviewer: scripts/metadados/gerar_decode_cnv.py
+        evidence:
+        - source_id: sih-tab-b433310785e0
+          pages: []
+          locator: 'RD.DEF: XAutorização gestor, GESTOR_COD, 1, AUTORIZ.CNV; AUTORIZ.CNV'
+        - source_id: sih-tab-171271844c06
+          pages: []
+          locator: 'RD.DEF: XAutorização gestor, GESTOR_COD, 1, AUTORIZ.CNV; AUTORIZ.CNV'
+        - source_id: sih-tab-80582969071f
+          pages: []
+          locator: 'RD.DEF: XAutorização gestor, GESTOR_COD, 1, AUTORIZ.CNV; AUTORIZ.CNV'
+        note: Mapa do CNV.
+      issues:
+      - id: gestor_cod-tres-caracteres-sem-rotulo
+        status: open
+        description: 'O censo (evidence/2026-10-01-rd-1992-2007-layouts/census.csv) dá GESTOR_COD C2 de 2002-08 a 2006-03 e C3 de 2006-04 a 2007-12. AUTORIZ.CNV, a tabela que o RD.DEF dos três pacotes da era liga ao campo, só tem códigos de dois caracteres (00, 01, 02, 03 e 99); os códigos de três caracteres ficam sem rótulo. O RDRR0712 grava 000 (1.422 das 1.496 AIH de sih_rd_rr_2007_12_mini), 001 (72) e 002 (2). O LIBGESTOR.dbf do TAB_SIH.zip de 2008 em diante tem 001 e 002 com o mesmo sentido de 01 e 02 do AUTORIZ.CNV, mas é de outro pacote e não entra na era (decisão do mantenedor na #306).'
   - name: gestor_cpf
     type: string
   - name: gestor_dt

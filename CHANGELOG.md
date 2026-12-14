@@ -4,6 +4,16 @@
 
 ### Dictionaries
 
+- `sih_aih_reduzida_1998_2007` 1.7.0: `gestor_cod` takes its map from the era's
+  `AUTORIZ.CNV` (`RD.DEF` of the three packages, `GESTOR_COD` at position 1), packaged
+  under `sources/cnv/sih_199201_199712/` with `mesmo_que` members; its SHA-256 is the one
+  `members.csv` records in all three. The table has only two-character codes: `GESTOR_COD`
+  is C2 from 2002-08 to 2006-03 and C3 from 2006-04 (`census.csv`), and `000`, `001` and
+  `002` of `sih_rd_rr_2007_12_mini` stay unlabeled (issue
+  `gestor_cod-tres-caracteres-sem-rotulo`); the `LIBGESTOR.dbf` of 2008 does not enter the
+  era. The `sem_cnv` reason of `cod_idade` in both era datasets says why it stays without a
+  map: the four age CNVs compare three characters from a one-character field, as for
+  `RD2008.DEF` (#306).
 - `sih_aih_reduzida_1992_1997` 1.4.0: `espec` takes its map from the era's
   `ESPECIAL1D.CNV`, which the three `RD.DEF` of 1992-2007 bind at position 1
   ("Especialidad(<=99)"), now packaged under `sources/cnv/sih_199201_199712/` with
