@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Dictionaries
+
+- `sia_apac_nefrologia` 1.12.1: a person (marcelaqs) compared 63 of its 69 unreviewed
+  claims with the Informe Técnico SIASUS 2019-07, section 3.4.3, pages 7 to 9: the 60
+  field descriptions, transcribed from the layout rows, the `yearmonth` type of `ap_mvm`
+  and `ap_cmp` ("(AAAAMM)") and the `yyyyMMdd` format of `an_dtpdr` ("Data (AAAAMMDD)").
+  They are now `verified_in_source`. The other six stay `unreviewed`: the formats of
+  `ap_dtinic`, `ap_dtfim`, `ap_dtocor`, `ap_dtsolic` and `ap_dtaut`, which the AN layout
+  does not give (issue `formato-sem-documento`), and the codes of `ap_coidade`, a map no
+  table of the AN gives (issue `ap_coidade-sem-tabela`) (#310).
+
 ### Notebooks
 
 - `notebooks/tuberculose_colab.ipynb`: a didactic Colab notebook, in Portuguese, that

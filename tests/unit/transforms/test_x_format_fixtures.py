@@ -353,14 +353,14 @@ def test_the_an_def_places_the_year_and_the_year_month_at_1_and_no_day(name, lin
 
 def test_an_dtpdr_takes_the_format_the_informe_gives_and_the_def_has_no_line_for_it() -> None:
     """Informe Técnico SIASUS 2019-07, p. 8, layout of ANUFAAMM.DBF: AN_DTPDR is the only
-    date whose format the AN layout writes. An agent read the page, so the claim stays
-    ``unreviewed``; the document is not packaged, and the fixture is what this test reads."""
+    date whose format the AN layout writes. A person compared the claim with the page
+    (#310); the document is not packaged, and the fixture is what this test reads."""
     field = _field(AN, "an_dtpdr")
     assert field["type"] == "date" and field["x-format"] == "yyyyMMdd"
     text = (CNV / "sia/APAC_Nefrologia.DEF").read_bytes().decode("latin-1")
     assert not [b for b in parse_def(text) if b.field == "AN_DTPDR"]
     (claim,) = [c for c in field["x-metadata"]["claims"] if c["target"] == "/field/format"]
-    assert claim["status"] == "unreviewed" and claim["reviewer"] is None
+    assert claim["status"] == "verified_in_source" and claim["reviewer"] == "marcelaqs"
     assert claim["method"] != "fixture-measure"
     assert claim["evidence"] == [
         {

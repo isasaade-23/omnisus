@@ -5,7 +5,8 @@ Real data: ``sia_an_pa_2014_10_mini.dbc`` is the whole ``ANPA1410.dbc`` (2 recor
 blanked; server SHA-256 in ``tests/fixtures/FIXTURES.md``. The Informe Técnico SIASUS 2019-07
 (``siasus-70fe69dbd4cf``) is not packaged, so no test reads its pages: section 3.4.3,
 "LAYOUT DO ARQUIVO DE APAC DE NEFROLOGIA: ANUFAAMM.DBF", lists 60 fields on pages 7 to 9,
-and each description claim quotes the row it was read from. What the tests can check is
+and each description claim quotes the row it was read from; a person compared the 60 with
+those pages (marcelaqs, 2026-12-15, #310). What the tests can check is
 that those 60 rows are the first 60 fields of each published file, in order, with the same
 name, type and width: ``ANRR1401`` has exactly those 60, and ``ANPA1410`` a 61st, AP_NATJUR.
 """
@@ -53,7 +54,8 @@ def test_the_60_rows_of_the_informe_layout_are_the_first_60_fields_of_the_file(
         field = load_dicionario(AN).field_def(name.lower())
         assert field["description"], name
         claim = _description_claim(name.lower())
-        assert claim["status"] == "unreviewed" and claim["reviewer"] is None, name
+        assert claim["status"] == "verified_in_source" and claim["reviewer"] == "marcelaqs", name
+        assert claim["checked_at"] == "2026-12-15", name
         (evidence,) = claim["evidence"]
         assert evidence["source_id"] == "siasus-70fe69dbd4cf", name
         assert evidence["pages"] == [7 if position <= 3 else 8 if position <= 58 else 9], name
@@ -158,8 +160,8 @@ def test_the_two_competencias_are_yearmonth_as_the_informe_writes_and_the_files_
 ) -> None:
     """The AN layout writes "(AAAAMM)" in both rows, and every record of ANPA1410 and
     ANRR1401 publishes six digits that are a year from 2000 on and a month from 01 to 12.
-    The DEF binds each field at position 1 to ANOMES2008.CNV. An agent read the pages, and
-    no test reads the PDF, so the ``/field/logical_type`` claim stays ``unreviewed``."""
+    The DEF binds each field at position 1 to ANOMES2008.CNV. No test reads the PDF: a
+    person compared the ``/field/logical_type`` claim with the page it cites (#310)."""
     for fixture in (FIXTURE, FIXTURE_RR):
         frame = dbc_bytes_to_lazyframe(dbc_fixture(fixture).read_bytes(), dataset=AN).collect()
         assert all(re.fullmatch(r"20\d\d(0[1-9]|1[0-2])", value) for value in frame[name])
@@ -167,7 +169,7 @@ def test_the_two_competencias_are_yearmonth_as_the_informe_writes_and_the_files_
     described = {f["field"]["name"]: f for f in sus.describe_dataset(AN)["fields"]}[name]
     assert described["field"]["logical_type"] == "yearmonth"
     (claim,) = [c for c in described["claims"] if c["target"] == "/field/logical_type"]
-    assert claim["status"] == "unreviewed" and claim["reviewer"] is None
+    assert claim["status"] == "verified_in_source" and claim["reviewer"] == "marcelaqs"
     informe, tabwin = claim["evidence"]
     assert informe == {"source_id": "siasus-70fe69dbd4cf", "pages": [page], "locator": locator}
     member = ROOT.joinpath("sources/cnv/sia/APAC_Nefrologia.DEF")
