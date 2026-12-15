@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Dictionaries
+
+- `sia_apac_cirurgia_bariatrica` 0.8.0: `ap_cid_c1` to `ap_cid_c5` take the map of
+  `CNV/CID_COM.CNV`, which `APAC_Pos_Cirurgia_Bariatica.def` binds to them (lines 40 to
+  44), packaged under `sources/cnv/sia/CNV/` with the SHA-256
+  `evidence/2026-11-28-tab-sia-republicado/members.csv` records. Each field holds the one
+  code its DEF line names, or a blank, in every ABO file of the server
+  (`evidence/2026-12-15-sia-abo-amp-cid/`: 1,635 files, 557,210 records, 2014 to 2026).
+  `ap_cid_c2` has the open issue `ap_cid_c2-o243-capitulo-xv`: the table codes diabetes as
+  O24.3, of chapter XV of the ICD-10, and 2,424 of its 17,999 records are of men. The same
+  count finds `co_cidprim` and `co_cidsec` of ABO and `ap_cidpri` and `ap_cidsec` of AMP
+  (917 files, 211,313 records) `0000` in every record; they keep no reference (#312).
+
 ### Notebooks
 
 - `notebooks/tuberculose_colab.ipynb`: a didactic Colab notebook, in Portuguese, that

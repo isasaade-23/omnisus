@@ -29,7 +29,7 @@ os CNV do `sim_obitos_cid9` pelos do pacote do CID-9), com `medir.py`
 ## Tabelas
 
 - `linhas.csv`: por DEF, quantas linhas começam com cada caractere (`""` é linha vazia).
-- `vinculos.csv`: os 443 vínculos de `vinculos.json` (417 campos de dataset; os dois RD de
+- `vinculos.csv`: os 448 vínculos de `vinculos.json` (422 campos de dataset; os dois RD de
   1992 a 2007 citam três DEF por campo), com o DEF e o caractere inicial da linha citada.
 - `fixtures.csv`: por fixture e campo ligado por linha `X` ou `x`, registros com valor não
   branco (`preenchidos`), registros em branco (`brancos`) e registros não brancos cujo
@@ -47,14 +47,14 @@ os CNV do `sim_obitos_cid9` pelos do pacote do CID-9), com `medir.py`
 | Sistema | DEF | Linhas `X` | Linhas `x` | Campos ligados | Por linha `X` | Por linha `x` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | CNES | 12 | 479 | 0 | 75 | 73 | 0 |
-| SIA | 13 | 995 | 10 | 167 | 121 | 0 |
+| SIA | 13 | 995 | 10 | 172 | 126 | 0 |
 | SIH | 7 | 319 | 0 | 79 | 50 | 0 |
 | SIM | 2 | 235 | 16 | 70 | 67 | 3 |
 | SINAN | 4 | 166 | 52 | 5 | 2 | 1 |
 | SINASC | 1 | 49 | 0 | 21 | 21 | 0 |
-| Total | 39 | 2.243 | 78 | 417 | 334 | 4 |
+| Total | 39 | 2.243 | 78 | 422 | 339 | 4 |
 
-Dos 417 campos ligados, 338 (334 por `X`, 4 por `x`) vêm de uma linha que o manual não
+Dos 422 campos ligados, 343 (339 por `X`, 4 por `x`) vêm de uma linha que o manual não
 define; os outros 79 vêm de linhas `L` (41), `T` (20), `C` (12), `D` (5) e `S` (1). Nos
 dois RD de 1992 a 2007, as três linhas de cada campo (uma por DEF) começam com a mesma
 letra. No `Obito_1996_CID10.def`, os 30
@@ -63,13 +63,13 @@ vínculos de `sim_obitos` são 28 linhas `X` e 2 `x` (`seriescfal`, `seriescmae`
 são todos linhas `X`. Os DEF também têm linhas que começam com `H`, `V`, `U`, `l`,
 `?`, `*`, `:`, `_` e espaço; nenhum vínculo vem delas.
 
-**Fixtures.** Nas 44 fixtures, os campos ligados por linha `X` ou `x` têm 971.572 valores
-não brancos; 971.540 são chaves do mapa e 32 não são, todos já com issue aberto:
+**Fixtures.** Nas 44 fixtures, os campos ligados por linha `X` ou `x` têm 971.575 valores
+não brancos; 971.543 são chaves do mapa e 32 não são, todos já com issue aberto:
 `etnia` `X389` (2 registros de `sih_rd_rr_2025_01_excerpt`, issue
 `etnia-x389-x401-sem-fonte`) e `fonte_orc` `00` (30 de `sih_rd_rr_2025_03_excerpt`, issue
-`fonte_orc-00-sem-fonte`). 336 dos 338 campos têm valor não branco em alguma fixture
+`fonte_orc-00-sem-fonte`). 338 dos 343 campos têm valor não branco em alguma fixture
 (`cirurgia` e `exame` de `sim_obitos` só nos excertos de DOEXT, DOINF e DOMAT); `infehosp`
-do RD e do RJ só tem branco. Uma chave pode vir de um intervalo do CNV
+do RD e do RJ e `ap_cid_c2` a `ap_cid_c4` do ABO só têm branco. Uma chave pode vir de um intervalo do CNV
 (`0-9`, `00-99`), que rotula todo código da largura; `RANGE_ONLY` em
 `test_decode_coverage.py` lista os valores das fixtures rotulados só assim.
 

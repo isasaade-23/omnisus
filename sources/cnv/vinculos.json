@@ -215,6 +215,11 @@
       "membro": "CNV/CARAT_AT.CNV",
       "sha256": "a77bb94465f339b74a9fbf8ab0a5b33768d09acea0878a5aea4b473e10c0c62d"
     },
+    "sia/CNV/CID_COM.CNV": {
+      "fonte": "sia-tab-1ce232b217c6",
+      "membro": "CNV/CID_COM.CNV",
+      "sha256": "d38f40dbbe4bc86adb5ebb695d90a99a68c2d103cb9d0071a076d76bc1ed8106"
+    },
     "sia/CNV/CNCDO.CNV": {
       "fonte": "sia-tab-e5812b51d802",
       "membro": "CNV/CNCDO.CNV",
@@ -1274,6 +1279,11 @@
       "campos": {
         "ap_alta": "sia/CNV/ALTA.CNV",
         "ap_catend": "sia/CNV/CARAT_AT.CNV",
+        "ap_cid_c1": "sia/CNV/CID_COM.CNV",
+        "ap_cid_c2": "sia/CNV/CID_COM.CNV",
+        "ap_cid_c3": "sia/CNV/CID_COM.CNV",
+        "ap_cid_c4": "sia/CNV/CID_COM.CNV",
+        "ap_cid_c5": "sia/CNV/CID_COM.CNV",
         "ap_condic": "sia/CNV/TP_GESTAO.CNV",
         "ap_encerr": "sia/CNV/ENCERRAM.CNV",
         "ap_mndif": "sia/CNV/Invasao.CNV",

@@ -27,7 +27,15 @@ VINCULOS = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
 REMAINING = {
     # Flux_Cli.CNV names no blank code; STRR2401 leaves clientel blank in 4 rows (#70).
     ("cnes_estabelecimentos", "cnes_rr_2024_01_mini"): [("clientel", "", 4)],
-    ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini"): [],
+    # ap_cid_c1 to ap_cid_c5 hold their comorbidity's code or a blank: the blank means the
+    # comorbidity was not recorded, and CID_COM.CNV has no line for it (#312).
+    ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini"): [
+        ("ap_cid_c1", "", 843),
+        ("ap_cid_c2", "", 844),
+        ("ap_cid_c3", "", 844),
+        ("ap_cid_c4", "", 844),
+        ("ap_cid_c5", "", 842),
+    ],
     ("sia_apac_laudos_diversos", "sia_ad_rr_2024_01_mini"): [],
     ("sia_apac_medicamentos", "sia_am_rr_2024_01_mini"): [],
     ("sia_apac_quimioterapia", "sia_aq_rr_2024_01_mini"): [],
