@@ -17,6 +17,16 @@
   `docs/pesquisa/index.md` link it.
 - `tests/support/fake_datasus.py`: `serve_many` serves several datasets in one test.
 
+### Dictionaries
+
+- `sia_apac_acompanhamento_bariatrica` (1.5.0): `ap_coidade` takes the age-unit map of
+  the other APAC datasets (`2` Dias, `3` Meses, `4` Anos, `5` Anos (somar 100)), with a
+  `fixture-measure`, `unreviewed` claim and the open issue `ap_coidade-sem-tabela`:
+  `APAC_Cirurgia_Bariatica.DEF` (the DEF that reads `AB*.DBC`), lines 387-388, binds
+  `AP_COIDADE` to `IDADEDET.CNV` and `IDADE18.CNV`, which compare 3 characters, and
+  `ABSE2507` publishes only `4`. `vinculos.json` records the reason in `sem_cnv`, as for
+  the other APAC (#310).
+
 ## v0.5.4 — 2026-12-13
 
 ### Dictionaries
