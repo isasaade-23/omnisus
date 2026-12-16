@@ -17,6 +17,7 @@ schema:
     - name: origem
       type: string
       label: Origem do registro
+      description: 'Banco de dados de origem. Campo interno do sistema.'
       x-decode:
         '1': Oracle (fed)
         '2': FTP (est)
@@ -35,6 +36,17 @@ schema:
             locator: 'NASCIDO.def: XORIGEM, ORIGEM, 1, ORIGEM.CNV; Arquivos Auxiliares para Tabulação a partir
               de 1996/ORIGEM.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: 203840605e2e6d2a6e169a7f0e81badd160e5b3b4eebcadcf62539a2c1ba741b
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [7]
+            locator: 'ORIGEM, colunas Descrição e Características'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -52,12 +64,27 @@ schema:
     - name: codmunnasc
       type: string
       label: Município de nascimento
+      description: 'Código do município de nascimento.'
       x-normalization-hint: lpad_6
       foreignKeys:
         - { fields: codmunnasc, reference: { resource: aux_municipios, fields: codigo_6 } }
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 7a0c8896a9d0dcb2320cac2811e40971a9d0fb2a9fb0a6ac5188eabb3a332293
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [2]
+            locator: 'CODMUNNASC, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: locnasc
       type: string
       label: Local de nascimento
+      description: 'Local onde ocorreu o nascimento.'
       x-decode:
         ? ''
         : Não informado
@@ -102,6 +129,17 @@ schema:
             tests/unit/test_codes_claims.py compara o mapa com o CNV empacotado. A revisora conferiu os dois documentos
             em 2026-11-26; o mapa foi escrito em 2026-11-28. O mapa anterior ao CNV, sem fonte, está no issue
             cnv-difere-do-mapa-anterior.'
+        - target: /field/description
+          value_sha256: d25a6e4d6da032a9483b783c188bcc5f04c8fe7bd3d7e4ad7a52dcd8dea2edfb
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [2]
+            locator: 'LOCNASC, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -110,6 +148,20 @@ schema:
     - name: contador
       type: integer
       label: Contador
+      description: 'Número identificador do registro.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 23e41d10decf2dfe370edd8a5a698f367160c163ffe5f124a82675422c7b0055
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-0ffc45994687
+            pages: [1]
+            locator: 'Posição 1, CONTADOR, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida. A Estrutura de 12/2019 não lista CONTADOR.'
 
     # ========================================================================
     # Dados da Mãe
@@ -204,10 +256,25 @@ schema:
     - name: dtnascmae
       type: date
       label: Data de nascimento da mãe
+      description: 'Data de nascimento da mãe.'
       x-format: ddMMyyyy
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 0dadb31a050ae5503860ef9b67a30959177dfb348fe037d430da31299de50829
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [2]
+            locator: 'DTNASCMAE, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: estcivmae
       type: string
       label: Estado civil da mãe
+      description: 'Situação conjugal da mãe.'
       x-decode:
         ? ''
         : Em branco
@@ -231,6 +298,17 @@ schema:
             locator: 'NASCIDO.def: XEstado Civil, ESTCIVMAE, 1, ESTCIV.CNV; Arquivos Auxiliares para Tabulação
               a partir de 1996/ESTCIV.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: d229381347f7c4dd3ece2d1a93403244aff6d99cbd79d35522a9b5d6a46b0089
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'ESTCIVMAE, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -240,6 +318,7 @@ schema:
     - name: escmae
       type: string
       label: Escolaridade da mãe (faixas)
+      description: 'Escolaridade, em anos de estudo concluídos. Código agregado da escolaridade da mãe para o modelo antigo da DN.'
       x-decode:
         ? ''
         : N Inf
@@ -267,6 +346,17 @@ schema:
             locator: 'NASCIDO.def: XEsc Mae Anos, ESCMAE, 1, INSTRUC.CNV; Arquivos Auxiliares para Tabulação
               a partir de 1996/INSTRUC.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: 626748f1f2047a6cf375dd2a1ebb8c7956b076f6ed0463a01dd4ee7dfab826f9
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [2]
+            locator: 'ESCMAE, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -276,6 +366,7 @@ schema:
     - name: escmae2010
       type: string
       label: Escolaridade da mãe (2010)
+      description: 'Escolaridade 2010.'
       x-decode:
         ? ''
         : N Inf
@@ -300,6 +391,17 @@ schema:
             locator: 'NASCIDO.def: XEsc Mae Serie Concl, ESCMAE2010, 1, ESC2010.CNV; Arquivos Auxiliares para
               Tabulação a partir de 1996/ESC2010.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: b8fae318b2e1949389e6a4a62b8fae1d936bf756e10fd1020604bc1e22ba1ceb
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [2]
+            locator: 'ESCMAE2010, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -311,6 +413,7 @@ schema:
     - name: escmaeagr1
       type: string
       label: Escolaridade da mãe agregada
+      description: 'Escolaridade 2010 agregada.'
       x-decode:
         ? ''
         : N Inf
@@ -351,6 +454,17 @@ schema:
             locator: 'NASCIDO.def: XEsc Mae Agregegado, ESCMAEAGR1, 1, ESCAGR1.CNV; Arquivos Auxiliares para
               Tabulação a partir de 1996/ESCAGR1.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: a32960f20c5701acb0c0064a8b5f38cc0feaa5404ece27b63ad5b9bd7aea6127
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [5]
+            locator: 'ESCMAEAGR1, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -367,12 +481,44 @@ schema:
     - name: seriescmae
       type: string
       label: Série escolar da mãe
+      description: 'Série escolar da mãe.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 3dcc9ce7967a9b5e4aa2f09cda3f292f5d1fd7e21656e3bf9d6498ef8d1ab6a1
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [2]
+            locator: 'SERIESCMAE, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: codocupmae
       type: string
       label: Ocupação da mãe (CBO)
+      description: 'Código da ocupação habitual da mãe, de acordo com a Classificação Brasileira de Ocupações (CBO).'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: e24a64251f1ec2fc860a8c931e8bddee7ce717e2a736199e3561c144b2755d8e
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [2]
+            locator: 'CODOCUPMAE, coluna Descrição'
+          - source_id: sinasc-5956ea4d8e89
+            pages: [26]
+            locator: 'Item 17, Ocupação habitual'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida. ''Ocupação habitual'' e ''de acordo com a Classificação Brasileira de Ocupações'' vêm do Manual de instruções da DN, 4ª ed. (sinasc-5956ea4d8e89, p. 26 do PDF, item 17); a Estrutura diz ''Código de ocupação da mãe conforme tabela do CBO (Código Brasileiro de Ocupações)''.'
     - name: racacormae
       type: string
       label: Raça/cor da mãe
+      description: 'Tipo de raça e cor da mãe.'
       x-decode:
         ? ''
         : N Inf
@@ -395,6 +541,17 @@ schema:
             locator: 'NASCIDO.def: XRaca Cor da Mae, RACACORMAE, 1, RACA.CNV; Arquivos Auxiliares para Tabulação
               a partir de 1996/RACA.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: a9f6c386a993d8908b798383412ffba80180ec5453000112ff290332a9d9971e
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'RACACORMAE, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -402,24 +559,94 @@ schema:
     - name: codmunres
       type: string
       label: Município de residência
+      description: 'Código do município de residência.'
       x-normalization-hint: lpad_6
       foreignKeys:
         - { fields: codmunres, reference: { resource: aux_municipios, fields: codigo_6 } }
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 5fc831105b069121f55a3ff40f4bab430b8c5990586cd5629b39c9cf7eae8c9f
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'CODMUNRES, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: naturalmae
       type: string
       label: Naturalidade da mãe
+      description: 'Se a mãe for estrangeira, constará o código do país de nascimento.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 0f4876054c9c22bda4ae4c5ae46f01da15cd9940a7b99ea4f11b3fee514e30a2
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [2]
+            locator: 'NATURALMAE, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: codmunnatu
       type: string
       label: Município de naturalidade da mãe
+      description: 'Código do município de naturalidade da mãe.'
       x-normalization-hint: lpad_6
       foreignKeys:
         - { fields: codmunnatu, reference: { resource: aux_municipios, fields: codigo_6 } }
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 81316ee589ecd6d67ecbe5f8a191e1274cb23fe9525d57c29cecafcd0113bf96
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [6]
+            locator: 'CODMUNNATU, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: codufnatu
       type: string
       label: UF de naturalidade da mãe
+      description: 'Código da UF de naturalidade da mãe.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 980edab11a8d1c64a3bbb590220c6d478f79b54aebecabebb642d73eca51fa4e
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [6]
+            locator: 'CODUFNATU, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: codpaisres
       type: string
       label: País de residência
+      description: 'Código do país de residência.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 6e477ae225cb92ded377d1a87373815bd073c3e7bdddcec018868dfceb31105e
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [5]
+            locator: 'CODPAISRES, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
 
     # ========================================================================
     # Histórico Obstétrico
@@ -427,18 +654,88 @@ schema:
     - name: qtdgestant
       type: integer
       label: Gestações anteriores
+      description: 'Número de gestações anteriores.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 1610f7103bbbd6210915265041dc715a782f1e27b5d31ee3ebec9032ab48b7a4
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'QTDGESTANT, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: qtdpartnor
       type: integer
       label: Partos vaginais anteriores
+      description: 'Número de partos vaginais.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 716ebe6e4280fad23b6a9b8a7084d4a92c23ff04f3cd6a5e00fc736e96242c2b
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'QTDPARTNOR, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: qtdpartces
       type: integer
       label: Partos cesáreos anteriores
+      description: 'Número de partos cesáreos.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 05397e51c62e2798e24863b87ffb7021dc99adc8e099580eed62be554eafa42a
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'QTDPARTCES, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: qtdfilvivo
       type: integer
       label: Filhos nascidos vivos
+      description: 'Número de filhos vivos.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 50f9cac101e833e98b8b059806d9076e0ab6152cb8783e171a5f9e86a5e510e8
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'QTDFILVIVO, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: qtdfilmort
       type: integer
       label: Filhos mortos
+      description: 'Número de perdas fetais e abortos.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 4fbbbb0bef35921e9c985c05bff4003f0c5c9ff34783d8b4768e291c709374f9
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'QTDFILMORT, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
 
     # ========================================================================
     # Gestação e Pré-natal
@@ -446,6 +743,7 @@ schema:
     - name: gestacao
       type: string
       label: Gestação (faixas semanas)
+      description: 'Semanas de gestação, agrupadas.'
       x-decode:
         ? ''
         : N Inf
@@ -473,6 +771,17 @@ schema:
             locator: 'NASCIDO.def: XDuracao Gestação, GESTACAO, 1, SEMANAS.CNV; Arquivos Auxiliares para Tabulação
               a partir de 1996/SEMANAS.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: aa5be1e8daee0224081ab4164a1f5474b3398abfed90aa60f18a92862eb434aa
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'GESTACAO, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -483,9 +792,24 @@ schema:
     - name: semagestac
       type: integer
       label: Semanas de gestação
+      description: 'Número de semanas de gestação.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 44b9bef2d4d925554a948a76202361b6fd26b5cfe7b68f84b770f337f0b5aa23
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'SEMAGESTAC, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: tpmetestim
       type: string
       label: Método estimativa IG
+      description: 'Método utilizado para verificar o número de semanas de gestação.'
       x-decode:
         ? ''
         : N Inf
@@ -507,6 +831,17 @@ schema:
             locator: 'NASCIDO.def: XMetodo Estimar, TPMETESTIM, 1, TPMETODO.CNV; Arquivos Auxiliares para
               Tabulação a partir de 1996/TPMETODO.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: d57f17c4db303bf82fa1f547ba23747b673b876dd522bcd02b276e5cf433a2e6
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'TPMETESTIM, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -515,13 +850,42 @@ schema:
     - name: dtultmenst
       type: date
       label: Data última menstruação
+      description: 'Data da última menstruação (DUM).'
       x-format: ddMMyyyy
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: ec55cf355f065aa3abf6d85a29ebb9b116b3aa79a4af030166360a52aac1b88e
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'DTULTMENST, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: mesprenat
       type: integer
       label: Mês início pré-natal
+      description: 'Mês de gestação em que iniciou o pré-natal.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 96b17b73e54f08c038cee1d37747ee74a618d519eae5d9c0d06369939d86d78b
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'MESPRENAT, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: consultas
       type: string
       label: Consultas pré-natal (faixas)
+      description: 'Número de consultas de pré-natal, agrupado.'
       x-decode:
         ? ''
         : Não informado
@@ -549,6 +913,17 @@ schema:
             locator: 'NASCIDO.def: XConsultas, CONSULTAS, 1, CONSULT.CNV; Arquivos Auxiliares para Tabulação
               a partir de 1996/CONSULT.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: 3c61785dc9493e72f06f19c5806a91221b04474170174d87f7c3026d35c30160
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'CONSULTAS, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -558,9 +933,24 @@ schema:
     - name: consprenat
       type: integer
       label: Consultas pré-natal (exato)
+      description: 'Número de consultas de pré-natal.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 6c92dbf55ad9fda087db15f998f45a26c7336c88e3d54afd71a4192534d5ae3e
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-0ffc45994687
+            pages: [2]
+            locator: 'Posição 49, CONSPRENAT, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida. A Estrutura de 12/2019 (sinasc-9ac143d5eae6, p. 4) diz ''Número de consultas pré-natal por semana de gestação'', o que não é o que o campo conta; a descrição é a da Estrutura de 1996 a 2019.'
     - name: kotelchuck
       type: string
       label: Índice de Kotelchuck
+      description: 'Códigos de classificação de adequação ao pré-natal (índice de Kotelchuck), gerados pelo sistema.'
       x-decode:
         '1': Não fez pré-natal (Campo33=0)
         '2': Inadequado (Campo34>3 ou Campo34<=3 e Campo33<3)
@@ -582,6 +972,17 @@ schema:
             locator: 'NASCIDO.def: XAdeq acesso PréNatal, KOTELCHUCK, 1, KOTELCHUCK.CNV; Arquivos Auxiliares
               para Tabulação a partir de 1996/KOTELCHUCK.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: 5bfb86c62c8d2a2fe6a8def88f024561b4f630b1ec4b337c422f3ecd83718543
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [6]
+            locator: 'KOTELCHUCK, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida. ''índice de Kotelchuck'' vem da Estrutura de 1996 a 2019 (sinasc-0ffc45994687, p. 2, posição 69).'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -597,6 +998,7 @@ schema:
     - name: gravidez
       type: string
       label: Tipo de gravidez
+      description: 'Tipo de gravidez.'
       x-decode:
         ? ''
         : N inf
@@ -624,6 +1026,17 @@ schema:
             locator: 'NASCIDO.def: XTipo de Gravidez, GRAVIDEZ, 1, GRAVIDEZ.CNV; Arquivos Auxiliares para
               Tabulação a partir de 1996/GRAVIDEZ.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: aea102bd6174f690c710e87af9847b1b25c889a4ed949de2fe7968fcff402cf6
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'GRAVIDEZ, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -632,6 +1045,7 @@ schema:
     - name: parto
       type: string
       label: Tipo de parto
+      description: 'Tipo de parto.'
       x-decode:
         ? ''
         : N Inf
@@ -659,6 +1073,17 @@ schema:
             locator: 'NASCIDO.def: XTipo de Parto, PARTO, 1, PARTO.CNV; Arquivos Auxiliares para Tabulação
               a partir de 1996/PARTO.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: f127b800637f5130d01be64523200029579983285705926494cffd2c79265e73
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'PARTO, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -667,6 +1092,7 @@ schema:
     - name: stcesparto
       type: string
       label: Cesárea antes do trabalho de parto
+      description: 'Cesárea ocorreu antes do trabalho de parto iniciar?'
       x-decode:
         ? ''
         : N Inf
@@ -688,6 +1114,20 @@ schema:
             locator: 'NASCIDO.def: XCesarea Ocorr TParto, STCESPARTO, 1, STPARTO.CNV; Arquivos Auxiliares
               para Tabulação a partir de 1996/STPARTO.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: 91ea989a81736688d4789a6318674068cee5923d982a92ec46eaab418ff61c2e
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'STCESPARTO, coluna Descrição'
+          - source_id: sinasc-5956ea4d8e89
+            pages: [34]
+            locator: 'Campo 39, Cesárea ocorreu antes do trabalho de parto iniciar?'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida. É também a pergunta do campo 39 da DN (sinasc-5956ea4d8e89, p. 34 do PDF).'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -697,6 +1137,7 @@ schema:
     - name: sttrabpart
       type: string
       label: Trabalho de parto induzido
+      description: 'O trabalho de parto foi induzido?'
       x-decode:
         ? ''
         : N Inf
@@ -717,6 +1158,20 @@ schema:
             locator: 'NASCIDO.def: XTrab Parto Induzido, STTRABPART, 1, ANOMAL.CNV; Arquivos Auxiliares para
               Tabulação a partir de 1996/ANOMAL.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: 881888a9590c4c4ce27bbca5dd2a41212e32c3959f9539aa9e73e265756174c4
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'STTRABPART, coluna Descrição'
+          - source_id: sinasc-5956ea4d8e89
+            pages: [34]
+            locator: 'Campo 37, O trabalho de parto foi induzido?'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida. A pergunta é a do campo 37 da DN, no Manual de instruções da DN, 4ª ed. (sinasc-5956ea4d8e89, p. 34 do PDF); a Estrutura diz ''Houve indução do Trabalho de parto?''.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -734,6 +1189,7 @@ schema:
     - name: tpapresent
       type: string
       label: Apresentação fetal
+      description: 'Tipo de apresentação do recém-nascido.'
       x-decode:
         ? ''
         : N Inf
@@ -755,6 +1211,17 @@ schema:
             locator: 'NASCIDO.def: XParto Apresentacao, TPAPRESENT, 1, PARAPRE.CNV; Arquivos Auxiliares para
               Tabulação a partir de 1996/PARAPRE.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: c411d968aab511c04a1aa4f6abbe7dcfc87ada8d3e70f4aafd0de22fcb3708c8
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [4]
+            locator: 'TPAPRESENT, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -763,6 +1230,7 @@ schema:
     - name: tpnascassi
       type: string
       label: Assistência ao nascimento
+      description: 'Formação da pessoa que assistiu ao parto. Em partos assistidos por equipe multiprofissional, formação da pessoa que coordenou os trabalhos.'
       x-decode:
         ? ''
         : N Inf
@@ -785,6 +1253,17 @@ schema:
             locator: 'NASCIDO.def: XNasc Assistido, TPNASCASSI, 1, TPASSIST.CNV; Arquivos Auxiliares para
               Tabulação a partir de 1996/TPASSIST.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: 0578325374d08551f01d66906894b0d696cfcdcda8ae1d4e7164f09ba814d5cb
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [5]
+            locator: 'TPNASCASSI, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -793,6 +1272,7 @@ schema:
     - name: tprobson
       type: string
       label: Classificação de Robson
+      description: 'Código do Grupo de Robson, gerado pelo sistema.'
       x-decode:
         '01': 01 Nulípara, gest un, cefál >37sem, tp espontaneo
         '02': 02 Nulípara, gest un, cefál >37sem c/ind CS préTP
@@ -819,6 +1299,17 @@ schema:
             locator: 'NASCIDO.def: XClassif. Robson, TPROBSON, 1, ROBSON.CNV; Arquivos Auxiliares para Tabulação
               a partir de 1996/ROBSON.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: 4dd3670eafc4ba98f35e69410468c8a5f7ccc0643810824da44ebbe62ce393d3
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [6]
+            locator: 'TPROBSON, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -840,11 +1331,8 @@ schema:
     - name: paridade
       type: string
       label: Paridade
+      description: 'Define se é a primeira gravidez ou se teve mais de uma. Variável calculada pelo sistema.'
       x-decode: { "0": "Nulípara", "1": "Multípara" }
-
-    # ========================================================================
-    # Recém-Nascido
-    # ========================================================================
       x-metadata:
         claims:
         - target: /field/codes
@@ -861,6 +1349,17 @@ schema:
             pages: [2]
             locator: 'PARIDADE: 1 – Multípara; 0- Nulípara'
           note: 'Os códigos 0 e 1 e os rótulos batem. O PDF lista também o 9 (ignorado), que o x-decode não rotula.'
+        - target: /field/description
+          value_sha256: 4eb006e6ed3ecf9b6bae91cfec786f7cb2c3ea9a344a84cf626e8495e8ba3883
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-0ffc45994687
+            pages: [2]
+            locator: 'Posição 68, PARIDADE, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida. A Estrutura de 12/2019 (sinasc-9ac143d5eae6, p. 6) diz só ''Variável calculada pelo sistema''; a primeira frase é a da Estrutura de 1996 a 2019.'
         issues:
         - id: paridade-9-so-no-estrutura-para-cd
           status: open
@@ -869,17 +1368,50 @@ schema:
             p. 2, posição 68) escreve só "1 – Multípara; 0- Nulípara." Nenhuma das 13.091 linhas do DNRR2022.dbc
             (tests/fixtures/dbc/sinasc_rr_2022_mini.dbc) traz 9: são 3.739 com 0 e 9.352 com 1. O 9 fica sem
             rótulo até um arquivo real trazê-lo.'
+
+    # ========================================================================
+    # Recém-Nascido
+    # ========================================================================
     - name: dtnasc
       type: date
       label: Data de nascimento
+      description: 'Data do nascimento do recém-nascido.'
       x-format: ddMMyyyy
       constraints: { required: true }
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: fa422842a3fa9f433f75c6497e9bd92891c2f5879a88c431dfdc60451d150cd3
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [1]
+            locator: 'DTNASC, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: horanasc
       type: string
       label: Hora de nascimento
+      description: 'Horário exato ou aproximado do nascimento do recém-nascido.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 502dd28cb770b485186a27f836b13810e4cccfb2d6a39787b762ed81ff9ea031
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [1]
+            locator: 'HORANASC, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: sexo
       type: integer
       label: Sexo
+      description: 'Sexo do recém-nascido.'
       x-decode:
         '0': I
         '1': M
@@ -901,6 +1433,17 @@ schema:
             locator: 'NASCIDO.def: XSexo, SEXO, 1, SEXO.CNV; Arquivos Auxiliares para Tabulação a partir de
               1996/SEXO.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: e76e73c42558b47f971af3af164d34d96628997108da7cb92528947038a0b2b0
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [1]
+            locator: 'SEXO, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -911,6 +1454,7 @@ schema:
     - name: racacor
       type: string
       label: Raça/cor do recém-nascido
+      description: 'Cor ou raça do recém-nascido.'
       x-decode:
         ? ''
         : N Inf
@@ -933,6 +1477,17 @@ schema:
             locator: 'NASCIDO.def: XRaca Cor Nascido, RACACOR, 1, RACA.CNV; Arquivos Auxiliares para Tabulação
               a partir de 1996/RACA.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: d1ad31209d003e6976f7f36477c35eaff847b1788874a7cdd98f23ddc8a9aab9
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [1]
+            locator: 'RACACOR, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -940,17 +1495,60 @@ schema:
     - name: peso
       type: integer
       label: Peso ao nascer (g)
+      description: 'Peso em gramas verificado até a 5ª hora após o nascimento.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 0b2d87bb94038ad8aec8c9a6728c81fffbd69203cc6f5a9b6b4aad8c26302284
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [1]
+            locator: 'PESO, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: apgar1
       type: integer
       label: Apgar 1º minuto
+      description: 'Valor do índice de Apgar, medido no 1º minuto de vida.'
       constraints: { minimum: 0, maximum: 10 }
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: d97c00555a42b4aaeeff44a110b4b1bfab1bf01e52ec1e3476ad5ac43f2015fe
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [1]
+            locator: 'APGAR1, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: apgar5
       type: integer
       label: Apgar 5º minuto
+      description: 'Valor do índice de Apgar, medido no 5º minuto de vida.'
       constraints: { minimum: 0, maximum: 10 }
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 566bb707d1173c12e7e63e35c46c4866790b52df283a6d281864ab85b400940f
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [1]
+            locator: 'APGAR5, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: idanomal
       type: string
       label: Anomalia congênita
+      description: 'Anomalia congênita identificada no momento do nascimento.'
       x-decode:
         ? ''
         : N Inf
@@ -977,6 +1575,17 @@ schema:
             locator: 'NASCIDO.def: XAnomalia detectada, IDANOMAL, 1, IDANOMAL.CNV; Arquivos Auxiliares para
               Tabulação a partir de 1996/idanomal.cnv'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: f5c6f180e779535ae9ecb4c34f154819869301ffd54df8f67d47c4d5cf53531c
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [1]
+            locator: 'IDANOMAL, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -991,6 +1600,20 @@ schema:
     - name: idadepai
       type: integer
       label: Idade do pai
+      description: 'Idade do pai.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: b21a9987ba447b7daef2ef219b4bec5be9906355d19c5d325084df154146101b
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [3]
+            locator: 'IDADEPAI, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
 
     # ========================================================================
     # Responsável pelo Preenchimento
@@ -998,6 +1621,7 @@ schema:
     - name: tpfuncresp
       type: string
       label: Função do responsável
+      description: 'Função exercida pelo responsável pelo preenchimento da declaração.'
       x-decode:
         ? ''
         : N Inf
@@ -1021,6 +1645,17 @@ schema:
             locator: 'NASCIDO.def: XDN preenchida por, TPFUNCRESP, 1, TPFUNC.CNV; Arquivos Auxiliares para
               Tabulação a partir de 1996/TPFUNC.CNV'
           note: Mapa do CNV; o mapa anterior está no issue cnv-difere-do-mapa-anterior.
+        - target: /field/description
+          value_sha256: f66aa144e62cc2e7b28e323815f16793f81bd96649d76e7d84c3dbb7738d9902
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [5]
+            locator: 'TPFUNCRESP, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: cnv-difere-do-mapa-anterior
           status: resolved
@@ -1029,6 +1664,7 @@ schema:
     - name: tpdocresp
       type: string
       label: Tipo de documento do responsável
+      description: 'Tipo de documento do responsável pelo preenchimento da declaração.'
       x-decode:
         "1": "CNES"
         "2": "CRM"
@@ -1049,6 +1685,17 @@ schema:
             - 5
             locator: 'TPDOCRESP, Caracter 1: 1 - CNES, 2 - CRM, 3 - COREN, 4 - RG, 5 - CPF'
           note: Mapa igual ao da página.
+        - target: /field/description
+          value_sha256: 6cf0532b9cf508d5711c2bec195642c88b881b21441e6d3a121fd883e837eb4e
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [5]
+            locator: 'TPDOCRESP, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: tpdocresp-0-sem-fonte
           status: open
@@ -1057,7 +1704,21 @@ schema:
     - name: dtdeclarac
       type: date
       label: Data da declaração
+      description: 'Data do preenchimento da declaração.'
       x-format: ddMMyyyy
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 7b83781d35e1bedf708b20ed8294cf60f512a3fa303b9d5d0ddef458eb9222e2
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [5]
+            locator: 'DTDECLARAC, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
 
     # ========================================================================
     # Administrativo / Sistema
@@ -1065,24 +1726,95 @@ schema:
     - name: numerolote
       type: string
       label: Número do lote
+      description: 'Número do lote. Campo interno do sistema.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 2a064fcb7db263b9deb860df4bf7d1704fcf815f8f059f33f8a2005db8721202
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [7]
+            locator: 'NUMEROLOTE, colunas Descrição e Características'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: dtcadastro
       type: date
       label: Data de cadastro
+      description: 'Data do cadastro da DN no sistema. Campo interno do sistema.'
       x-format: ddMMyyyy
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: f145650baa820c7f5e6ffe9ee21ba026807c792f30f008d503ab594241ae66fe
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [7]
+            locator: 'DTCADASTRO, colunas Descrição e Características'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: dtrecebim
       type: date
       label: Data de recebimento
+      description: 'Data do último recebimento do lote, dada pelo Sisnet.'
       x-format: ddMMyyyy
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: a46964039a0a6ac8ba7dcd5fb0ef48da1135b6b3d09f5660a51da181d9903a1e
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [7]
+            locator: 'DTRECEBIM, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: dtrecoriga
       type: date
       label: Data recebimento original
+      description: 'Data de recebimento original calculada pelo sistema: copia DTRECORIG; se nula, DTRECEBIM; se esta também for nula, DTCADASTRO. Campo interno do sistema.'
       x-format: ddMMyyyy
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 97acb930d026e0479dddd72f575e8b4dfee531a3c71f0e62ba827fccc4decd15
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [6]
+            locator: 'DTRECORIGA, colunas Descrição e Características'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: versaosist
       type: string
       label: Versão do sistema
+      description: 'Versão do sistema. Campo interno do sistema.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 9ed61573b19276a67b551fd2fb668c248b64d9090af6d5bfaa1eace59d6eb237
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [7]
+            locator: 'VERSAOSIST, colunas Descrição e Características'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: stdnepidem
       type: string
       label: Status DN epidemiológica
+      description: 'Status de DN epidemiológica. Campo interno do sistema.'
       x-decode: { "0": "Não", "1": "Sim" }
       x-metadata:
         claims:
@@ -1100,9 +1832,21 @@ schema:
             pages: [2]
             locator: 'STDNEPIDEM: Status de DO Epidemiológica. Valores: 1 – SIM; 0 – NÃO'
           note: 'Códigos e rótulos batem com o PDF. O NASCIDO.def (linha 19) liga o campo a DNNOVA.CNV, que escreve o código na coluna 60, fora do layout (ver o sem_cnv de vinculos.json).'
+        - target: /field/description
+          value_sha256: 4b1a12af028357230977b40295a204b908d5b9dc56055971e2d13eefff7a4098
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [5]
+            locator: 'STDNEPIDEM, colunas Descrição e Características'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
     - name: stdnnova
       type: string
       label: Status DN nova
+      description: 'Status de DN nova. Campo interno do sistema.'
       x-decode:
         "0": "Não"
         "1": "Sim"
@@ -1122,6 +1866,17 @@ schema:
             pages: [2]
             locator: 'STDNNOVA: Status de DO Nova. Valores: 1 – SIM; 0 – NÃO'
           note: 'Rótulos do documento: STDNNOVA é o status de DN Nova, 1 Sim e 0 Não.'
+        - target: /field/description
+          value_sha256: 7f72c540291dcb67cff4c5b05a2362728fae91c79553f986b6f82f3ec7c14917
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-9ac143d5eae6
+            pages: [5]
+            locator: 'STDNNOVA, colunas Descrição e Características'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida.'
         issues:
         - id: stdnnova-rotulo-sem-fonte
           status: resolved
@@ -1129,6 +1884,20 @@ schema:
     - name: difdata
       type: integer
       label: Diferença de datas (dias)
+      description: 'Diferença entre a data de nascimento e a data do recebimento original da DN ([DTNASC] – [DTRECORIGA]). Campo interno do sistema.'
+      x-metadata:
+        claims:
+        - target: /field/description
+          value_sha256: 9a55287df3059abe2e0c08e54bc6f0fb4c8911c9f0938ffb5e01790d4e8c30bd
+          status: verified_in_source
+          checked_at: '2026-12-16'
+          method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+          reviewer: marcelaqs
+          evidence:
+          - source_id: sinasc-0ffc45994687
+            pages: [1]
+            locator: 'Posição 35, DIFDATA, coluna Descrição'
+          note: 'Revisão humana de marcelaqs em 2026-12-16, na página citada. Transcrição do documento, com a ortografia corrigida. A Estrutura de 12/2019 (sinasc-9ac143d5eae6, p. 7) diz ''data de óbito'' e ''DO'', texto do SIM; a descrição é a da Estrutura de 1996 a 2019.'
 
     # ========================================================================
     # Partições (adicionadas pela importação)
@@ -1168,7 +1937,7 @@ schema:
 x-source-format: dbc
 x-source-family: datasus_ftp
 x-source-prefix: DN
-x-version: "2.8.0"
+x-version: "2.9.0"
 x-analytics:
   version: 1.0.0
   applicability_policy: exact_audited_source_identity
