@@ -14,7 +14,13 @@ Cada tabela vem de um instrumento ou laudo diferente:
 - `sia_bpa_individualizado` (prefixo `BI`): Boletim de Produção Ambulatorial
   Individualizado (BPA-I), instituído pela Portaria SAS/MS nº 709/2007 para registrar
   informações sobre os usuários do SUS e sua situação de saúde pela CID
-  (Informe SIASUS 2019-07, p. 17).
+  (Informe SIASUS 2019-07, p. 17). A portaria divide o BPA em consolidado, com
+  informações agregadas, e individualizado, com identificação do usuário e município de
+  residência (art. 1º). O formulário do BPA-I de 2007, indicado no informe (p. 3, nota
+  5), pede em cada linha CNS do usuário, nome, data de nascimento, município de
+  residência, sexo, data do atendimento, procedimento, quantidade, CID-10, caráter do
+  atendimento, raça/cor e número da autorização; o do BPA-C pede só procedimento, CBO,
+  idade e quantidade.
 - `sia_apac_medicamentos` (prefixo `AM`): Laudo de Medicamentos da APAC
   (Informe SIASUS 2019-07, p. 5), com peso, altura, transplante e gestante do paciente
   (p. 7).
@@ -184,6 +190,9 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   campo em `src/omnisus/data/dicionarios/sia_bpa_individualizado.yaml`).
 - `ap_natjur` (natureza jurídica do estabelecimento) tem rótulo em nove bases de APAC
   (AQ, AR, AM, AD, ABO, AB, AN, ACF e ATD), pela tabela `natjurc.cnv` do `TAB_SIA.zip`.
+  - A natureza jurídica vem do CNES, que segue o CNPJ da Receita Federal (Informe SIASUS
+    2019-07, p. 5, nota 11); a Portaria SAS/MS nº 1.319/2014 agrupa os códigos pela
+    classificação da CONCLA (art. 2º), mas não traz a tabela de códigos.
   - O campo só existe nos arquivos de 2011-12, em parte dos de 2014-10 e de 2016-07 em
     diante; o valor em branco fica sem rótulo.
   - O vínculo vem do `APAC_Dados_Comuns.DEF`, e não do DEF de cada base. A issue
@@ -209,8 +218,9 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   medido. Numa série da proporção de raça/cor sem informação, a queda em 2023-04 é da
   regra, não da qualidade do registro.
 - O CNS do paciente vem cifrado (`cns_pac` na RAAS, "criptografia";
-  Informe SIASUS 2019-07, p. 16), e os dicionários marcam os campos de CNS cifrado com
-  `x-crypto: datasus-cns` (`src/omnisus/data/dicionarios/sia_*.yaml`).
+  Informe SIASUS 2019-07, p. 16). O formulário do BPA-I coleta o CNS do usuário sem
+  cifra; a cifra é da publicação. Os dicionários marcam os campos de CNS cifrado
+  com `x-crypto: datasus-cns` (`src/omnisus/data/dicionarios/sia_*.yaml`).
 - O identificador do profissional não é cifrado: `cnsprof` (BPA-I) e `pa_cnsmed` (PA)
   vêm como o arquivo do DATASUS os publica, assim como `sp_pf_doc` nos serviços
   profissionais do SIH. Por isso os arquivos de teste deixam essas colunas em branco
@@ -297,6 +307,30 @@ Passo a passo com as sete tabelas, análise e procedência:
   `70fe69dbd4cf0827452e3c265d8d83ebeabe145f63a7e054e57c7848d070c8dc`, conferido de novo
   em 2026-09-13. Registro: `src/omnisus/data/dicionarios/sources/registry.json`. Em 2026-09-13, o
   diretório `/dissemin/publicos/SIASUS/200801_/Doc` só continha este informe.
+- Portaria SAS/MS nº 709, de 27 de dezembro de 2007, Ministério da Saúde / Secretaria de
+  Atenção à Saúde (Saúde Legis):
+  <https://bvsms.saude.gov.br/bvs/saudelegis/sas/2007/prt0709_27_12_2007.html> —
+  consultado em 2026-12-15; SHA-256
+  `ec9dbfd3cd31bb003b0addc1e7a4e771c172bc1dd58039268e811fc561122fa0`. Registro:
+  `src/omnisus/data/dicionarios/sources/registry.json`.
+- Portaria SAS/MS nº 1.319, de 24 de novembro de 2014, Ministério da Saúde / Secretaria
+  de Atenção à Saúde (Saúde Legis):
+  <https://bvsms.saude.gov.br/bvs/saudelegis/sas/2014/prt1319_24_11_2014.html> —
+  consultado em 2026-12-15; SHA-256
+  `59d2793eab31f3451e88d91dc03feb9cf6ce7ae231a5f085c72f321b350cbafc`. Registro:
+  `src/omnisus/data/dicionarios/sources/registry.json`.
+- Boletim de Produção Ambulatorial Individualizado (BPA-I), formulário de 2007,
+  Ministério da Saúde / DATASUS:
+  <ftp://ftp.datasus.gov.br/siasus/documentos/BPA-INDIVIDUALIZADO_15122007.pdf> —
+  consultado em 2026-12-15; SHA-256
+  `3561f118a4f4e64c8e3811e6ccd5cd7847e3ab5c063a593c851d20d3b6eef0ce`. Registro:
+  `src/omnisus/data/dicionarios/sources/registry.json`.
+- Boletim de Produção Ambulatorial Consolidado (BPA-C), formulário de 2007, Ministério da
+  Saúde / DATASUS:
+  <ftp://ftp.datasus.gov.br/siasus/Documentos/BPA-CONSOLIDADO_20122007.pdf> —
+  consultado em 2026-12-15; SHA-256
+  `25fe726d5508ac4f80ce5b0b3fb0ec17bbdb7384ffab6150a28d32746557c1eb`. Registro:
+  `src/omnisus/data/dicionarios/sources/registry.json`.
 - Censo do CNS do paciente em branco nos arquivos do SIA, lido em 2026-10-08, com o
   SHA-256 de cada arquivo:
   <https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-10-08-cns-vazio-sia/README.md>.

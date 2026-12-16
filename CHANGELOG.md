@@ -17,6 +17,16 @@
   `docs/pesquisa/index.md` link it.
 - `tests/support/fake_datasus.py`: `serve_many` serves several datasets in one test.
 
+### Docs
+
+- `docs/sources/sia.md` cites, in its text and in "Fontes", four documents the Informe
+  SIASUS 2019-07 links: Portaria SAS/MS nº 709/2007 (BPA split into consolidated and
+  individualised, art. 1), the 2007 BPA-I and BPA-C forms (the BPA-I form asks for the
+  user's CNS unencrypted; encryption belongs to publication) and Portaria SAS/MS nº
+  1.319/2014 (the CNES groups legal natures by the CONCLA classification, art. 2, with no
+  code table). The four enter `sources/registry.json` with their SHA-256, retrieved on
+  2026-12-15 (#310).
+
 ## v0.5.4 — 2026-12-13
 
 ### Dictionaries
