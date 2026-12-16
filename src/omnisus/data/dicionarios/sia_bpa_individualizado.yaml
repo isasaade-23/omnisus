@@ -4,7 +4,7 @@ profile: tabular-data-resource
 # latin-1 e OBRIGATORIO: o CNS cifrado usa bytes 0x7B-0x84 e 0x81 e
 # indefinido em cp1252 (UnicodeDecodeError). Medido em BIAC2401/BIRR2401.
 encoding: latin-1
-x-version: "0.10.1"
+x-version: "0.10.2"
 schema:
   fields:
     # ========================================================================
@@ -300,6 +300,11 @@ schema:
     - name: nat_jur
       type: string
       label: Natureza jurídica do estabelecimento
+      x-metadata:
+        issues:
+        - id: bpai-sem-def
+          status: open
+          description: 'Sem mapa: o TAB_SIA (e5812b51d802) não tem DEF do BPA-I; nenhum dos 13 DEF empacotados lê BI*.DBC (APAC_Dados_Comuns.DEF lê A?*.DBC). Producao_Ambulatorial.DEF (linhas 138-139, PA*.DBC), Atencao_Domiciliar.def (linhas 231-232, sad*.dbc) e RAAS_Psicossocial.def (linhas 276-277, PS*.dbc) ligam o campo de natureza jurídica a CNV/NATJURC.CNV, o que não diz que o BPA-I segue essa tabela. O Informe Técnico SIASUS 2019-07 (p. 18, leiaute BIUFAAMM.DBF) traz "NAT_JUR CHAR (4) Código da Natureza Jurídica", sem códigos; a nota 11 (p. 5) diz que o código vem do CNES, pelo CNPJ. BIRR2401: NAT_JUR ''2062'' em 4.467 linhas, ''1236'' em 3.584, ''1244'' em 3.389, ''2232'' em 644 e ''2240'' em 15, todos chaves do natjurc.cnv.'
     - name: ano
       type: integer
       label: Ano

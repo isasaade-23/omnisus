@@ -598,6 +598,33 @@ def test_the_comparison_report_gaps_are_closed(dbc_fixture, dataset, fixture, fi
             "ap_coidade",
             {"4": "Anos", "5": "Anos (somar 100)"},
         ),
+        # Producao_Ambulatorial.DEF lines 138-139, Atencao_Domiciliar.def lines 231-232 and
+        # RAAS_Psicossocial.def lines 276-277 bind the field to NATJURC.CNV (lines C and S),
+        # the table the APAC (AP_NATJUR) and the SIH (#7, decision 5) take (#310).
+        (
+            "sia_producao_ambulatorial",
+            "sia_pa_rr_2024_01_mini",
+            "pa_nat_jur",
+            {
+                "1236": "123-6 Estado ou Distrito Federal",
+                "1244": "124-4 Municipio",
+                "2062": "206-2 Sociedade Empresaria Limitada",
+                "2232": "223-2 Sociedade Simples Pura",
+                "2240": "224-0 Sociedade Simples Limitada",
+            },
+        ),
+        (
+            "sia_atencao_domiciliar",
+            "sia_sad_ma_2018_10_mini",
+            "nat_jur",
+            {"1244": "124-4 Municipio"},
+        ),
+        (
+            "sia_psicossocial",
+            "sia_ps_rr_2024_01_mini",
+            "nat_jur",
+            {"1236": "123-6 Estado ou Distrito Federal", "1244": "124-4 Municipio"},
+        ),
         # #6: IDADEDET.CNV reads 500-530 as 100 to 130 years; the unit '5' alone is
         # measured, not read, and says to add 100.
         (
@@ -869,13 +896,14 @@ def test_amp_age_unit_and_sex_stay_undecoded_without_a_def(dbc_fixture):
         ("catend", {"01", "02", "03", "04", "05"}),
         ("mn_ind", {"I", "M"}),
         ("complex", {"0", "1", "2", "3"}),
+        ("nat_jur", {"1236", "1244", "2062", "2232", "2240"}),
     ],
 )
 def test_bpai_fields_stay_undecoded_without_a_def(dbc_fixture, field, published):
     """None of the 13 packaged TAB_SIA DEF reads BI*.DBC (APAC_Dados_Comuns.DEF, packaged
     for AP_NATJUR in #183, reads A?*.DBC), so no DEF binds a BPA-I field to a table. The DEF of another product (PS, SAD, PA) binding a field of
     the same or another name does not say BPA-I follows that table: BIRR2401 holds the
-    codes, and the four fields get no map."""
+    codes, and the five fields get no map."""
     masks = [
         line.upper()
         for path in Path(str(CNV / "sia")).iterdir()

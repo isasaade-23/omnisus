@@ -1401,6 +1401,7 @@
       "campos": {
         "cob_esf": "sia/CNV/COBERTURA.CNV",
         "loc_realiz": "sia/CNV/LOC_REALIZ.CNV",
+        "nat_jur": "sia/CNV/natjurc.cnv",
         "racacor": "sia/CNV/RACA_COR.CNV",
         "sexopac": "sia/CNV/SEXO.CNV",
         "sit_rua": "sia/CNV/SIT_RUA.CNV"
@@ -1649,6 +1650,7 @@
         "pa_indica": "sia/CNV/INDICA.cnv",
         "pa_mn_ind": "sia/CNV/MANT_IND.CNV",
         "pa_motsai": "sia/CNV/MOTSAIPE.CNV",
+        "pa_nat_jur": "sia/CNV/natjurc.cnv",
         "pa_nivcpl": "sia/CNV/COMPLEX.CNV",
         "pa_obito": "sia/CNV/OBITO.CNV",
         "pa_perman": "sia/CNV/PERMANEN.CNV",
@@ -2064,6 +2066,7 @@
         "destinopac": "sia/CNV/destino.cnv",
         "mn_ind": "sia/CNV/MANT_IND.CNV",
         "mot_cob": "sia/CNV/MOTSAIPE.CNV",
+        "nat_jur": "sia/CNV/natjurc.cnv",
         "origem_pac": "sia/CNV/origem.cnv",
         "racacor": "sia/CNV/RACA_COR.CNV",
         "sexopac": "sia/CNV/SEXO.CNV"
