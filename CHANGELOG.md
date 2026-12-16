@@ -17,6 +17,20 @@
   `docs/pesquisa/index.md` link it.
 - `tests/support/fake_datasus.py`: `serve_many` serves several datasets in one test.
 
+### Dictionaries
+
+- `sinasc_1994_1995` 1.3.0: NASC98.HLP, the help file of the CD-ROM Nascidos Vivos 1994 a
+  1998 that `dictionary_url` already named, enters `sources/registry.json`
+  (`sinasc-c3dbcc8a407b`). 29 of the 30 DNR fields take the text of its topic "Definição
+  dos registros de nascidos vivos", with spelling corrected and a `/field/description` claim
+  whose locator names the field in the topic (a help file has no pages). `raccor` and
+  `instr_mae` correct two slips the claim notes record ("do falecido", "do pai").
+  `contador` gets a `not_found` claim: the topic's first field is CODIGO, the DN number, and
+  the files count records there. marcelaqs checked each text against the help file, so the
+  claims are `verified_in_source`. The `data-incompleta` issues of `data_cart` and
+  `data_nasc` cite the topic "Observações quanto as datas", which says unknown parts of a date
+  are zeros or blank. `tests/unit/test_sinasc_1994_1995_descricoes.py` pins it.
+
 ## v0.5.4 — 2026-12-13
 
 ### Dictionaries

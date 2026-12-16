@@ -59,13 +59,21 @@ publicados = sus.available_releases("sinasc_nascidos_vivos", ufs=["RR"], refresh
 
 `sinasc_1994_1995` lê `SINASC/1994_1995/Dados/DNRES`, com arquivos `DNR` + UF + ano
 (`DNRRR1995.dbc`), 1994 e 1995. `DNBR1994.dbc` e `DNBR1995.dbc`, no mesmo diretório, são
-o Brasil. A documentação dessa era no servidor é `Doc/NASC98.HLP`. Os dicionários dessas linhas são o inventário físico do descritor DBF de uma fixture real (`scripts/gen_dicionario.py`): nomes e tipos, sem rótulos de categoria.
+o Brasil. A documentação dessa era no servidor é `Doc/NASC98.HLP` (`sinasc-c3dbcc8a407b`), a
+ajuda do CD-ROM Nascidos Vivos 1994 a 1998. As descrições dos campos vêm do tópico
+"Definição dos registros de nascidos vivos" dessa ajuda, revistas por pessoa; os campos
+continuam sem rótulos de categoria. Duas descrições corrigem a ajuda, que chama `RACACOR`
+de raça/cor "do falecido" e `INSTR_MAE` de instrução "do pai". O tópico não tem
+`CONTADOR`: seu primeiro campo é `CODIGO`, o número da DN, e nos arquivos `contador`
+conta os registros (1, 2, 3…).
 
 `data_nasc` e `data_cart` têm 8 algarismos, mas seguem texto, sem formato de data: em
 `DNRRR1995`, `data_nasc` grava `19950000` (mês e dia 00) num dos 7.020 registros, e
-`data_cart` grava `00000000` em 7.016 e `19951200` (dia 00) em um. Os outros valores leem
-como `yyyyMMdd`; converta na consulta, sabendo que esses não são datas (issue
-`data-incompleta` de cada campo).
+`data_cart` grava `00000000` em 7.016 e `19951200` (dia 00) em um. A ajuda explica: as
+datas estão sempre em `aaaammdd`, e o que não se sabe (dia ou mês) fica com zeros ou em
+branco (tópico "Observações quanto as datas"). Os outros valores leem como `yyyyMMdd`;
+converta na consulta, sabendo que esses não são datas (issue `data-incompleta` de cada
+campo).
 
 ## Armadilhas
 
