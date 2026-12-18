@@ -175,11 +175,23 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   descarta, com `AP_TPPRE`, `AP_APACAN`, `AP_DTOOCOR` e `CO_CIDPRIM` no lugar daqueles
   quatro, e os campos de acompanhamento que só o DEF pós-cirurgia liga
   (`tests/unit/sources/datasus_ftp/test_sia_apac.py`, docstring do módulo).
-- No `ABO`, `ap_mn_ind` e `ap_cid_c1` a `ap_cid_c5` ficam sem rótulos. O DEF pós-cirurgia
-  liga `AP_MN_IND` a `MANT_IND.CNV` sem a pasta `CNV/` (linha 241), um caminho que não é o
-  do `CNV/MANT_IND.CNV` empacotado (`vinculos.json`, `sem_cnv`); o `AB` usa esse CNV. Os
-  campos de comorbidade são ligados a `CNV/CID_COM.CNV`, que não está entre os membros
-  do `TAB_SIA.zip` que o pacote arquiva (`vinculos.json`, `membros`).
+- No `ABO`, `ap_mn_ind` fica sem rótulos. O DEF pós-cirurgia liga `AP_MN_IND` a
+  `MANT_IND.CNV` sem a pasta `CNV/` (linha 241), um caminho que não é o do
+  `CNV/MANT_IND.CNV` empacotado (`vinculos.json`, `sem_cnv`); o `AB` usa esse CNV.
+- No `ABO`, `ap_cid_c1` a `ap_cid_c5` não são campos de CID livres: cada um é uma
+  comorbidade, que o título da sua linha no DEF pós-cirurgia nomeia (linhas 40 a 44), e
+  guarda o código dela ou fica em branco. Os cinco têm o mapa do `CNV/CID_COM.CNV`, que o
+  DEF liga a eles: `I10` hipertensão, `O243` diabetes, `E780` dislipidemia, `M199` artrose
+  e `G473` apneia. Em todos os arquivos ABO do servidor (1.635, de 2014-01 a 2026-09),
+  cada campo só tem o seu código ou branco (`evidence/2026-12-15-sia-abo-amp-cid/`). O
+  branco não tem rótulo: a comorbidade não foi registrada.
+- O diabetes do `ABO` vem como `O243`, código do capítulo XV da CID-10 (gravidez, parto e
+  puerpério), "Diabetes mellitus pre-existente NE" na `aux_cid10`. Dos 17.999 registros
+  com `O243` em `ap_cid_c2`, 2.424 são de homens: o código marca diabetes em geral. Quem
+  conta códigos do capítulo XV, como numa medida de morbidade materna, ou liga o campo à
+  `aux_cid10`, inclui esses registros (issue `ap_cid_c2-o243-capitulo-xv`). `ap_cid_co`,
+  a outra comorbidade, que nenhuma linha do DEF liga, tem 166 códigos diferentes em 4.969
+  registros, todos com linha na `aux_cid10`; `O243` está em 90 deles, 11 de homens.
 - Os dicionários de APAC e da RAAS psicossocial foram gerados do cabeçalho de arquivos
   DBF reais de 2024, não do informe técnico, e muitos rótulos só repetem o nome do campo
   (`src/omnisus/data/dicionarios/sia_apac_*.yaml` e `sia_psicossocial.yaml`,
@@ -427,7 +439,11 @@ dos testes (AD de RR e SP, PS de RR e SP, AM e ATD de RR, AN do PA, SAD do MA), 
 `sia_apac_cirurgia_bariatrica` (`ABO`) declara referência a `aux_cid10.codigo` só em
 `ap_cidcas`. O DEF pós-cirurgia relaciona `AP_CIDPRI`, `AP_CIDSEC` e `AP_CIDCAS` a
 `S_CID.DBF`, mas o `ABOSP2401` não tem os dois primeiros: publica `CO_CIDPRIM` e
-`CO_CIDSEC`, que o DEF não nomeia e que ficam sem referência. No `ABOSP2401`,
+`CO_CIDSEC`, que o DEF não nomeia e que ficam sem referência. O
+`APAC_Cirurgia_Bariatica.DEF`, cuja máscara `AB*.DBC` cobre os nomes `ABO*.dbc` do
+servidor, relaciona os dois a `S_CID.DBF` como "CID Principal/Topografia" e "CID
+Secundário" (linhas 90 e 92); nos 557.210 registros de todos os arquivos ABO, de 2014 a
+2026, os dois são `0000` (`evidence/2026-12-15-sia-abo-amp-cid/`). No `ABOSP2401`,
 `ap_cidcas` é C(4), 357 das 844 linhas têm um código com linha na `aux_cid10`, e as
 outras 487 têm `0000`. `sia_bpa_individualizado` declara referência em `cidpri`, o único
 campo de CID do BPA-I. O `TAB_SIA.zip` não tem DEF do BPA-I; `cidpri` é C(4) nas quatro
@@ -440,8 +456,10 @@ e no `ACFSP2401`; no `ACFSP2401` inteiro (581 linhas), `ap_cidcas` tem 73 códig
 linha na `aux_cid10` e `0000` nas outras, e `ap_cidpri` e `ap_cidsec` são `0000` em todas.
 `sia_apac_acompanhamento_multiprofissional` (`AMP`), que não tem DEF, declara referência
 só em `ap_cidcas`: no `AMPSP2401` inteiro (681 linhas), 83 têm código com linha na
-`aux_cid10` e as outras, `0000`. `ap_cidpri` e `ap_cidsec` do AMP são `0000` em todas as
-linhas do `AMPDF2401` e do `AMPSP2401` e ficam sem referência.
+`aux_cid10` e as outras, `0000`. `ap_cidpri` e `ap_cidsec` do AMP são `0000` em todos os
+211.313 registros dos 917 arquivos AMP do servidor, de 2016-03 a 2026-09, e ficam sem
+referência; o `TAB_SIA.zip` de 2026-12-14 continua sem DEF do AMP
+(`evidence/2026-12-15-sia-abo-amp-cid/`).
 `sia_apac_acompanhamento_bariatrica` (`AB`) declara referência em `ap_cidpri`,
 `ap_cidsec` e `ap_cidcas`, os três campos que o `APAC_Cirurgia_Bariatica.DEF` relaciona a
 `S_CID.DBF`, como no ACF. São C(4) e `0000` em todas as linhas do `ABSE2507` (5) e do

@@ -45,6 +45,11 @@ cnes_estabelecimentos,turno_at,cnes/CNV/TurnosAt.CNV,cnes/Estabelecimento.def,X
 cnes_estabelecimentos,vinc_sus,cnes/CNV/Vinc_SUS.cnv,cnes/Estabelecimento.def,X
 sia_apac_cirurgia_bariatrica,ap_alta,sia/CNV/ALTA.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,X
 sia_apac_cirurgia_bariatrica,ap_catend,sia/CNV/CARAT_AT.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,X
+sia_apac_cirurgia_bariatrica,ap_cid_c1,sia/CNV/CID_COM.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,X
+sia_apac_cirurgia_bariatrica,ap_cid_c2,sia/CNV/CID_COM.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,X
+sia_apac_cirurgia_bariatrica,ap_cid_c3,sia/CNV/CID_COM.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,X
+sia_apac_cirurgia_bariatrica,ap_cid_c4,sia/CNV/CID_COM.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,X
+sia_apac_cirurgia_bariatrica,ap_cid_c5,sia/CNV/CID_COM.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,X
 sia_apac_cirurgia_bariatrica,ap_condic,sia/CNV/TP_GESTAO.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,D
 sia_apac_cirurgia_bariatrica,ap_encerr,sia/CNV/ENCERRAM.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,X
 sia_apac_cirurgia_bariatrica,ap_mndif,sia/CNV/Invasao.CNV,sia/APAC_Pos_Cirurgia_Bariatica.def,T

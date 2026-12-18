@@ -9,7 +9,7 @@ profile: tabular-data-resource
 # NOTA: o header real tem 86 campos; 8 sem nome sao
 # descartados pelo dbfread2 e ficam fora do dicionario.
 encoding: latin-1
-x-version: "0.7.0"
+x-version: "0.8.0"
 schema:
   fields:
     - name: ap_mvm
@@ -632,18 +632,119 @@ schema:
     - name: ap_cid_c1
       type: string
       label: Ap cid c1
+      x-decode:
+        E780: E78.0 Dispidemia
+        G473: G47.3 Apnéia
+        I10: I10 Hipertensão Arterial Sistemica
+        M199: M19.9 Artrose
+        O243: O24.3 Diabetes Mellistus
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 0454d8c30f0ba1f6bbc22a68d46eb9a86919945990d073803071398c268ff720
+          status: verified_in_source
+          checked_at: '2026-11-18'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: sia-tab-1ce232b217c6
+            pages: []
+            locator: 'APAC_Pos_Cirurgia_Bariatica.def: XI10 Hipertensão Arterial, AP_CID_C1, 1, CNV/CID_COM.CNV;
+              CNV/CID_COM.CNV'
+          note: Mapa do CNV.
     - name: ap_cid_c2
       type: string
       label: Ap cid c2
+      x-decode:
+        E780: E78.0 Dispidemia
+        G473: G47.3 Apnéia
+        I10: I10 Hipertensão Arterial Sistemica
+        M199: M19.9 Artrose
+        O243: O24.3 Diabetes Mellistus
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 0454d8c30f0ba1f6bbc22a68d46eb9a86919945990d073803071398c268ff720
+          status: verified_in_source
+          checked_at: '2026-11-18'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: sia-tab-1ce232b217c6
+            pages: []
+            locator: 'APAC_Pos_Cirurgia_Bariatica.def: XO24.3 Diabetes Mellitus, AP_CID_C2, 1, CNV/CID_COM.CNV;
+              CNV/CID_COM.CNV'
+          note: Mapa do CNV.
+        issues:
+        - id: ap_cid_c2-o243-capitulo-xv
+          status: open
+          description: 'O CID_COM.CNV, que o APAC_Pos_Cirurgia_Bariatica.def liga a AP_CID_C2 (linha 41, "XO24.3 Diabetes Mellitus"), dá ao diabetes o código O24.3, do capítulo XV da CID-10 (gravidez, parto e puerpério): na aux_cid10, O243 é "Diabetes mellitus pre-existente NE", no bloco O20-O29 dos transtornos maternos. Em todos os arquivos ABO de 2014 a 2026 (evidence/2026-12-15-sia-abo-amp-cid/comorbidades.csv), o campo guarda O243 em 17.999 registros, 2.424 deles com ap_sexo M: o código marca diabetes em geral, não diabetes na gravidez. Quem liga o campo à aux_cid10 ou conta códigos do capítulo XV, como numa medida de morbidade materna, conta esses registros. O ap_cid_co, que não tem mapa, guarda O243 em 90 registros, 11 de homens. O rótulo segue o CNV (#312).'
     - name: ap_cid_c3
       type: string
       label: Ap cid c3
+      x-decode:
+        E780: E78.0 Dispidemia
+        G473: G47.3 Apnéia
+        I10: I10 Hipertensão Arterial Sistemica
+        M199: M19.9 Artrose
+        O243: O24.3 Diabetes Mellistus
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 0454d8c30f0ba1f6bbc22a68d46eb9a86919945990d073803071398c268ff720
+          status: verified_in_source
+          checked_at: '2026-11-18'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: sia-tab-1ce232b217c6
+            pages: []
+            locator: 'APAC_Pos_Cirurgia_Bariatica.def: XE78.0 Dispidemia, AP_CID_C3, 1, CNV/CID_COM.CNV; CNV/CID_COM.CNV'
+          note: Mapa do CNV.
     - name: ap_cid_c4
       type: string
       label: Ap cid c4
+      x-decode:
+        E780: E78.0 Dispidemia
+        G473: G47.3 Apnéia
+        I10: I10 Hipertensão Arterial Sistemica
+        M199: M19.9 Artrose
+        O243: O24.3 Diabetes Mellistus
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 0454d8c30f0ba1f6bbc22a68d46eb9a86919945990d073803071398c268ff720
+          status: verified_in_source
+          checked_at: '2026-11-18'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: sia-tab-1ce232b217c6
+            pages: []
+            locator: 'APAC_Pos_Cirurgia_Bariatica.def: XM19.9 Artrose, AP_CID_C4, 1, CNV/CID_COM.CNV; CNV/CID_COM.CNV'
+          note: Mapa do CNV.
     - name: ap_cid_c5
       type: string
       label: Ap cid c5
+      x-decode:
+        E780: E78.0 Dispidemia
+        G473: G47.3 Apnéia
+        I10: I10 Hipertensão Arterial Sistemica
+        M199: M19.9 Artrose
+        O243: O24.3 Diabetes Mellistus
+      x-metadata:
+        claims:
+        - target: /field/codes
+          value_sha256: 0454d8c30f0ba1f6bbc22a68d46eb9a86919945990d073803071398c268ff720
+          status: verified_in_source
+          checked_at: '2026-11-18'
+          method: cnv-parse
+          reviewer: scripts/metadados/gerar_decode_cnv.py
+          evidence:
+          - source_id: sia-tab-1ce232b217c6
+            pages: []
+            locator: 'APAC_Pos_Cirurgia_Bariatica.def: XG47.3 Apnéia, AP_CID_C5, 1, CNV/CID_COM.CNV; CNV/CID_COM.CNV'
+          note: Mapa do CNV.
     - name: ap_cid_co
       type: string
       label: Ap cid co
