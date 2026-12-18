@@ -256,12 +256,12 @@ guarda a letra como escrita, e a claim `/field/codes` cita a linha com ela.
 Nenhum documento registrado define a linha `X`. O que sustenta a leitura é uma medida, não
 um documento (`evidence/2026-12-06-def-linha-x/`):
 
-- Os 39 DEF de `sources/cnv/` têm 2.243 linhas que começam com `X` e 78 com `x`. Dos 424
-  campos que `vinculos.json` liga, 343 vêm de uma linha `X` (339) ou `x` (4): os 21 do
-  SINASC, 73 dos 75 do CNES, 121 dos 167 do SIA, 55 dos 86 do SIH, os 70 do SIM e 3
+- Os 39 DEF de `sources/cnv/` têm 2.243 linhas que começam com `X` e 78 com `x`. Dos 432
+  campos que `vinculos.json` liga, 348 vêm de uma linha `X` (344) ou `x` (4): os 21 do
+  SINASC, 73 dos 75 do CNES, 126 dos 175 do SIA, 55 dos 86 do SIH, os 70 do SIM e 3
   dos 5 do SINAN.
-- Nas 43 fixtures DBC de `tests/unit/transforms/test_decode_coverage.py`, os campos
-  ligados por linha `X` ou `x` têm 982.487 valores não brancos; 4.893 não são chave do
+- Nas 44 fixtures DBC de `tests/unit/transforms/test_decode_coverage.py`, os campos
+  ligados por linha `X` ou `x` têm 982.490 valores não brancos; 4.893 não são chave do
   mapa, `etnia` `X389`, `fonte_orc` `00`, `gestor_cod` `00000` e os `gestor_cod` de três
   caracteres de 2006 e 2007, cada um com issue aberto. A medida vale só para essas
   fixtures.

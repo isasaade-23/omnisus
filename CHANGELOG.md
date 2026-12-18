@@ -71,6 +71,49 @@
   O24.3, of chapter XV of the ICD-10, and 2,424 of its 17,999 records are of men. The same
   count finds `co_cidprim` and `co_cidsec` of ABO and `ap_cidpri` and `ap_cidsec` of AMP
   (917 files, 211,313 records) `0000` in every record; they keep no reference (#312).
+- `sia_apac_acompanhamento_bariatrica` (1.5.0): `ap_coidade` takes the age-unit map of
+  the other APAC datasets (`2` Dias, `3` Meses, `4` Anos, `5` Anos (somar 100)), with a
+  `fixture-measure`, `unreviewed` claim and the open issue `ap_coidade-sem-tabela`:
+  `APAC_Cirurgia_Bariatica.DEF` (the DEF that reads `AB*.DBC`), lines 387-388, binds
+  `AP_COIDADE` to `IDADEDET.CNV` and `IDADE18.CNV`, which compare 3 characters, and
+  `ABSE2507` publishes only `4`. `vinculos.json` records the reason in `sem_cnv`, as for
+  the other APAC (#310).
+- `sia_producao_ambulatorial` 1.5.0, `sia_atencao_domiciliar` 1.6.0 and `sia_psicossocial`
+  0.6.0: `pa_nat_jur` and `nat_jur` take the map of `natjurc.cnv`, the table the APAC
+  (`ap_natjur`) and the SIH (#7, decision 5) already use. `Producao_Ambulatorial.DEF`
+  (lines 138-139), `Atencao_Domiciliar.def` (231-232) and `RAAS_Psicossocial.def`
+  (276-277) bind the field to `NATJURC.CNV` in the C and S lines; the map comes from
+  `gerar_decode_cnv.py` with a `cnv-parse` claim. Every value of `PARR2401`, `PSRR2401` and
+  `SADMA1810` has a label (#310).
+- `sia_bpa_individualizado` 0.10.2: `nat_jur` gets no map and the open issue
+  `bpai-sem-def`, as `sexopac`, `catend`, `mn_ind` and `complex`: no packaged DEF reads
+  `BI*.DBC`, though every code of `BIRR2401` is a key of `natjurc.cnv` (#310).
+- `sinasc_nascidos_vivos` 2.9.0: 58 of the 61 fields that had no description take the text
+  of the Estrutura do SINASC that DATASUS publishes with the files (12/2019,
+  `sinasc-9ac143d5eae6`), with spelling corrected and a `/field/description` claim that cites
+  the page. CONSPRENAT, PARIDADE and DIFDATA take the text of the Estrutura de 1996 a 2019
+  (`sinasc-0ffc45994687`), because the 12/2019 edition counts prenatal visits "por semana de
+  gestação", calls PARIDADE only "variável calculada pelo sistema" and describes DIFDATA with
+  the death date of the SIM; CONTADOR, which the 12/2019 edition does not list, also takes
+  that text. CODOCUPMAE, STTRABPART and STCESPARTO follow the wording of the DN in the
+  Manual de instruções da DN, 4ª ed. (`sinasc-5956ea4d8e89`, p. 26 and 34). An agent
+  transcribed and marcelaqs checked each description against the cited page, so the claims
+  are `verified_in_source`. `ano`, `uf` and `_source_release`, which the library adds, stay
+  without a description. A section comment that sat inside the `paridade` field moves before
+  `dtnasc`. `tests/unit/test_sinasc_descricoes.py` pins every text, page and reviewer.
+- `sinasc_1994_1995` 1.3.0: NASC98.HLP, the help file of the CD-ROM Nascidos Vivos 1994 a
+  1998 that `dictionary_url` already named, enters `sources/registry.json`
+  (`sinasc-c3dbcc8a407b`). 29 of the 30 DNR fields take the text of its topic "Definição
+  dos registros de nascidos vivos", with spelling corrected and a `/field/description` claim
+  whose locator names the field in the topic (a help file has no pages). `raccor` and
+  `instr_mae` correct two slips the claim notes record ("do falecido", "do pai").
+  `contador` gets a `not_found` claim: the topic's first field is CODIGO, the DN number, and
+  the files count records there. marcelaqs checked each text against the help file, so the
+  claims are `verified_in_source`. The `data-incompleta` issues of `data_cart` and
+  `data_nasc` cite the topic "Observações quanto as datas", which says unknown parts of a date
+  are zeros or blank. `tests/unit/test_sinasc_1994_1995_descricoes.py` pins it.
+- `evidence/2026-12-06-def-linha-x/` re-measured after integrating #325–#342: 432 bound
+  fields, 344 by an `X` line and 4 by an `x` line (474 rows in `vinculos.csv`).
 
 ### Notebooks
 
@@ -100,55 +143,6 @@
   1.319/2014 (the CNES groups legal natures by the CONCLA classification, art. 2, with no
   code table). The four enter `sources/registry.json` with their SHA-256, retrieved on
   2026-12-15 (#310).
-### Dictionaries
-
-- `sia_apac_acompanhamento_bariatrica` (1.5.0): `ap_coidade` takes the age-unit map of
-  the other APAC datasets (`2` Dias, `3` Meses, `4` Anos, `5` Anos (somar 100)), with a
-  `fixture-measure`, `unreviewed` claim and the open issue `ap_coidade-sem-tabela`:
-  `APAC_Cirurgia_Bariatica.DEF` (the DEF that reads `AB*.DBC`), lines 387-388, binds
-  `AP_COIDADE` to `IDADEDET.CNV` and `IDADE18.CNV`, which compare 3 characters, and
-  `ABSE2507` publishes only `4`. `vinculos.json` records the reason in `sem_cnv`, as for
-  the other APAC (#310).
-### Dictionaries
-
-- `sia_producao_ambulatorial` 1.5.0, `sia_atencao_domiciliar` 1.6.0 and `sia_psicossocial`
-  0.6.0: `pa_nat_jur` and `nat_jur` take the map of `natjurc.cnv`, the table the APAC
-  (`ap_natjur`) and the SIH (#7, decision 5) already use. `Producao_Ambulatorial.DEF`
-  (lines 138-139), `Atencao_Domiciliar.def` (231-232) and `RAAS_Psicossocial.def`
-  (276-277) bind the field to `NATJURC.CNV` in the C and S lines; the map comes from
-  `gerar_decode_cnv.py` with a `cnv-parse` claim. Every value of `PARR2401`, `PSRR2401` and
-  `SADMA1810` has a label (#310).
-- `sia_bpa_individualizado` 0.10.2: `nat_jur` gets no map and the open issue
-  `bpai-sem-def`, as `sexopac`, `catend`, `mn_ind` and `complex`: no packaged DEF reads
-  `BI*.DBC`, though every code of `BIRR2401` is a key of `natjurc.cnv` (#310).
-### Dictionaries
-
-- `sinasc_nascidos_vivos` 2.9.0: 58 of the 61 fields that had no description take the text
-  of the Estrutura do SINASC that DATASUS publishes with the files (12/2019,
-  `sinasc-9ac143d5eae6`), with spelling corrected and a `/field/description` claim that cites
-  the page. CONSPRENAT, PARIDADE and DIFDATA take the text of the Estrutura de 1996 a 2019
-  (`sinasc-0ffc45994687`), because the 12/2019 edition counts prenatal visits "por semana de
-  gestação", calls PARIDADE only "variável calculada pelo sistema" and describes DIFDATA with
-  the death date of the SIM; CONTADOR, which the 12/2019 edition does not list, also takes
-  that text. CODOCUPMAE, STTRABPART and STCESPARTO follow the wording of the DN in the
-  Manual de instruções da DN, 4ª ed. (`sinasc-5956ea4d8e89`, p. 26 and 34). An agent
-  transcribed and marcelaqs checked each description against the cited page, so the claims
-  are `verified_in_source`. `ano`, `uf` and `_source_release`, which the library adds, stay
-  without a description. A section comment that sat inside the `paridade` field moves before
-  `dtnasc`. `tests/unit/test_sinasc_descricoes.py` pins every text, page and reviewer.
-### Dictionaries
-
-- `sinasc_1994_1995` 1.3.0: NASC98.HLP, the help file of the CD-ROM Nascidos Vivos 1994 a
-  1998 that `dictionary_url` already named, enters `sources/registry.json`
-  (`sinasc-c3dbcc8a407b`). 29 of the 30 DNR fields take the text of its topic "Definição
-  dos registros de nascidos vivos", with spelling corrected and a `/field/description` claim
-  whose locator names the field in the topic (a help file has no pages). `raccor` and
-  `instr_mae` correct two slips the claim notes record ("do falecido", "do pai").
-  `contador` gets a `not_found` claim: the topic's first field is CODIGO, the DN number, and
-  the files count records there. marcelaqs checked each text against the help file, so the
-  claims are `verified_in_source`. The `data-incompleta` issues of `data_cart` and
-  `data_nasc` cite the topic "Observações quanto as datas", which says unknown parts of a date
-  are zeros or blank. `tests/unit/test_sinasc_1994_1995_descricoes.py` pins it.
 
 ## v0.5.4 — 2026-12-13
 

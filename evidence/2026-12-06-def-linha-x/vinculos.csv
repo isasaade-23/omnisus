@@ -110,6 +110,7 @@ sia_apac_tratamento_dialitico,ap_transf,sia/CNV/TRANSFER.CNV,sia/APAC_Tratamento
 sia_apac_tratamento_dialitico,ap_ufdif,sia/CNV/Invasao.CNV,sia/APAC_Tratamento_Dialitico.DEF,T
 sia_psicossocial,cob_esf,sia/CNV/COBERTURA.CNV,sia/RAAS_Psicossocial.def,L
 sia_psicossocial,loc_realiz,sia/CNV/LOC_REALIZ.CNV,sia/RAAS_Psicossocial.def,X
+sia_psicossocial,nat_jur,sia/CNV/natjurc.cnv,sia/RAAS_Psicossocial.def,C
 sia_psicossocial,racacor,sia/CNV/RACA_COR.CNV,sia/RAAS_Psicossocial.def,L
 sia_psicossocial,sexopac,sia/CNV/SEXO.CNV,sia/RAAS_Psicossocial.def,L
 sia_psicossocial,sit_rua,sia/CNV/SIT_RUA.CNV,sia/RAAS_Psicossocial.def,X
@@ -177,6 +178,7 @@ sia_producao_ambulatorial,pa_flidade,sia/CNV/FL_IDADE.CNV,sia/Producao_Ambulator
 sia_producao_ambulatorial,pa_indica,sia/CNV/INDICA.cnv,sia/Producao_Ambulatorial.DEF,X
 sia_producao_ambulatorial,pa_mn_ind,sia/CNV/MANT_IND.CNV,sia/Producao_Ambulatorial.DEF,X
 sia_producao_ambulatorial,pa_motsai,sia/CNV/MOTSAIPE.CNV,sia/Producao_Ambulatorial.DEF,X
+sia_producao_ambulatorial,pa_nat_jur,sia/CNV/natjurc.cnv,sia/Producao_Ambulatorial.DEF,C
 sia_producao_ambulatorial,pa_nivcpl,sia/CNV/COMPLEX.CNV,sia/Producao_Ambulatorial.DEF,L
 sia_producao_ambulatorial,pa_obito,sia/CNV/OBITO.CNV,sia/Producao_Ambulatorial.DEF,X
 sia_producao_ambulatorial,pa_perman,sia/CNV/PERMANEN.CNV,sia/Producao_Ambulatorial.DEF,X
@@ -405,6 +407,7 @@ sia_atencao_domiciliar,condic,sia/CNV/TP_GESTAO.CNV,sia/Atencao_Domiciliar.def,L
 sia_atencao_domiciliar,destinopac,sia/CNV/destino.cnv,sia/Atencao_Domiciliar.def,L
 sia_atencao_domiciliar,mn_ind,sia/CNV/MANT_IND.CNV,sia/Atencao_Domiciliar.def,L
 sia_atencao_domiciliar,mot_cob,sia/CNV/MOTSAIPE.CNV,sia/Atencao_Domiciliar.def,L
+sia_atencao_domiciliar,nat_jur,sia/CNV/natjurc.cnv,sia/Atencao_Domiciliar.def,C
 sia_atencao_domiciliar,origem_pac,sia/CNV/origem.cnv,sia/Atencao_Domiciliar.def,L
 sia_atencao_domiciliar,racacor,sia/CNV/RACA_COR.CNV,sia/Atencao_Domiciliar.def,L
 sia_atencao_domiciliar,sexopac,sia/CNV/SEXO.CNV,sia/Atencao_Domiciliar.def,L
