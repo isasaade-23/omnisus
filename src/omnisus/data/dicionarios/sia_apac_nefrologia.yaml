@@ -2,7 +2,7 @@ name: sia_apac_nefrologia
 title: SIASUS — APAC de Nefrologia (AN)
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.12.0
+x-version: 1.12.1
 x-source-format: dbc
 x-evidence:
   physical_schema: sia_an_pa_2014_10_mini.dbc, 61 fields, observed 2026-09-23; sia_an_rr_2014_01_mini.dbc,
@@ -21,10 +21,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: ee34457a6d9f10012f729d952fdcc9d6ee0daab6d7eafb92676f5ad5e94502c1
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [7]
@@ -32,10 +32,10 @@ schema:
         note: Descrição transcrita da linha do leiaute.
       - target: /field/logical_type
         value_sha256: 3ea55acad4224bea5a31a8e6f59dc8891d83a65d11da18be3bf968b2359ff23a
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial e comparação com os valores das fixtures, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial e comparação com os valores das fixtures; feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [7]
@@ -59,10 +59,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 91d68295363684ca853ad0e5f6450c431b04adfa2c49efb49d3cec90a1f50701
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [7]
@@ -86,10 +86,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: ca52786915b75e6fca4cbb276f331e3bc2e7eecfd2956e605b1d98e542d19ea9
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [7]
@@ -102,10 +102,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 6ae1a269cf9a5d6fc5584c43d8aa35d710c342610998ea542d7d144422ec3d17
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -118,10 +118,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 8162d111ab103097d6ee93a880f2408a9fcdca4878d39265ff1b2bd15663d29f
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -134,10 +134,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 35dceff87920c0f6a290b38656778cb15540a45b6ca16ebec105bd26aaae0e5b
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -145,10 +145,10 @@ schema:
         note: Descrição transcrita da linha do leiaute.
       - target: /field/logical_type
         value_sha256: 3ea55acad4224bea5a31a8e6f59dc8891d83a65d11da18be3bf968b2359ff23a
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial e comparação com os valores das fixtures, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial e comparação com os valores das fixtures; feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -164,10 +164,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: ef83b17bf3926b4f69e48a67f58947e009c0bafcb126dc2a34afeeb587e9a177
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -180,10 +180,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 791364861f9b1dcd7f09a6c9a5dfddfdd3540834dc8e54da19ad64aebfd06d0c
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -196,10 +196,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 8f7ef54275df2949357a21f3d78bbc4d0c48775315dfe8c0698a8da4e799df48
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -255,10 +255,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 309a7c1526bf358dab4d143d4a68bfc9a3c70dbbff9889d77519f033a64a691f
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -282,10 +282,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 37cb5d23584ac000eef48e0118d5bd14686944cc3845db19aa696a2f020dca2d
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: Leitura do PDF oficial, feita por agente; sem revisor humano
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages:
@@ -326,10 +326,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 79e2d78a7e8cf48f9449f5cae88c7ab28937de5b6ca92d6f6fa5d2f6ce3bf617
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -353,10 +353,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: b485519399b8f579003c86ed5d840d7c6c9c0819b1070543d0588d0380e5d484
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -369,10 +369,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: e511c2156319728fe63b4345c16ff638d3b62f92d8e98af31d609e029d9b04fb
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -386,10 +386,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 821d96eab1d0bcf50ab27546fc6536c361f086b75a7a09ba015f6730dcc4802d
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -407,10 +407,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 064f8294576283febf27c02e5035196837779c2849debb7d4a2d5f0cffb14a36
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -441,10 +441,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: c21053e519aed5427590daf5ec590236ab2037b0f87e8ff813b20cf63398df08
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -463,10 +463,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: cc1130c7d8eb7c2b015b9e30b207ee6f8fa4b1addc6cb666deadbdae11cf65d2
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -508,10 +508,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 313e8801a7339601ce793ebb09b398cc75a5b65ee4af9ee670ba352c495d42ed
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -535,10 +535,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: e0825636c523e72b12a76148a8a14a03140c7dd762cef6eae2eef9ecb4565957
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -551,10 +551,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 2a32aa92ebdc80f5911a9329516ecc07c7eb86d5374b5c3afea3878b265f052a
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: Leitura do PDF oficial, feita por agente; sem revisor humano
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages:
@@ -912,10 +912,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 8a2ae05c9d8dfddf0c88adba85b7778fcc94e7e15401d0ea8f1c875b937cbbe9
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -933,10 +933,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 9c4b757444b53827b664f5c4ebe447b5538c546d60303b6033a544913747ecab
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -969,10 +969,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 76f298395310948d90258a55b16ba82bfa6c9f11d00e143cefcc480d0fd5bfc8
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1001,10 +1001,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: ad8576cc1ebe4ce784f0d0b1594a52356fe910dd45e19ba135eab94d4907caf6
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1049,10 +1049,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 68bc0d7578f2bb0937a434fb4076f4b35602d8d06992a272dd3114d5909a429f
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1104,10 +1104,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: d7d07796770cb14e9996790e976e35eab293a2c13eaa12eb5b52f16d970b7e15
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1135,10 +1135,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: bcf5882e1c04a140c7368d5f033ef5ff4c3601c58688463ab40ed858c73ba204
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1185,10 +1185,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: d4174ddefa066700fbd5bc6aa1ec4c08afae67a63b154f96c9d85ba6ce742b4d
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1215,10 +1215,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 8bd2806a2d2eca983c592dfee75ab9b84c376b51e96eb8de0eb2f88d873de498
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1245,10 +1245,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: f4e5a669afadc4952e6b24e630f34a667615f03d33b5d35824da3f592f8507a8
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1275,10 +1275,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: d47a7e19562b7b5997271b440a16bfb131d36f04aa76fb4bfa4f3d01ab4956e0
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1305,10 +1305,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 55152f58faa912672be1acd6b994a5e72d7cb981d08bed4bcdd848e4dfec87f6
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1335,10 +1335,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 583f2bec31b7441ea5625aa0a8d687d188de424f7715aa7b296499dbfe512d0e
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1363,10 +1363,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 2bc465eaca11e3da6e2faf4554985a80bee68bb505421ee6553cc82a648785cd
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1410,10 +1410,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: f0c4fc8dab4ab61a5a8ec17f63d918398c4ead2bab4e2af27352241ac7d81484
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1447,10 +1447,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 885f81d61fe013700c4b31c21e8813c2e7d16a7708777b39bd119ce56bb27328
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1474,10 +1474,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: e35f24d1618a3c68aa5d7c5f11bf2b8bd95ba5a6b876ba0f19ad38da17b05720
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1490,10 +1490,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: a6231a257a9067aaacde5cdeebc31d386d080a3f65351520ea9a25cf551e675b
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1507,10 +1507,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 81a77d4a6bd033348d5314253634450b747b45743cc41957f48d87ac8c3b1353
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1558,10 +1558,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: a6e18afecffe2d6ab34a60b6d4a28d193634613c4569cd07831233bcf3f26594
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1610,10 +1610,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 35cbd6131662a425de0ff9fbff0f2b8daef91f42ef3adca0ff65932f3e9e6e11
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1628,10 +1628,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: c2878dd07a3d0fc3589f3aa5e57ff971e854646cd963b5d0e7873798a45dc5fb
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1646,10 +1646,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: ea3442e032bdb6b04941554ff6af892f60352224709e8f49899a9ba28ffa8001
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1662,10 +1662,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: be694e936b2c1c85eee658073804d50c16fc8433b3f2d6d16949e99cb203bc98
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1679,10 +1679,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 0351d96a97349b43320e17ff472aec72a877c13e7dbb779378d6a364f7fe878d
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1690,10 +1690,10 @@ schema:
         note: Descrição transcrita da linha do leiaute.
       - target: /field/format
         value_sha256: 22b7645fd60de2bfe0dc4203b75a4a01b1c8ff1a856491178e3c3bf01d6230d6
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial e comparação com os valores da fixture, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial e comparação com os valores da fixture; feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1726,10 +1726,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: ccb5a08ae075e8fee72a07efa29c5f8bd7cf2f423df3637ad0f037a20876cb43
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1742,10 +1742,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 87e1125e95516d429f43db06054796efd799ccb29442c9c5bd5f899fc5f7e60c
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1758,10 +1758,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 06eac4948e3ff687db0c9641c6f3ff5ae467c55593b5bfdffb85de73b30609d9
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1774,10 +1774,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 6df0cc94ee9d9bfac1734a0360fd4a46d01904a27c0d9b4e5d4c5399bd59c76e
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1793,10 +1793,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: d220e84b6500a33ba006e914bf44ca6f00df566865f3eba81cbb2725270af25a
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1823,10 +1823,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: a6d86564e2e81c96676465f436093fd24b2f570bc3dc030b0a15fad0356729ab
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1850,10 +1850,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: c521df25a5f4f3319353d10e59408b28bdcbcfb6ae5abc8ab76cab79275e8282
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1866,10 +1866,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: c2ce5f2f3b3f3582fe70755201d201004458f1e1815785de65ee2a2d9fc3b771
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1887,10 +1887,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 94ab38f2657cbb650083dc323a5370914b98a9c87e6766a1895ef871842ad272
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1914,10 +1914,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 21ea6b54d88b17252a4251ec25f3868c8b58d851678734dff9477ca63b8e43fd
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1937,10 +1937,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 3a26a81df6cbd2587093a2f3904d6e04de5f823d4712f60588b10510e1ae6a5c
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1967,10 +1967,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 15160c64f66a310306ce81573dc02452ed29c50ca2c5d97706a02fd32b16dc52
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [8]
@@ -1997,10 +1997,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: 1500672b0c297a230542d8d2c1cb23712f89da3ede2124f72b7916e4c729287d
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [9]
@@ -2024,10 +2024,10 @@ schema:
       claims:
       - target: /field/description
         value_sha256: af4b0c1b6a30cbae1a18bb4fcd87110fd8020b608f0a38ac6174a0ebe894cfce
-        status: unreviewed
-        checked_at: '2026-11-18'
-        method: 'Leitura do PDF oficial, feita por agente; sem revisor humano'
-        reviewer: null
+        status: verified_in_source
+        checked_at: '2026-12-15'
+        method: 'Leitura do PDF oficial; transcrição feita por agente e revista por pessoa na página citada'
+        reviewer: marcelaqs
         evidence:
         - source_id: siasus-70fe69dbd4cf
           pages: [9]
