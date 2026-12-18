@@ -929,6 +929,20 @@
       "last_checked_on": "2026-11-26"
     },
     {
+      "id": "sinasc-c3dbcc8a407b",
+      "category": "SINASC",
+      "title": "NASC98.HLP: ajuda (WinHelp) do CD-ROM Nascidos Vivos 1994 a 1998, com a definição dos registros de nascidos vivos",
+      "publisher": "Ministério da Saúde / DATASUS / FNS-CENEPI",
+      "authority": "official",
+      "url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1994_1995/Doc/NASC98.HLP",
+      "sha256": "c3dbcc8a407ba4a7f8b1d893bc26e2177d4e686ff09a038fee0c9d2232954235",
+      "bytes": 77087,
+      "edition": null,
+      "published_on": null,
+      "retrieved_on": "2026-12-16",
+      "last_checked_on": "2026-12-16"
+    },
+    {
       "id": "sinasc-9ac143d5eae6",
       "category": "SINASC",
       "title": "Estrutura_SINASC_para_CD.pdf",
