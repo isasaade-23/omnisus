@@ -197,6 +197,13 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
     diante; o valor em branco fica sem rótulo.
   - O vínculo vem do `APAC_Dados_Comuns.DEF`, e não do DEF de cada base. A issue
     `ap_natjur-nem-sempre-publicado` do campo, em cada dicionário, diz o que foi medido.
+- `pa_nat_jur` (PA) e `nat_jur` (RAAS de atenção domiciliar e psicossocial) têm rótulo pela
+  mesma tabela `natjurc.cnv`, que o DEF de cada base liga ao campo
+  (`Producao_Ambulatorial.DEF`, linhas 138-139; `Atencao_Domiciliar.def`, linhas 231-232;
+  `RAAS_Psicossocial.def`, linhas 276-277). O `nat_jur` do BPA-I fica sem rótulo, com os
+  códigos como publicados (issue `bpai-sem-def`): nenhum DEF lê `BI*.DBC`, embora todos os
+  códigos de `BIRR2401` sejam chaves do `natjurc.cnv`. Os rótulos guardam o código com o
+  dígito verificador e vêm sem acento (`124-4 Municipio`).
   - AD, AM, AQ, AR e ATD foram lidas só em RR, AC e AP
     (`evidence/2026-11-19-apac-ap-natjur/README.md`).
   - Na AMP o campo vem sempre em branco e fica sem rótulo. `pa_nat_jur` (PA) e `nat_jur`

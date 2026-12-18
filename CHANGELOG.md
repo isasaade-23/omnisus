@@ -99,6 +99,18 @@
   `AP_COIDADE` to `IDADEDET.CNV` and `IDADE18.CNV`, which compare 3 characters, and
   `ABSE2507` publishes only `4`. `vinculos.json` records the reason in `sem_cnv`, as for
   the other APAC (#310).
+### Dictionaries
+
+- `sia_producao_ambulatorial` 1.5.0, `sia_atencao_domiciliar` 1.6.0 and `sia_psicossocial`
+  0.6.0: `pa_nat_jur` and `nat_jur` take the map of `natjurc.cnv`, the table the APAC
+  (`ap_natjur`) and the SIH (#7, decision 5) already use. `Producao_Ambulatorial.DEF`
+  (lines 138-139), `Atencao_Domiciliar.def` (231-232) and `RAAS_Psicossocial.def`
+  (276-277) bind the field to `NATJURC.CNV` in the C and S lines; the map comes from
+  `gerar_decode_cnv.py` with a `cnv-parse` claim. Every value of `PARR2401`, `PSRR2401` and
+  `SADMA1810` has a label (#310).
+- `sia_bpa_individualizado` 0.10.2: `nat_jur` gets no map and the open issue
+  `bpai-sem-def`, as `sexopac`, `catend`, `mn_ind` and `complex`: no packaged DEF reads
+  `BI*.DBC`, though every code of `BIRR2401` is a key of `natjurc.cnv` (#310).
 
 ## v0.5.4 — 2026-12-13
 
