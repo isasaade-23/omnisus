@@ -591,6 +591,14 @@ def test_the_comparison_report_gaps_are_closed(dbc_fixture, dataset, fixture, fi
         ("sia_apac_fistula_arteriovenosa", "sia_acf_rr_2024_01_mini", "ap_coidade", {"4": "Anos"}),
         # APAC_Nefrologia.DEF lines 387-388 bind AP_COIDADE to the same tables (#183).
         ("sia_apac_nefrologia", "sia_an_pa_2014_10_mini", "ap_coidade", {"4": "Anos"}),
+        # APAC_Cirurgia_Bariatica.DEF lines 387-388 (AB*.DBC) bind AP_COIDADE to the
+        # same tables; ABSE2507 publishes only '4' (#310).
+        (
+            "sia_apac_acompanhamento_bariatrica",
+            "sia_ab_se_2025_07_mini",
+            "ap_coidade",
+            {"4": "Anos"},
+        ),
         # APAC_Nefrologia.DEF line 390 binds AP_UFNACIO to UFNACIO.CNV (#183).
         ("sia_apac_nefrologia", "sia_an_pa_2014_10_mini", "ap_ufnacio", {"010": "BRASIL"}),
         # APAC_Nefrologia.DEF line 220 binds AP_TIPPRE to TIPOPRES.CNV (#183).
@@ -958,6 +966,7 @@ APAC_WITH_UNIT_MAP = [
     "sia_apac_radioterapia",
     "sia_apac_fistula_arteriovenosa",
     "sia_apac_nefrologia",
+    "sia_apac_acompanhamento_bariatrica",
 ]
 
 

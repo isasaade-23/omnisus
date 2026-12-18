@@ -90,6 +90,15 @@
   1.319/2014 (the CNES groups legal natures by the CONCLA classification, art. 2, with no
   code table). The four enter `sources/registry.json` with their SHA-256, retrieved on
   2026-12-15 (#310).
+### Dictionaries
+
+- `sia_apac_acompanhamento_bariatrica` (1.5.0): `ap_coidade` takes the age-unit map of
+  the other APAC datasets (`2` Dias, `3` Meses, `4` Anos, `5` Anos (somar 100)), with a
+  `fixture-measure`, `unreviewed` claim and the open issue `ap_coidade-sem-tabela`:
+  `APAC_Cirurgia_Bariatica.DEF` (the DEF that reads `AB*.DBC`), lines 387-388, binds
+  `AP_COIDADE` to `IDADEDET.CNV` and `IDADE18.CNV`, which compare 3 characters, and
+  `ABSE2507` publishes only `4`. `vinculos.json` records the reason in `sem_cnv`, as for
+  the other APAC (#310).
 
 ## v0.5.4 — 2026-12-13
 

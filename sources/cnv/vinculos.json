@@ -2054,6 +2054,9 @@
       },
       "def_do_campo": {
         "ap_natjur": "sia/APAC_Dados_Comuns.DEF"
+      },
+      "sem_cnv": {
+        "ap_coidade": "IDADEDET e IDADE18.CNV comparam 3 caracteres a partir de AP_COIDADE, que tem 1."
       }
     },
     "sia_apac_fistula_arteriovenosa": {

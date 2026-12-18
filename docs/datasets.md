@@ -75,7 +75,7 @@ Perfis: [Medicamentos · APAC, estoque e o que falta (`sia_apac_medicamentos`)](
 
 | Base | O que é | Publicação | Cobertura | Colunas com rótulo | Categorias harmonizadas |
 | --- | --- | --- | --- | ---: | --- |
-| `sia_apac_acompanhamento_bariatrica` | SIASUS — APAC de Acompanhamento à Cirurgia Bariátrica (AB) | por UF, mensal | 2008-01 a 2025-07 | [16](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_acompanhamento_bariatrica.yaml) | — |
+| `sia_apac_acompanhamento_bariatrica` | SIASUS — APAC de Acompanhamento à Cirurgia Bariátrica (AB) | por UF, mensal | 2008-01 a 2025-07 | [17](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_acompanhamento_bariatrica.yaml) | — |
 | `sia_apac_acompanhamento_multiprofissional` | SIASUS — APAC de Acompanhamento Multiprofissional (AMP) | por UF, mensal | 2016-03 em diante | [0](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_acompanhamento_multiprofissional.yaml) | — |
 | `sia_apac_cirurgia_bariatrica` | SIASUS — APAC de Acompanhamento Pós-Cirurgia Bariátrica (ABO) | por UF, mensal | 2014-01 em diante | [16](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_cirurgia_bariatrica.yaml) | — |
 | `sia_apac_fistula_arteriovenosa` | SIASUS — APAC de Confecção de Fístula Arteriovenosa (ACF) | por UF, mensal | 2014-08 em diante | [17](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_fistula_arteriovenosa.yaml) | — |
