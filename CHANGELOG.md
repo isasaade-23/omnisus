@@ -2,6 +2,119 @@
 
 ## Unreleased
 
+### Dictionaries
+
+- `scripts/metadados/gerar_decode_cnv.py`: a field of `campos` may name a list of two or
+  more CNV the DEF binds to it; the map is their union, refused if two tables share a key,
+  and the claim cites the lines of each. `fora_do_pacote`, at the top of `vinculos.json`,
+  lists with a reason a member that a DEF's package does not publish though the DEF binds
+  it: that DEF is not cited; an entry `membros` also lists, or that no binding reaches, is
+  refused (#306).
+- `sih_aih_reduzida_1992_1997` 1.5.0 and `sih_aih_reduzida_1998_2007` 1.8.0: `cobranca`
+  takes its map from the era's `COBRDETS.CNV`, citing the two packages that publish it
+  (`TAB_SIH_200308-200712.zip` does not); the table writes `54` twice and has no `44`
+  (issue `cobrdets-44-sem-rotulo`). `espec` and `car_int` of 1998-2007 unite the one- and
+  two-character tables the era's `RD.DEF` binds (`ESPECIAL1D.CNV` and `ESPECIAL.CNV`,
+  `CARINT1D.CNV` and `CARINT.CNV`). The four CNVs are packaged under
+  `sources/cnv/sih_199201_199712/` with `mesmo_que` members, their SHA-256 the ones
+  `members.csv` records; every value of these fields in the six RR fixtures of the era has
+  a label. `evidence/2026-12-06-def-linha-x/` is measured again: 424 bound fields, 339 by
+  an `X` line (#306). Deleted: the exception `test_sih_rd_eras_sem_cnv.py` made for the
+  `sem_cnv` reason of `espec` in 1998-2007, whose last case this removes.
+- `sih_aih_reduzida_1998_2007` 1.7.0: `gestor_cod` takes its map from the era's
+  `AUTORIZ.CNV` (`RD.DEF` of the three packages, `GESTOR_COD` at position 1), packaged
+  under `sources/cnv/sih_199201_199712/` with `mesmo_que` members; its SHA-256 is the one
+  `members.csv` records in all three. The table has only two-character codes: `GESTOR_COD`
+  is C2 from 2002-08 to 2006-03 and C3 from 2006-04 (`census.csv`), and `000`, `001` and
+  `002` of `sih_rd_rr_2007_12_mini` stay unlabeled (issue
+  `gestor_cod-tres-caracteres-sem-rotulo`); the `LIBGESTOR.dbf` of 2008 does not enter the
+  era. The `sem_cnv` reason of `cod_idade` in both era datasets says why it stays without a
+  map: the four age CNVs compare three characters from a one-character field, as for
+  `RD2008.DEF` (#306).
+- `sih_aih_reduzida_1992_1997` 1.4.0: `espec` takes its map from the era's
+  `ESPECIAL1D.CNV`, which the three `RD.DEF` of 1992-2007 bind at position 1
+  ("Especialidad(<=99)"), now packaged under `sources/cnv/sih_199201_199712/` with
+  `mesmo_que` members for the two other packages; its SHA-256 is the one
+  `evidence/2026-11-29-rd-1992-2007-cnv-da-era/members.csv` records in all three. `ESPEC`
+  is C1 in every file of 1992-01 to 1997-12 (`census.csv`), so the map does not depend on
+  decision 6 of #12, and every value of the four RR fixtures of the era has a label
+  (#306). The `sem_cnv` reason of `espec` in `sih_aih_reduzida_1998_2007`, where the width
+  still changes, now says that `ESPECIAL1D.CNV` is packaged as the 1992-1997 map;
+  `test_sih_rd_eras_sem_cnv.py` accepts a packaged member in a reason only in that form.
+  `evidence/2026-12-06-def-linha-x/` is measured again: 419 bound fields, 336 by an `X`
+  line.
+- `sih_aih_reduzida` 2.36.0: `gestor_cod` takes its map from `DBF/LIBGESTOR.dbf`, the
+  related DBF `RD2008.DEF` line 532 names (#305), now packaged, with a `dbf-parse` claim on
+  `sih-tab-8a58bc287031`, the `TAB_SIH.zip` the server republished on 2026-12-09 (newly
+  registered; `evidence/2026-12-10-tab-sih-republicado/`: 61 members changed, none
+  packaged). The map keeps both widths the table holds: three characters for 2008 to 2011
+  and five from 2012. `00000`, which most AIH carry, is not in it (issue
+  `gestor_cod-00000-sem-rotulo`). `vinculos.json` lists `RD2008.DEF` lines 389 to 406,
+  which relate `DIAGSEC1`-`DIAGSEC9` to two DBF columns at once, as out of layout. RJ stays
+  unbound: `GESTOR_COD` is blank in `RJSP2401` and `RJSP2512` too
+  (`evidence/2026-12-10-sih-rj-gestor-cod/`).
+- `sia_apac_nefrologia` 1.12.1: a person (marcelaqs) compared 63 of its 69 unreviewed
+  claims with the Informe Técnico SIASUS 2019-07, section 3.4.3, pages 7 to 9: the 60
+  field descriptions, transcribed from the layout rows, the `yearmonth` type of `ap_mvm`
+  and `ap_cmp` ("(AAAAMM)") and the `yyyyMMdd` format of `an_dtpdr` ("Data (AAAAMMDD)").
+  They are now `verified_in_source`. The other six stay `unreviewed`: the formats of
+  `ap_dtinic`, `ap_dtfim`, `ap_dtocor`, `ap_dtsolic` and `ap_dtaut`, which the AN layout
+  does not give (issue `formato-sem-documento`), and the codes of `ap_coidade`, a map no
+  table of the AN gives (issue `ap_coidade-sem-tabela`) (#310).
+- `sia_apac_cirurgia_bariatrica` 0.8.0: `ap_cid_c1` to `ap_cid_c5` take the map of
+  `CNV/CID_COM.CNV`, which `APAC_Pos_Cirurgia_Bariatica.def` binds to them (lines 40 to
+  44), packaged under `sources/cnv/sia/CNV/` with the SHA-256
+  `evidence/2026-11-28-tab-sia-republicado/members.csv` records. Each field holds the one
+  code its DEF line names, or a blank, in every ABO file of the server
+  (`evidence/2026-12-15-sia-abo-amp-cid/`: 1,635 files, 557,210 records, 2014 to 2026).
+  `ap_cid_c2` has the open issue `ap_cid_c2-o243-capitulo-xv`: the table codes diabetes as
+  O24.3, of chapter XV of the ICD-10, and 2,424 of its 17,999 records are of men. The same
+  count finds `co_cidprim` and `co_cidsec` of ABO and `ap_cidpri` and `ap_cidsec` of AMP
+  (917 files, 211,313 records) `0000` in every record; they keep no reference (#312).
+- `sia_apac_acompanhamento_bariatrica` (1.5.0): `ap_coidade` takes the age-unit map of
+  the other APAC datasets (`2` Dias, `3` Meses, `4` Anos, `5` Anos (somar 100)), with a
+  `fixture-measure`, `unreviewed` claim and the open issue `ap_coidade-sem-tabela`:
+  `APAC_Cirurgia_Bariatica.DEF` (the DEF that reads `AB*.DBC`), lines 387-388, binds
+  `AP_COIDADE` to `IDADEDET.CNV` and `IDADE18.CNV`, which compare 3 characters, and
+  `ABSE2507` publishes only `4`. `vinculos.json` records the reason in `sem_cnv`, as for
+  the other APAC (#310).
+- `sia_producao_ambulatorial` 1.5.0, `sia_atencao_domiciliar` 1.6.0 and `sia_psicossocial`
+  0.6.0: `pa_nat_jur` and `nat_jur` take the map of `natjurc.cnv`, the table the APAC
+  (`ap_natjur`) and the SIH (#7, decision 5) already use. `Producao_Ambulatorial.DEF`
+  (lines 138-139), `Atencao_Domiciliar.def` (231-232) and `RAAS_Psicossocial.def`
+  (276-277) bind the field to `NATJURC.CNV` in the C and S lines; the map comes from
+  `gerar_decode_cnv.py` with a `cnv-parse` claim. Every value of `PARR2401`, `PSRR2401` and
+  `SADMA1810` has a label (#310).
+- `sia_bpa_individualizado` 0.10.2: `nat_jur` gets no map and the open issue
+  `bpai-sem-def`, as `sexopac`, `catend`, `mn_ind` and `complex`: no packaged DEF reads
+  `BI*.DBC`, though every code of `BIRR2401` is a key of `natjurc.cnv` (#310).
+- `sinasc_nascidos_vivos` 2.9.0: 58 of the 61 fields that had no description take the text
+  of the Estrutura do SINASC that DATASUS publishes with the files (12/2019,
+  `sinasc-9ac143d5eae6`), with spelling corrected and a `/field/description` claim that cites
+  the page. CONSPRENAT, PARIDADE and DIFDATA take the text of the Estrutura de 1996 a 2019
+  (`sinasc-0ffc45994687`), because the 12/2019 edition counts prenatal visits "por semana de
+  gestação", calls PARIDADE only "variável calculada pelo sistema" and describes DIFDATA with
+  the death date of the SIM; CONTADOR, which the 12/2019 edition does not list, also takes
+  that text. CODOCUPMAE, STTRABPART and STCESPARTO follow the wording of the DN in the
+  Manual de instruções da DN, 4ª ed. (`sinasc-5956ea4d8e89`, p. 26 and 34). An agent
+  transcribed and marcelaqs checked each description against the cited page, so the claims
+  are `verified_in_source`. `ano`, `uf` and `_source_release`, which the library adds, stay
+  without a description. A section comment that sat inside the `paridade` field moves before
+  `dtnasc`. `tests/unit/test_sinasc_descricoes.py` pins every text, page and reviewer.
+- `sinasc_1994_1995` 1.3.0: NASC98.HLP, the help file of the CD-ROM Nascidos Vivos 1994 a
+  1998 that `dictionary_url` already named, enters `sources/registry.json`
+  (`sinasc-c3dbcc8a407b`). 29 of the 30 DNR fields take the text of its topic "Definição
+  dos registros de nascidos vivos", with spelling corrected and a `/field/description` claim
+  whose locator names the field in the topic (a help file has no pages). `raccor` and
+  `instr_mae` correct two slips the claim notes record ("do falecido", "do pai").
+  `contador` gets a `not_found` claim: the topic's first field is CODIGO, the DN number, and
+  the files count records there. marcelaqs checked each text against the help file, so the
+  claims are `verified_in_source`. The `data-incompleta` issues of `data_cart` and
+  `data_nasc` cite the topic "Observações quanto as datas", which says unknown parts of a date
+  are zeros or blank. `tests/unit/test_sinasc_1994_1995_descricoes.py` pins it.
+- `evidence/2026-12-06-def-linha-x/` re-measured after integrating #325–#342: 432 bound
+  fields, 344 by an `X` line and 4 by an `x` line (474 rows in `vinculos.csv`).
+
 ### Notebooks
 
 - `notebooks/tuberculose_colab.ipynb`: a didactic Colab notebook, in Portuguese, that
@@ -20,6 +133,16 @@
   `tests/unit/sources/ibge/fixtures/4714-population-rr.json`. `notebooks/README.md` and
   `docs/pesquisa/index.md` link it.
 - `tests/support/fake_datasus.py`: `serve_many` serves several datasets in one test.
+
+### Docs
+
+- `docs/sources/sia.md` cites, in its text and in "Fontes", four documents the Informe
+  SIASUS 2019-07 links: Portaria SAS/MS nº 709/2007 (BPA split into consolidated and
+  individualised, art. 1), the 2007 BPA-I and BPA-C forms (the BPA-I form asks for the
+  user's CNS unencrypted; encryption belongs to publication) and Portaria SAS/MS nº
+  1.319/2014 (the CNES groups legal natures by the CONCLA classification, art. 2, with no
+  code table). The four enter `sources/registry.json` with their SHA-256, retrieved on
+  2026-12-15 (#310).
 
 ## v0.5.4 — 2026-12-13
 

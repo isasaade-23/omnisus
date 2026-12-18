@@ -14,7 +14,13 @@ Cada tabela vem de um instrumento ou laudo diferente:
 - `sia_bpa_individualizado` (prefixo `BI`): Boletim de Produção Ambulatorial
   Individualizado (BPA-I), instituído pela Portaria SAS/MS nº 709/2007 para registrar
   informações sobre os usuários do SUS e sua situação de saúde pela CID
-  (Informe SIASUS 2019-07, p. 17).
+  (Informe SIASUS 2019-07, p. 17). A portaria divide o BPA em consolidado, com
+  informações agregadas, e individualizado, com identificação do usuário e município de
+  residência (art. 1º). O formulário do BPA-I de 2007, indicado no informe (p. 3, nota
+  5), pede em cada linha CNS do usuário, nome, data de nascimento, município de
+  residência, sexo, data do atendimento, procedimento, quantidade, CID-10, caráter do
+  atendimento, raça/cor e número da autorização; o do BPA-C pede só procedimento, CBO,
+  idade e quantidade.
 - `sia_apac_medicamentos` (prefixo `AM`): Laudo de Medicamentos da APAC
   (Informe SIASUS 2019-07, p. 5), com peso, altura, transplante e gestante do paciente
   (p. 7).
@@ -169,11 +175,23 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   descarta, com `AP_TPPRE`, `AP_APACAN`, `AP_DTOOCOR` e `CO_CIDPRIM` no lugar daqueles
   quatro, e os campos de acompanhamento que só o DEF pós-cirurgia liga
   (`tests/unit/sources/datasus_ftp/test_sia_apac.py`, docstring do módulo).
-- No `ABO`, `ap_mn_ind` e `ap_cid_c1` a `ap_cid_c5` ficam sem rótulos. O DEF pós-cirurgia
-  liga `AP_MN_IND` a `MANT_IND.CNV` sem a pasta `CNV/` (linha 241), um caminho que não é o
-  do `CNV/MANT_IND.CNV` empacotado (`vinculos.json`, `sem_cnv`); o `AB` usa esse CNV. Os
-  campos de comorbidade são ligados a `CNV/CID_COM.CNV`, que não está entre os membros
-  do `TAB_SIA.zip` que o pacote arquiva (`vinculos.json`, `membros`).
+- No `ABO`, `ap_mn_ind` fica sem rótulos. O DEF pós-cirurgia liga `AP_MN_IND` a
+  `MANT_IND.CNV` sem a pasta `CNV/` (linha 241), um caminho que não é o do
+  `CNV/MANT_IND.CNV` empacotado (`vinculos.json`, `sem_cnv`); o `AB` usa esse CNV.
+- No `ABO`, `ap_cid_c1` a `ap_cid_c5` não são campos de CID livres: cada um é uma
+  comorbidade, que o título da sua linha no DEF pós-cirurgia nomeia (linhas 40 a 44), e
+  guarda o código dela ou fica em branco. Os cinco têm o mapa do `CNV/CID_COM.CNV`, que o
+  DEF liga a eles: `I10` hipertensão, `O243` diabetes, `E780` dislipidemia, `M199` artrose
+  e `G473` apneia. Em todos os arquivos ABO do servidor (1.635, de 2014-01 a 2026-09),
+  cada campo só tem o seu código ou branco (`evidence/2026-12-15-sia-abo-amp-cid/`). O
+  branco não tem rótulo: a comorbidade não foi registrada.
+- O diabetes do `ABO` vem como `O243`, código do capítulo XV da CID-10 (gravidez, parto e
+  puerpério), "Diabetes mellitus pre-existente NE" na `aux_cid10`. Dos 17.999 registros
+  com `O243` em `ap_cid_c2`, 2.424 são de homens: o código marca diabetes em geral. Quem
+  conta códigos do capítulo XV, como numa medida de morbidade materna, ou liga o campo à
+  `aux_cid10`, inclui esses registros (issue `ap_cid_c2-o243-capitulo-xv`). `ap_cid_co`,
+  a outra comorbidade, que nenhuma linha do DEF liga, tem 166 códigos diferentes em 4.969
+  registros, todos com linha na `aux_cid10`; `O243` está em 90 deles, 11 de homens.
 - Os dicionários de APAC e da RAAS psicossocial foram gerados do cabeçalho de arquivos
   DBF reais de 2024, não do informe técnico, e muitos rótulos só repetem o nome do campo
   (`src/omnisus/data/dicionarios/sia_apac_*.yaml` e `sia_psicossocial.yaml`,
@@ -184,10 +202,20 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   campo em `src/omnisus/data/dicionarios/sia_bpa_individualizado.yaml`).
 - `ap_natjur` (natureza jurídica do estabelecimento) tem rótulo em nove bases de APAC
   (AQ, AR, AM, AD, ABO, AB, AN, ACF e ATD), pela tabela `natjurc.cnv` do `TAB_SIA.zip`.
+  - A natureza jurídica vem do CNES, que segue o CNPJ da Receita Federal (Informe SIASUS
+    2019-07, p. 5, nota 11); a Portaria SAS/MS nº 1.319/2014 agrupa os códigos pela
+    classificação da CONCLA (art. 2º), mas não traz a tabela de códigos.
   - O campo só existe nos arquivos de 2011-12, em parte dos de 2014-10 e de 2016-07 em
     diante; o valor em branco fica sem rótulo.
   - O vínculo vem do `APAC_Dados_Comuns.DEF`, e não do DEF de cada base. A issue
     `ap_natjur-nem-sempre-publicado` do campo, em cada dicionário, diz o que foi medido.
+- `pa_nat_jur` (PA) e `nat_jur` (RAAS de atenção domiciliar e psicossocial) têm rótulo pela
+  mesma tabela `natjurc.cnv`, que o DEF de cada base liga ao campo
+  (`Producao_Ambulatorial.DEF`, linhas 138-139; `Atencao_Domiciliar.def`, linhas 231-232;
+  `RAAS_Psicossocial.def`, linhas 276-277). O `nat_jur` do BPA-I fica sem rótulo, com os
+  códigos como publicados (issue `bpai-sem-def`): nenhum DEF lê `BI*.DBC`, embora todos os
+  códigos de `BIRR2401` sejam chaves do `natjurc.cnv`. Os rótulos guardam o código com o
+  dígito verificador e vêm sem acento (`124-4 Municipio`).
   - AD, AM, AQ, AR e ATD foram lidas só em RR, AC e AP
     (`evidence/2026-11-19-apac-ap-natjur/README.md`).
   - Na AMP o campo vem sempre em branco e fica sem rótulo. `pa_nat_jur` (PA) e `nat_jur`
@@ -209,8 +237,9 @@ DEF no `TAB_SIA.zip`, por isso não tem rótulos. Todas declaram identidade de a
   medido. Numa série da proporção de raça/cor sem informação, a queda em 2023-04 é da
   regra, não da qualidade do registro.
 - O CNS do paciente vem cifrado (`cns_pac` na RAAS, "criptografia";
-  Informe SIASUS 2019-07, p. 16), e os dicionários marcam os campos de CNS cifrado com
-  `x-crypto: datasus-cns` (`src/omnisus/data/dicionarios/sia_*.yaml`).
+  Informe SIASUS 2019-07, p. 16). O formulário do BPA-I coleta o CNS do usuário sem
+  cifra; a cifra é da publicação. Os dicionários marcam os campos de CNS cifrado
+  com `x-crypto: datasus-cns` (`src/omnisus/data/dicionarios/sia_*.yaml`).
 - O identificador do profissional não é cifrado: `cnsprof` (BPA-I) e `pa_cnsmed` (PA)
   vêm como o arquivo do DATASUS os publica, assim como `sp_pf_doc` nos serviços
   profissionais do SIH. Por isso os arquivos de teste deixam essas colunas em branco
@@ -297,6 +326,30 @@ Passo a passo com as sete tabelas, análise e procedência:
   `70fe69dbd4cf0827452e3c265d8d83ebeabe145f63a7e054e57c7848d070c8dc`, conferido de novo
   em 2026-09-13. Registro: `src/omnisus/data/dicionarios/sources/registry.json`. Em 2026-09-13, o
   diretório `/dissemin/publicos/SIASUS/200801_/Doc` só continha este informe.
+- Portaria SAS/MS nº 709, de 27 de dezembro de 2007, Ministério da Saúde / Secretaria de
+  Atenção à Saúde (Saúde Legis):
+  <https://bvsms.saude.gov.br/bvs/saudelegis/sas/2007/prt0709_27_12_2007.html> —
+  consultado em 2026-12-15; SHA-256
+  `ec9dbfd3cd31bb003b0addc1e7a4e771c172bc1dd58039268e811fc561122fa0`. Registro:
+  `src/omnisus/data/dicionarios/sources/registry.json`.
+- Portaria SAS/MS nº 1.319, de 24 de novembro de 2014, Ministério da Saúde / Secretaria
+  de Atenção à Saúde (Saúde Legis):
+  <https://bvsms.saude.gov.br/bvs/saudelegis/sas/2014/prt1319_24_11_2014.html> —
+  consultado em 2026-12-15; SHA-256
+  `59d2793eab31f3451e88d91dc03feb9cf6ce7ae231a5f085c72f321b350cbafc`. Registro:
+  `src/omnisus/data/dicionarios/sources/registry.json`.
+- Boletim de Produção Ambulatorial Individualizado (BPA-I), formulário de 2007,
+  Ministério da Saúde / DATASUS:
+  <ftp://ftp.datasus.gov.br/siasus/documentos/BPA-INDIVIDUALIZADO_15122007.pdf> —
+  consultado em 2026-12-15; SHA-256
+  `3561f118a4f4e64c8e3811e6ccd5cd7847e3ab5c063a593c851d20d3b6eef0ce`. Registro:
+  `src/omnisus/data/dicionarios/sources/registry.json`.
+- Boletim de Produção Ambulatorial Consolidado (BPA-C), formulário de 2007, Ministério da
+  Saúde / DATASUS:
+  <ftp://ftp.datasus.gov.br/siasus/Documentos/BPA-CONSOLIDADO_20122007.pdf> —
+  consultado em 2026-12-15; SHA-256
+  `25fe726d5508ac4f80ce5b0b3fb0ec17bbdb7384ffab6150a28d32746557c1eb`. Registro:
+  `src/omnisus/data/dicionarios/sources/registry.json`.
 - Censo do CNS do paciente em branco nos arquivos do SIA, lido em 2026-10-08, com o
   SHA-256 de cada arquivo:
   <https://github.com/raphaelfh/omnisus/blob/main/evidence/2026-10-08-cns-vazio-sia/README.md>.
@@ -386,7 +439,11 @@ dos testes (AD de RR e SP, PS de RR e SP, AM e ATD de RR, AN do PA, SAD do MA), 
 `sia_apac_cirurgia_bariatrica` (`ABO`) declara referência a `aux_cid10.codigo` só em
 `ap_cidcas`. O DEF pós-cirurgia relaciona `AP_CIDPRI`, `AP_CIDSEC` e `AP_CIDCAS` a
 `S_CID.DBF`, mas o `ABOSP2401` não tem os dois primeiros: publica `CO_CIDPRIM` e
-`CO_CIDSEC`, que o DEF não nomeia e que ficam sem referência. No `ABOSP2401`,
+`CO_CIDSEC`, que o DEF não nomeia e que ficam sem referência. O
+`APAC_Cirurgia_Bariatica.DEF`, cuja máscara `AB*.DBC` cobre os nomes `ABO*.dbc` do
+servidor, relaciona os dois a `S_CID.DBF` como "CID Principal/Topografia" e "CID
+Secundário" (linhas 90 e 92); nos 557.210 registros de todos os arquivos ABO, de 2014 a
+2026, os dois são `0000` (`evidence/2026-12-15-sia-abo-amp-cid/`). No `ABOSP2401`,
 `ap_cidcas` é C(4), 357 das 844 linhas têm um código com linha na `aux_cid10`, e as
 outras 487 têm `0000`. `sia_bpa_individualizado` declara referência em `cidpri`, o único
 campo de CID do BPA-I. O `TAB_SIA.zip` não tem DEF do BPA-I; `cidpri` é C(4) nas quatro
@@ -399,8 +456,10 @@ e no `ACFSP2401`; no `ACFSP2401` inteiro (581 linhas), `ap_cidcas` tem 73 códig
 linha na `aux_cid10` e `0000` nas outras, e `ap_cidpri` e `ap_cidsec` são `0000` em todas.
 `sia_apac_acompanhamento_multiprofissional` (`AMP`), que não tem DEF, declara referência
 só em `ap_cidcas`: no `AMPSP2401` inteiro (681 linhas), 83 têm código com linha na
-`aux_cid10` e as outras, `0000`. `ap_cidpri` e `ap_cidsec` do AMP são `0000` em todas as
-linhas do `AMPDF2401` e do `AMPSP2401` e ficam sem referência.
+`aux_cid10` e as outras, `0000`. `ap_cidpri` e `ap_cidsec` do AMP são `0000` em todos os
+211.313 registros dos 917 arquivos AMP do servidor, de 2016-03 a 2026-09, e ficam sem
+referência; o `TAB_SIA.zip` de 2026-12-14 continua sem DEF do AMP
+(`evidence/2026-12-15-sia-abo-amp-cid/`).
 `sia_apac_acompanhamento_bariatrica` (`AB`) declara referência em `ap_cidpri`,
 `ap_cidsec` e `ap_cidcas`, os três campos que o `APAC_Cirurgia_Bariatica.DEF` relaciona a
 `S_CID.DBF`, como no ACF. São C(4) e `0000` em todas as linhas do `ABSE2507` (5) e do

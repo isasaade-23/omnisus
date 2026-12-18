@@ -2,7 +2,7 @@ name: sinasc_1994_1995
 title: SINASC — Nascidos vivos por residência (DNR), 1994 e 1995
 profile: tabular-data-resource
 encoding: latin-1
-x-version: 1.2.0
+x-version: 1.3.0
 x-source-format: dbc
 x-evidence:
   physical_schema: sinasc_rr_1995_mini.dbc, 30 fields; observed 2026-09-22
@@ -14,74 +14,491 @@ schema:
   fields:
   - name: contador
     type: string
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+        status: not_found
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'CONTADOR não aparece no tópico ''Definição dos registros de nascidos vivos''; o primeiro campo é CODIGO'
+        note: 'O tópico não tem CONTADOR: o primeiro campo é CODIGO, C(08), ''Número da DN''. No arquivo, o primeiro campo é CONTADOR, que no DNRRR1995 (sinasc_rr_1995_mini) vale 1, 2, 3… e conta os registros; não é o número da DN. Revisão humana de marcelaqs em 2026-12-16.'
   - name: cartorio
     type: string
+    description: 'Código do cartório onde o nascimento foi registrado.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 2ec41d09a9bd0f740990284ad5909fe1149ff5752b10fd312e31e0da58e5bdee
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'CARTORIO, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: data_cart
     type: string
+    description: 'Data do registro em cartório, no formato aaaammdd. Nos arquivos originais do sistema, o campo é do tipo DATE.'
     x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 544c94e64f52683ac019b5b3a6ac514402509038efc0eb4ce7a49c40e5dd4b9d
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'DATA_CART, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
       issues:
       - id: data-incompleta
         status: open
-        description: 'Dos 7.020 valores de DNRRR1995 (sinasc_rr_1995_mini), 7.016 são ''00000000'', um é ''19951200'', com dia 00, e 3 são datas yyyyMMdd válidas. Nenhuma fonte registrada dá o formato: o documento que o dicionário cita em dictionary_url (NASC98.HLP) não está registrado. Com valores que não são data inteira, o campo continua string, sem x-format.'
+        description: 'Dos 7.020 valores de DNRRR1995 (sinasc_rr_1995_mini), 7.016 são ''00000000'', um é ''19951200'', com dia 00, e 3 são datas yyyyMMdd válidas. O NASC98.HLP (sinasc-c3dbcc8a407b, tópico ''Observações quanto as datas'') diz que as datas estão sempre no formato aaaammdd e que, quando só se sabe o ano ou o ano e o mês, o que falta fica com zeros ou em branco. Com valores que não são data inteira, o campo continua string, sem x-format.'
   - name: local_ocor
     type: string
+    description: 'Local de ocorrência.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: ef3937f2df6af800fc81f536eafdbececd4b3102e5c95455b0533bfb1aae1912
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'LOCAL_OCOR, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: muni_ocor
     type: string
+    description: 'Município de ocorrência do nascimento, conforme a codificação do IBGE.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4e6b4c8ad7a8edd49cc3d23250c3f6614f9dfa2a816dc9e1d8290c7f17a90855
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'MUNI_OCOR, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: crs_ocor
     type: string
+    description: 'Regional de ocorrência do nascimento. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 16e3045f3a662e47c033b57f05f062ccd7b3470a26efefee525b891d02bd4536
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'CRS_OCOR, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: estab_ocor
     type: string
+    description: 'Estabelecimento onde ocorreu o nascimento. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: a59d238c7abe1084b716d51bd18c08f772488a0fabcfbbd3c41912ccb326a24e
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'ESTAB_OCOR, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: data_nasc
     type: string
+    description: 'Data de nascimento, no formato aaaammdd.'
     x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 28281d880138849360c9bf8f96c5efd36fe26d5d8ef8bdeff5808dfcf4500fcf
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'DATA_NASC, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
       issues:
       - id: data-incompleta
         status: open
-        description: 'Dos 7.020 valores de DNRRR1995 (sinasc_rr_1995_mini), 7.019 são datas yyyyMMdd válidas e um é ''19950000'', com mês e dia 00. Nenhuma fonte registrada dá o formato: o documento que o dicionário cita em dictionary_url (NASC98.HLP) não está registrado. Com um valor que não é data inteira, o campo continua string, sem x-format.'
+        description: 'Dos 7.020 valores de DNRRR1995 (sinasc_rr_1995_mini), 7.019 são datas yyyyMMdd válidas e um é ''19950000'', com mês e dia 00. O NASC98.HLP (sinasc-c3dbcc8a407b, tópico ''Observações quanto as datas'') diz que as datas estão sempre no formato aaaammdd e que, quando só se sabe o ano ou o ano e o mês, o que falta fica com zeros ou em branco. Com um valor que não é data inteira, o campo continua string, sem x-format.'
   - name: sexo
     type: string
+    description: 'Sexo.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4586209f26b815a5c600c89b90f883b67d8df6eeaab73512543d07403e0bc6f4
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'SEXO, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: peso
     type: string
+    description: 'Peso ao nascer, em gramas.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 773f67fd103e3fb22d49ca9d5f2cfac8cb1878b8b466372695c19a74cb410036
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'PESO, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: raccor
     type: string
+    description: 'Raça/cor do recém-nascido.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 811974bc55de342a61263b33dca6466c6f418cbff4964b312fe6ab2bd854c582
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'RACACOR, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida. O HLP escreve ''Indica a raça/cor do falecido'', texto do SIM; o campo é do recém-nascido. O arquivo grava o campo como RACCOR.'
   - name: etnia
     type: string
+    description: 'Código para etnia indígena, caso o código de RACACOR seja 3, conforme a tabela de etnias.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 50f107629a24ec1337783455aa9d12ec5ca5704d9e8308fcc4db38da4b2b8b3b
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'ETNIA, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: apgar1
     type: string
+    description: 'Índice de Apgar no primeiro minuto.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 81a5b2a413078ac0f9b65df9787914a42d55ff8c164834e40982a1afcb47bd1c
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'APGAR1, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: apgar5
     type: string
+    description: 'Índice de Apgar no quinto minuto.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: f719b7487b0c70981e5a1007b06b32b67adeaaefde9a5e0c89f3469e8a4f74ca
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'APGAR5, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: gestacao
     type: string
+    description: 'Semanas de gestação.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 34c051d0b72fb5cdefb28100103c2696a03412963d9f2a05bc6db8dcf1ce15e7
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'GESTACAO, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: tipo_grav
     type: string
+    description: 'Tipo de gravidez.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: aea102bd6174f690c710e87af9847b1b25c889a4ed949de2fe7968fcff402cf6
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'TIPO_GRAV, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: tipo_parto
     type: string
+    description: 'Tipo de parto.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: f127b800637f5130d01be64523200029579983285705926494cffd2c79265e73
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'TIPO_PARTO, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: pre_natal
     type: string
+    description: 'Número de consultas de pré-natal.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 6c92dbf55ad9fda087db15f998f45a26c7336c88e3d54afd71a4192534d5ae3e
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'PRE_NATAL, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: idade_mae
     type: string
+    description: 'Idade da mãe, em anos completos.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: b98002e6095c972f7f907f546dd64d295f18c302644e9d31893720f7fc840323
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'IDADE_MAE, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: instr_mae
     type: string
+    description: 'Instrução da mãe.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: fb405d81a9eeca5a5257bd3af6d5f5df0a91b8402d05e93b79560489bb67e2de
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'INSTR_MAE, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida. O HLP escreve ''Instrução do pai''; o campo é INSTR_MAE, da mãe.'
   - name: area
     type: string
+    description: 'Área de residência da mãe. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: d34f2f897e3f98fd07dac41e2280b4e3d1f5f87913dd40076cf77937a85d42e1
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'AREA, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: bairro_mae
     type: string
+    description: 'Bairro de residência da mãe. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 602fce5ccfc3dea68c920ed15024fa5c3d5f547f7d4992f9d0f0f882d6480b02
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'BAIRRO_MAE, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: muni_mae
     type: string
+    description: 'Município de residência da mãe.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: cb13c2c8e9ac48083fac3602a09f38231c47d84f21544693d942d7340be253ad
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'MUNI_MAE, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: crs_mae
     type: string
+    description: 'Regional de Saúde de residência da mãe. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 47cc426919d56adae60d944f2be76e86ace638684c223e42059a44290ed4d1c1
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'CRS_MAE, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: fil_vivos
     type: string
+    description: 'Número de filhos vivos. O valor 99 corresponde a ignorado. Nenhum filho vivo está codificado como zero.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: dcd5aa5a71e9fb96dbdc1b31d1222e5de652959c28b8855c6b6beab3e75f91c7
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'FIL_VIVOS, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: fil_mortos
     type: string
+    description: 'Número de filhos mortos, não incluindo o próprio. O valor 99 corresponde a ignorado. Nenhum filho morto está codificado como zero.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 980302521e2f541811890d8c382de43bec99572bf5bc48e9eebcc436ff13722d
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'FIL_MORTOS, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: fil_abort
     type: string
+    description: 'Número de abortos. O valor 99 corresponde a ignorado. Nenhum aborto está codificado como zero.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: c1029ab5f5d916c07726b1cc0272e21a492b7eec5d5897977b85b9047898db9c
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'FIL_ABORT, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: num_export
     type: string
+    description: 'Dado para controle interno.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4c70e9f3eba175d0ec98d031a3802afec86bd97b0245d0cf384bc538893bed3d
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'NUMEXPORT, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida. O HLP escreve NUMEXPORT; o arquivo grava NUM_EXPORT.'
   - name: critica
     type: string
+    description: 'Dado para controle interno.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: 4c70e9f3eba175d0ec98d031a3802afec86bd97b0245d0cf384bc538893bed3d
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'CRITICA, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: ufinform
     type: string
+    description: 'UF que coletou e informou o nascimento, conforme a Tabela de Unidades da Federação.'
+    x-metadata:
+      claims:
+      - target: /field/description
+        value_sha256: ee25a2ee3402005ce2335162ddfff545edfabf3bbb6629783f15112d60f2e7b3
+        status: verified_in_source
+        checked_at: '2026-12-16'
+        method: 'Leitura do arquivo de ajuda oficial; transcrição feita por agente e revista por pessoa no trecho citado'
+        reviewer: marcelaqs
+        evidence:
+        - source_id: sinasc-c3dbcc8a407b
+          pages: []
+          locator: 'UFINFORM, tópico ''Definição dos registros de nascidos vivos'''
+        note: 'Revisão humana de marcelaqs em 2026-12-16, no trecho citado. Transcrição do documento, com a ortografia corrigida.'
   - name: ano
     type: integer
     label: Ano

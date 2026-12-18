@@ -75,9 +75,9 @@ Perfis: [Medicamentos · APAC, estoque e o que falta (`sia_apac_medicamentos`)](
 
 | Base | O que é | Publicação | Cobertura | Colunas com rótulo | Categorias harmonizadas |
 | --- | --- | --- | --- | ---: | --- |
-| `sia_apac_acompanhamento_bariatrica` | SIASUS — APAC de Acompanhamento à Cirurgia Bariátrica (AB) | por UF, mensal | 2008-01 a 2025-07 | [16](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_acompanhamento_bariatrica.yaml) | — |
+| `sia_apac_acompanhamento_bariatrica` | SIASUS — APAC de Acompanhamento à Cirurgia Bariátrica (AB) | por UF, mensal | 2008-01 a 2025-07 | [17](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_acompanhamento_bariatrica.yaml) | — |
 | `sia_apac_acompanhamento_multiprofissional` | SIASUS — APAC de Acompanhamento Multiprofissional (AMP) | por UF, mensal | 2016-03 em diante | [0](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_acompanhamento_multiprofissional.yaml) | — |
-| `sia_apac_cirurgia_bariatrica` | SIASUS — APAC de Acompanhamento Pós-Cirurgia Bariátrica (ABO) | por UF, mensal | 2014-01 em diante | [16](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_cirurgia_bariatrica.yaml) | — |
+| `sia_apac_cirurgia_bariatrica` | SIASUS — APAC de Acompanhamento Pós-Cirurgia Bariátrica (ABO) | por UF, mensal | 2014-01 em diante | [21](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_cirurgia_bariatrica.yaml) | — |
 | `sia_apac_fistula_arteriovenosa` | SIASUS — APAC de Confecção de Fístula Arteriovenosa (ACF) | por UF, mensal | 2014-08 em diante | [17](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_fistula_arteriovenosa.yaml) | — |
 | `sia_apac_laudos_diversos` | SIASUS — APAC de Laudos Diversos (AD) | por UF, mensal | 2008-01 em diante | [12](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_laudos_diversos.yaml) | — |
 | `sia_apac_medicamentos` | SIASUS — APAC de Medicamentos (AM) | por UF, mensal | 2008-01 em diante | [14](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_medicamentos.yaml) | — |
@@ -85,11 +85,11 @@ Perfis: [Medicamentos · APAC, estoque e o que falta (`sia_apac_medicamentos`)](
 | `sia_apac_quimioterapia` | SIASUS — APAC de Quimioterapia (AQ) | por UF, mensal | 2008-01 em diante | [12](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_quimioterapia.yaml) | — |
 | `sia_apac_radioterapia` | SIASUS — APAC de Radioterapia (AR) | por UF, mensal | 2008-01 em diante | [20](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_radioterapia.yaml) | — |
 | `sia_apac_tratamento_dialitico` | SIASUS — APAC de Tratamento Dialítico (ATD) | por UF, mensal | 2014-08 em diante | [12](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_apac_tratamento_dialitico.yaml) | — |
-| `sia_atencao_domiciliar` | SIASUS — RAAS Atenção Domiciliar (SAD) | por UF, mensal | 2012-04 a 2018-10 | [9](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_atencao_domiciliar.yaml) | idade em MA, 2018-10 |
+| `sia_atencao_domiciliar` | SIASUS — RAAS Atenção Domiciliar (SAD) | por UF, mensal | 2012-04 a 2018-10 | [10](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_atencao_domiciliar.yaml) | idade em MA, 2018-10 |
 | `sia_bpa_individualizado` | SIASUS — BPA Individualizado (BI) | por UF, mensal | 2008-01 em diante | [5](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_bpa_individualizado.yaml) | idade em RR, 2022-01, 2024-01 |
-| `sia_producao_ambulatorial` | SIASUS — Produção ambulatorial (PA) | por UF, mensal | 2008-01 em diante | [17](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_producao_ambulatorial.yaml) | — |
+| `sia_producao_ambulatorial` | SIASUS — Produção ambulatorial (PA) | por UF, mensal | 2008-01 em diante | [18](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_producao_ambulatorial.yaml) | — |
 | `sia_producao_ambulatorial_1994_2007` | SIASUS — Produção ambulatorial (PA), 1994-07 a 2007-12 | por UF, mensal | 1994-07 a 2007-12 | [0](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_producao_ambulatorial_1994_2007.yaml) | — |
-| `sia_psicossocial` | SIASUS — RAAS Psicossocial (PS) | por UF, mensal | 2012-11 em diante | [6](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_psicossocial.yaml) | idade em RR, 2024-01 |
+| `sia_psicossocial` | SIASUS — RAAS Psicossocial (PS) | por UF, mensal | 2012-11 em diante | [7](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sia_psicossocial.yaml) | idade em RR, 2024-01 |
 
 ## SIH
 
@@ -97,9 +97,9 @@ Perfil: [SIH · AIH reduzida (`sih_aih_reduzida`)](sources/sih_aih_reduzida.md)
 
 | Base | O que é | Publicação | Cobertura | Colunas com rótulo | Categorias harmonizadas |
 | --- | --- | --- | --- | ---: | --- |
-| `sih_aih_reduzida` | SIHSUS — AIH Reduzida (RD) | por UF, mensal | 2008-01 em diante | [38](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sih_aih_reduzida.yaml) | idade, sexo e datas em 27 UFs, 2020-01 a 2026-07 |
-| `sih_aih_reduzida_1992_1997` | SIHSUS: AIH reduzida (RD), 1992-01 a 1997-12 | por UF, mensal | 1992-01 a 1997-12 | [5](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sih_aih_reduzida_1992_1997.yaml) | — |
-| `sih_aih_reduzida_1998_2007` | SIHSUS: AIH reduzida (RD), 1998-01 a 2007-12 | por UF, mensal | 1998-01 a 2007-12 | [8](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sih_aih_reduzida_1998_2007.yaml) | — |
+| `sih_aih_reduzida` | SIHSUS — AIH Reduzida (RD) | por UF, mensal | 2008-01 em diante | [39](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sih_aih_reduzida.yaml) | idade, sexo e datas em 27 UFs, 2020-01 a 2026-07 |
+| `sih_aih_reduzida_1992_1997` | SIHSUS: AIH reduzida (RD), 1992-01 a 1997-12 | por UF, mensal | 1992-01 a 1997-12 | [7](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sih_aih_reduzida_1992_1997.yaml) | — |
+| `sih_aih_reduzida_1998_2007` | SIHSUS: AIH reduzida (RD), 1998-01 a 2007-12 | por UF, mensal | 1998-01 a 2007-12 | [12](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sih_aih_reduzida_1998_2007.yaml) | — |
 | `sih_aih_rejeitada` | SIHSUS — AIH rejeitada (RJ) | por UF, mensal | 2008-01 em diante | [30](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sih_aih_rejeitada.yaml) | — |
 | `sih_aih_rejeitada_erro` | SIHSUS — AIH rejeitada com código de erro (ER) | por UF, mensal | 2011-01 em diante | [1](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sih_aih_rejeitada_erro.yaml) | — |
 | `sih_servicos_profissionais` | SIHSUS — Serviços profissionais (SP) | por UF, mensal | 2008-01 em diante | [1](https://github.com/raphaelfh/omnisus/blob/v0.5.4/src/omnisus/data/dicionarios/sih_servicos_profissionais.yaml) | — |

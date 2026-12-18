@@ -27,7 +27,15 @@ VINCULOS = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
 REMAINING = {
     # Flux_Cli.CNV names no blank code; STRR2401 leaves clientel blank in 4 rows (#70).
     ("cnes_estabelecimentos", "cnes_rr_2024_01_mini"): [("clientel", "", 4)],
-    ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini"): [],
+    # ap_cid_c1 to ap_cid_c5 hold their comorbidity's code or a blank: the blank means the
+    # comorbidity was not recorded, and CID_COM.CNV has no line for it (#312).
+    ("sia_apac_cirurgia_bariatrica", "sia_abo_sp_2024_01_mini"): [
+        ("ap_cid_c1", "", 843),
+        ("ap_cid_c2", "", 844),
+        ("ap_cid_c3", "", 844),
+        ("ap_cid_c4", "", 844),
+        ("ap_cid_c5", "", 842),
+    ],
     ("sia_apac_laudos_diversos", "sia_ad_rr_2024_01_mini"): [],
     ("sia_apac_medicamentos", "sia_am_rr_2024_01_mini"): [],
     ("sia_apac_quimioterapia", "sia_aq_rr_2024_01_mini"): [],
@@ -45,8 +53,11 @@ REMAINING = {
     ],
     # tpdisec 0 is not in TP_DIAGSEC.CNV, which lists only 1 and 2 (issue
     # tpdisec-0-sem-fonte); CNAE.CNV has no '000' (issue cnaer-000-sem-fonte).
+    # LIBGESTOR.dbf has no 00000, the code of an AIH no gestor authorised (issue
+    # gestor_cod-00000-sem-rotulo).
     ("sih_aih_reduzida", "sih_rr_2024_01_mini"): [
         ("cnaer", "000", 3714),
+        ("gestor_cod", "00000", 3337),
         ("tpdisec1", "0", 3092),
         ("tpdisec2", "0", 3699),
         *[(f"tpdisec{n}", "0", 3714) for n in range(3, 10)],
@@ -54,6 +65,7 @@ REMAINING = {
     # Layout 6: fonterem.CNV has no '00' (issue fonte_orc-00-sem-fonte).
     ("sih_aih_reduzida", "sih_rd_rr_2025_03_excerpt"): [
         ("cnaer", "000", 30),
+        ("gestor_cod", "00000", 26),
         ("fonte_orc", "00", 30),
         ("tpdisec1", "0", 28),
         *[(f"tpdisec{n}", "0", 30) for n in range(2, 10)],
@@ -62,6 +74,7 @@ REMAINING = {
     # (issue etnia-x389-x401-sem-fonte); the excerpt holds the two X389 records.
     ("sih_aih_reduzida", "sih_rd_rr_2025_01_excerpt"): [
         ("cnaer", "000", 2),
+        ("gestor_cod", "00000", 2),
         ("etnia", "X389", 2),
         *[(f"tpdisec{n}", "0", 2) for n in range(1, 10)],
     ],
@@ -293,7 +306,13 @@ REMAINING = {
     ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1994_12_mini"): [],
     ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1997_09_mini"): [],
     ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2004_07_excerpt"): [],
-    ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2007_12_mini"): [],
+    # AUTORIZ.CNV has only two-character codes; GESTOR_COD is C3 from 2006-04 (issue
+    # gestor_cod-tres-caracteres-sem-rotulo, #306).
+    ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2007_12_mini"): [
+        ("gestor_cod", "000", 1422),
+        ("gestor_cod", "001", 72),
+        ("gestor_cod", "002", 2),
+    ],
     # SIA families of Informe Técnico SIASUS 2019-07, same rule; AMP has no DEF.
     ("sia_apac_acompanhamento_bariatrica", "sia_ab_se_2025_07_mini"): [],
     ("sia_apac_fistula_arteriovenosa", "sia_acf_rr_2024_01_mini"): [],
@@ -419,12 +438,16 @@ def _range_keys(dataset: str) -> dict[str, frozenset[str]]:
     if dataset in ("sim_obitos_infantis", "sim_obitos_maternos", "sim_obitos_externos"):
         dataset = "sim_obitos"
     campos = VINCULOS["datasets"].get(dataset, {}).get("campos", {})
-    read_member = _gerar_decode_cnv().read_member
-    return {
-        field: range_keys(parse_cnv(read_member(member, VINCULOS["membros"])))
-        for field, member in campos.items()
-        if not member.lower().endswith(".dbf")
-    }
+    gerar = _gerar_decode_cnv()
+    out = {}
+    for field, value in campos.items():
+        members = gerar.members_of(value)
+        if members[0].lower().endswith(".dbf"):
+            continue
+        out[field] = set().union(
+            *(range_keys(parse_cnv(gerar.read_member(m, VINCULOS["membros"]))) for m in members)
+        )
+    return out
 
 
 @pytest.mark.parametrize("dataset", sorted({dataset for dataset, _ in REMAINING}))
@@ -576,6 +599,14 @@ def test_the_comparison_report_gaps_are_closed(dbc_fixture, dataset, fixture, fi
         ("sia_apac_fistula_arteriovenosa", "sia_acf_rr_2024_01_mini", "ap_coidade", {"4": "Anos"}),
         # APAC_Nefrologia.DEF lines 387-388 bind AP_COIDADE to the same tables (#183).
         ("sia_apac_nefrologia", "sia_an_pa_2014_10_mini", "ap_coidade", {"4": "Anos"}),
+        # APAC_Cirurgia_Bariatica.DEF lines 387-388 (AB*.DBC) bind AP_COIDADE to the
+        # same tables; ABSE2507 publishes only '4' (#310).
+        (
+            "sia_apac_acompanhamento_bariatrica",
+            "sia_ab_se_2025_07_mini",
+            "ap_coidade",
+            {"4": "Anos"},
+        ),
         # APAC_Nefrologia.DEF line 390 binds AP_UFNACIO to UFNACIO.CNV (#183).
         ("sia_apac_nefrologia", "sia_an_pa_2014_10_mini", "ap_ufnacio", {"010": "BRASIL"}),
         # APAC_Nefrologia.DEF line 220 binds AP_TIPPRE to TIPOPRES.CNV (#183).
@@ -598,6 +629,33 @@ def test_the_comparison_report_gaps_are_closed(dbc_fixture, dataset, fixture, fi
             "ap_coidade",
             {"4": "Anos", "5": "Anos (somar 100)"},
         ),
+        # Producao_Ambulatorial.DEF lines 138-139, Atencao_Domiciliar.def lines 231-232 and
+        # RAAS_Psicossocial.def lines 276-277 bind the field to NATJURC.CNV (lines C and S),
+        # the table the APAC (AP_NATJUR) and the SIH (#7, decision 5) take (#310).
+        (
+            "sia_producao_ambulatorial",
+            "sia_pa_rr_2024_01_mini",
+            "pa_nat_jur",
+            {
+                "1236": "123-6 Estado ou Distrito Federal",
+                "1244": "124-4 Municipio",
+                "2062": "206-2 Sociedade Empresaria Limitada",
+                "2232": "223-2 Sociedade Simples Pura",
+                "2240": "224-0 Sociedade Simples Limitada",
+            },
+        ),
+        (
+            "sia_atencao_domiciliar",
+            "sia_sad_ma_2018_10_mini",
+            "nat_jur",
+            {"1244": "124-4 Municipio"},
+        ),
+        (
+            "sia_psicossocial",
+            "sia_ps_rr_2024_01_mini",
+            "nat_jur",
+            {"1236": "123-6 Estado ou Distrito Federal", "1244": "124-4 Municipio"},
+        ),
         # #6: IDADEDET.CNV reads 500-530 as 100 to 130 years; the unit '5' alone is
         # measured, not read, and says to add 100.
         (
@@ -614,6 +672,13 @@ def test_the_comparison_report_gaps_are_closed(dbc_fixture, dataset, fixture, fi
         ),
         # RD2008.DEF lines 275-277 bind REGCT to REGCT.CNV, as RJ2008.DEF lines 277-279 do.
         ("sih_aih_reduzida", "sih_rr_2024_01_mini", "regct", {"0000": "SEM CONTRATO"}),
+        # RD2008.DEF relates GESTOR_COD to DBF/LIBGESTOR.DBF (#305).
+        (
+            "sih_aih_reduzida",
+            "sih_rr_2024_01_mini",
+            "gestor_cod",
+            {"00134": "CNS", "00007": "PERM.MENOR", "00008": "ID.MENOR"},
+        ),
         # RD2008.DEF lines 407-433 bind TPDISEC1-9 to TP_DIAGSEC.CNV.
         ("sih_aih_reduzida", "sih_rr_2024_01_mini", "tpdisec1", {"1": "Preexistente"}),
         ("sih_aih_reduzida", "sih_rr_2024_01_mini", "tpdisec2", {"1": "Preexistente"}),
@@ -757,6 +822,13 @@ def test_report_codes_take_the_source_label(dbc_fixture, dataset, fixture, field
         ("sih_aih_reduzida", "sih_rr_2024_01_mini", "tpdisec9", "tpdisec-0-sem-fonte", {"0"}),
         (
             "sih_aih_reduzida",
+            "sih_rr_2024_01_mini",
+            "gestor_cod",
+            "gestor_cod-00000-sem-rotulo",
+            {"00000"},
+        ),
+        (
+            "sih_aih_reduzida",
             "sih_rd_rr_2025_03_excerpt",
             "fonte_orc",
             "fonte_orc-00-sem-fonte",
@@ -869,13 +941,14 @@ def test_amp_age_unit_and_sex_stay_undecoded_without_a_def(dbc_fixture):
         ("catend", {"01", "02", "03", "04", "05"}),
         ("mn_ind", {"I", "M"}),
         ("complex", {"0", "1", "2", "3"}),
+        ("nat_jur", {"1236", "1244", "2062", "2232", "2240"}),
     ],
 )
 def test_bpai_fields_stay_undecoded_without_a_def(dbc_fixture, field, published):
     """None of the 13 packaged TAB_SIA DEF reads BI*.DBC (APAC_Dados_Comuns.DEF, packaged
     for AP_NATJUR in #183, reads A?*.DBC), so no DEF binds a BPA-I field to a table. The DEF of another product (PS, SAD, PA) binding a field of
     the same or another name does not say BPA-I follows that table: BIRR2401 holds the
-    codes, and the four fields get no map."""
+    codes, and the five fields get no map."""
     masks = [
         line.upper()
         for path in Path(str(CNV / "sia")).iterdir()
@@ -929,6 +1002,7 @@ APAC_WITH_UNIT_MAP = [
     "sia_apac_radioterapia",
     "sia_apac_fistula_arteriovenosa",
     "sia_apac_nefrologia",
+    "sia_apac_acompanhamento_bariatrica",
 ]
 
 

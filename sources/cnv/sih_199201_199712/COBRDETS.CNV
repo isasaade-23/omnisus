@@ -1,0 +1,43 @@
+42 2
+     01  Alta - curado                                      11
+     02  Alta - melhorado                                   12
+     03  Alta - inalterado                                  13
+     04  Alta - a pedido                                    14
+     05  Alta - internado para diagnóstico                  15
+     06  Alta - administrativa                              16
+     07  Alta - por indisciplina                            17
+     08  Alta - por evasão                                  18
+     09  Alta - para completação tratamento ambulatorial    19
+     10  Permanência - por características próprias doença  21
+     11  Permanência - por intercorrência procedimento      22
+     12  Permanência - por motivo social                    23
+     13  Permanência - por doenca crônica                   24
+     14  Permanência - por impossib vivência sócio-familiar 25
+     15  Permanência - para outra internação/outro diagnóst 26
+     16  Transferência - tisiologia                         31
+     17  Transferência - psiquiatria                        32
+     18  Transferência - clínica médica                     33
+     19  Transferência - cirurgia                           34
+     20  Transferência - obstetrícia                        35
+     21  Transferência - berçário                           36
+     22  Transferência - pediatria                          37
+     23  Transferência - isolamento                         38
+     24  Transferência - outros                             39
+     25  Óbitos c/necrópsia - 1as. 48 h, chegou agônico     41
+     26  Óbitos c/necrópsia - 1as. 48 h, não chegou agônico 42
+     27  Óbitos c/necrópsia - ocorreu após 48 horas         43
+     28  Óbitos c/necrópsia - do parturiente, perm RN       54
+     29  Óbitos s/necrópsia - 1as. 48 h, chegou agônico     51
+     30  Óbitos s/necrópsia - 1as. 48 h, não chegou agônico 52
+     31  Óbitos s/necrópsia - ocorreu após 48 horas         53
+     32  Óbitos s/necrópsia - do parturiente, perm RN       54
+     33  Alta p/reoperação - politraum c/menos 24hs 1a.cir  61
+     34  Alta p/reoperação - politraum 24-48hs após 1a.cir  62
+     35  Alta p/reoperação - politraum 48-72hs após 1a.cir  63
+     36  Alta p/reoperação - politraum c/mais 72hs 1a.cir   64
+     37  Alta p/reoperação - cir.emerg c/menos 24hs 1a.cir  65
+     38  Alta p/reoperação - cir.emerg 24-48hs após 1a.cir  66
+     39  Alta p/reoperação - cir.emerg 48-72hs após 1a.cir  67
+     40  Alta p/reoperação - cir.emerg c/mais 72hs 1a.cir   68
+     41  Alta p/reoperação - em parturiente c/perm RN       69
+     42  Alta da parturiente c/permanência do recém-nascido 71
