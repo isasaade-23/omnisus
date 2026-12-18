@@ -1,0 +1,19 @@
+17 2
+     17  Ignorado                                           00-99
+      1  Eletiva                                            01
+      2  Urg/Emerg (Hosp referência)                        02,20
+      3  Urg/Emerg (AIH pré-emitida)                        03
+      4  AIH de alta complexidade                           04
+      5  Urg/Emerg (AIH pós-emitida)                        05
+      6  Acidente local de trabalho                         06
+      7  Acidente de trajeto                                07
+      8  Outros acid de trânsito                            08
+      9  Outras causas externas                             09
+     10  Urg/Emerg - Acid local trab                        26
+     11  Urg/Emerg - Acid trajeto                           27
+     12  Urg/Emerg - Outr acid trâns                        28
+     13  Urg/Emerg - Outr causas extern                     29
+     14  Hospital-Dia - Eletivo                             11
+     15  Hospital-Dia - Urg/Emerg                           21
+     16  Hospital-Dia - Alta complexidade                   41
+

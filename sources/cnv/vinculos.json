@@ -566,6 +566,11 @@
       "membro": "CNV/sitrejeicao.cnv",
       "sha256": "cce36f3c34fda62bb48ceffeb785496bb3752594d79f913c269b033bf4de59fc"
     },
+    "sih/DBF/LIBGESTOR.dbf": {
+      "fonte": "sih-tab-8a58bc287031",
+      "membro": "DBF/LIBGESTOR.dbf",
+      "sha256": "e29df9b481335819aaa3e65fbf5fbd77c8994e6361777ae3379ef20e2e9ced76"
+    },
     "sih/DBF/MOTERRO.dbf": {
       "fonte": "sih-tab-f05b32f32908",
       "membro": "DBF/MOTERRO.dbf",
@@ -590,6 +595,36 @@
       "fonte": "sih-tab-f05b32f32908",
       "membro": "SP2008.DEF",
       "sha256": "7744873b2324ed37cc281ad87ab51ea950b3c624733683ed36c4a5f8360f74f8"
+    },
+    "sih_199201_199712/AUTORIZ.CNV": {
+      "fonte": "sih-tab-b433310785e0",
+      "membro": "AUTORIZ.CNV",
+      "sha256": "d6ce18437232b5f0d8c6bf7daf44feba24d89ecefbda953820bd9bf6d792857b"
+    },
+    "sih_199201_199712/CARINT.CNV": {
+      "fonte": "sih-tab-b433310785e0",
+      "membro": "CARINT.CNV",
+      "sha256": "9ebe6ba41364021f347ed901c347967ee52e59bf3c90f8aa15c779f099fc836c"
+    },
+    "sih_199201_199712/CARINT1D.CNV": {
+      "fonte": "sih-tab-b433310785e0",
+      "membro": "CARINT1D.CNV",
+      "sha256": "8f8719229fb21fb527db87ee7154a9110e6e764dcf925b508695f63a25d9c664"
+    },
+    "sih_199201_199712/COBRDETS.CNV": {
+      "fonte": "sih-tab-b433310785e0",
+      "membro": "COBRDETS.CNV",
+      "sha256": "379d0efb619e699cf1e07efb2a6e45bac90dfff8c0f38e1b84ad740cf5b73227"
+    },
+    "sih_199201_199712/ESPECIAL.CNV": {
+      "fonte": "sih-tab-b433310785e0",
+      "membro": "ESPECIAL.CNV",
+      "sha256": "30dcb30d5b4cc7b46d0e69806b94497bff17b8a09bcf684086325ebbceb2ec9f"
+    },
+    "sih_199201_199712/ESPECIAL1D.CNV": {
+      "fonte": "sih-tab-b433310785e0",
+      "membro": "ESPECIAL1D.CNV",
+      "sha256": "66daa447ca05796b1612a42d660d01ba7886fc3a8928e780f25490eed1b225d1"
     },
     "sih_199201_199712/GESTAO.CNV": {
       "fonte": "sih-tab-b433310785e0",
@@ -640,6 +675,42 @@
       "fonte": "sih-tab-b433310785e0",
       "membro": "VINCPREV.CNV",
       "sha256": "b6afc5eace583f2c122c74bdc1ab0ebdaf43a4b7d057a94d44eeb3a7c8817f29"
+    },
+    "sih_199801_200307/AUTORIZ.CNV": {
+      "fonte": "sih-tab-171271844c06",
+      "membro": "AUTORIZ.CNV",
+      "sha256": "d6ce18437232b5f0d8c6bf7daf44feba24d89ecefbda953820bd9bf6d792857b",
+      "mesmo_que": "sih_199201_199712/AUTORIZ.CNV"
+    },
+    "sih_199801_200307/CARINT.CNV": {
+      "fonte": "sih-tab-171271844c06",
+      "membro": "CARINT.CNV",
+      "sha256": "9ebe6ba41364021f347ed901c347967ee52e59bf3c90f8aa15c779f099fc836c",
+      "mesmo_que": "sih_199201_199712/CARINT.CNV"
+    },
+    "sih_199801_200307/CARINT1D.CNV": {
+      "fonte": "sih-tab-171271844c06",
+      "membro": "CARINT1D.CNV",
+      "sha256": "8f8719229fb21fb527db87ee7154a9110e6e764dcf925b508695f63a25d9c664",
+      "mesmo_que": "sih_199201_199712/CARINT1D.CNV"
+    },
+    "sih_199801_200307/COBRDETS.CNV": {
+      "fonte": "sih-tab-171271844c06",
+      "membro": "COBRDETS.CNV",
+      "sha256": "379d0efb619e699cf1e07efb2a6e45bac90dfff8c0f38e1b84ad740cf5b73227",
+      "mesmo_que": "sih_199201_199712/COBRDETS.CNV"
+    },
+    "sih_199801_200307/ESPECIAL.CNV": {
+      "fonte": "sih-tab-171271844c06",
+      "membro": "ESPECIAL.CNV",
+      "sha256": "30dcb30d5b4cc7b46d0e69806b94497bff17b8a09bcf684086325ebbceb2ec9f",
+      "mesmo_que": "sih_199201_199712/ESPECIAL.CNV"
+    },
+    "sih_199801_200307/ESPECIAL1D.CNV": {
+      "fonte": "sih-tab-171271844c06",
+      "membro": "ESPECIAL1D.CNV",
+      "sha256": "66daa447ca05796b1612a42d660d01ba7886fc3a8928e780f25490eed1b225d1",
+      "mesmo_que": "sih_199201_199712/ESPECIAL1D.CNV"
     },
     "sih_199801_200307/GESTAO.CNV": {
       "fonte": "sih-tab-171271844c06",
@@ -693,6 +764,36 @@
       "membro": "VINCPREV.CNV",
       "sha256": "b6afc5eace583f2c122c74bdc1ab0ebdaf43a4b7d057a94d44eeb3a7c8817f29",
       "mesmo_que": "sih_199201_199712/VINCPREV.CNV"
+    },
+    "sih_200308_200712/AUTORIZ.CNV": {
+      "fonte": "sih-tab-80582969071f",
+      "membro": "AUTORIZ.CNV",
+      "sha256": "d6ce18437232b5f0d8c6bf7daf44feba24d89ecefbda953820bd9bf6d792857b",
+      "mesmo_que": "sih_199201_199712/AUTORIZ.CNV"
+    },
+    "sih_200308_200712/CARINT.CNV": {
+      "fonte": "sih-tab-80582969071f",
+      "membro": "CARINT.CNV",
+      "sha256": "9ebe6ba41364021f347ed901c347967ee52e59bf3c90f8aa15c779f099fc836c",
+      "mesmo_que": "sih_199201_199712/CARINT.CNV"
+    },
+    "sih_200308_200712/CARINT1D.CNV": {
+      "fonte": "sih-tab-80582969071f",
+      "membro": "CARINT1D.CNV",
+      "sha256": "8f8719229fb21fb527db87ee7154a9110e6e764dcf925b508695f63a25d9c664",
+      "mesmo_que": "sih_199201_199712/CARINT1D.CNV"
+    },
+    "sih_200308_200712/ESPECIAL.CNV": {
+      "fonte": "sih-tab-80582969071f",
+      "membro": "ESPECIAL.CNV",
+      "sha256": "30dcb30d5b4cc7b46d0e69806b94497bff17b8a09bcf684086325ebbceb2ec9f",
+      "mesmo_que": "sih_199201_199712/ESPECIAL.CNV"
+    },
+    "sih_200308_200712/ESPECIAL1D.CNV": {
+      "fonte": "sih-tab-80582969071f",
+      "membro": "ESPECIAL1D.CNV",
+      "sha256": "66daa447ca05796b1612a42d660d01ba7886fc3a8928e780f25490eed1b225d1",
+      "mesmo_que": "sih_199201_199712/ESPECIAL1D.CNV"
     },
     "sih_200308_200712/GESTAO.CNV": {
       "fonte": "sih-tab-80582969071f",
@@ -1202,6 +1303,7 @@
         "faec_tp": "sih/CNV/TP_FINAN.CNV",
         "financ": "sih/CNV/FINANC.CNV",
         "fonte_orc": "sih/CNV/fonterem.CNV",
+        "gestor_cod": "sih/DBF/LIBGESTOR.dbf",
         "gestao": "sih/CNV/GESTAO.CNV",
         "gestrisco": "sih/CNV/SIMNAO.CNV",
         "ident": "sih/CNV/IDENT.CNV",
@@ -2087,6 +2189,8 @@
         "sih_200308_200712/RD.DEF"
       ],
       "campos": {
+        "cobranca": "sih_199201_199712/COBRDETS.CNV",
+        "espec": "sih_199201_199712/ESPECIAL1D.CNV",
         "ident": "sih_199201_199712/IDENT.CNV",
         "morte": "sih_199201_199712/MORTES.CNV",
         "natureza": "sih_199201_199712/NATUREZA.CNV",
@@ -2096,14 +2200,12 @@
       "sem_cnv": {
         "ano_cmpt": "O RD.DEF de sih_199201_199712 (linhas 179-180 e 182-187), de sih_199801_200307 (linhas 180-181, 183-185 e 187-189) e de sih_200308_200712 (linhas 179-180, 182-184 e 186-188) liga ANO_CMPT a ANO.CNV, ANOMES.CNV e ANOMESC.CNV (ANO.CNV a partir da posição 3, ANOMES.CNV a partir da posição 3 e ANOMESC.CNV a partir da posição 3); nenhum está empacotado. Issue 12.",
         "cgc_hosp": "O RD.DEF de sih_199801_200307 (linha 163) liga CGC_HOSP a CRISTALIA.CNV; não está empacotado. Issue 12.",
-        "cobranca": "O RD.DEF de sih_199201_199712 (linhas 244-247), de sih_199801_200307 (linhas 246-249) e de sih_200308_200712 (linhas 245-248) liga COBRANCA a COBRANCA.CNV, COBRDET.CNV e COBRDETS.CNV; nenhum está empacotado. Empacotar COBRANCA.CNV, COBRDET.CNV e COBRDETS.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
-        "cod_idade": "O RD.DEF de sih_199201_199712 (linhas 193-196), de sih_199801_200307 (linhas 195-198) e de sih_200308_200712 (linhas 194-197) liga COD_IDADE a IDADE18.CNV, IDADEBAS.CNV, IDADEDET.CNV e IDADEPUB.CNV; nenhum está empacotado. Empacotar IDADEBAS.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
+        "cod_idade": "O RD.DEF de sih_199201_199712 (linhas 193-196), de sih_199801_200307 (linhas 195-198) e de sih_200308_200712 (linhas 194-197) liga COD_IDADE a IDADE18.CNV, IDADEBAS.CNV, IDADEDET.CNV e IDADEPUB.CNV; nenhum está empacotado. Todos comparam três caracteres a partir de COD_IDADE, que tem um, e ficam de fora (issue 306), como no RD2008.DEF (issue 6).",
         "diag_princ": "O RD.DEF de sih_199201_199712 (linhas 280-344 e 348-395), de sih_199801_200307 (linhas 282-346 e 350-397) e de sih_200308_200712 (linhas 281-345 e 349-396) liga DIAG_PRINC a 106 tabelas, entre elas CID10_3D.CNV e CID10CAP.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4).",
         "diag_sec": "O RD.DEF de sih_199201_199712 (linhas 461-506), de sih_199801_200307 (linhas 463-508) e de sih_200308_200712 (linhas 462-507) liga DIAG_SEC a 43 tabelas, entre elas CID9_CAP.CNV e CID9_01.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4).",
         "dias_perm": "O RD.DEF de sih_199201_199712 (linha 243), de sih_199801_200307 (linha 245) e de sih_200308_200712 (linha 244) liga DIAS_PERM a PERM.CNV (PERM.CNV a partir da posição 2); não está empacotado. Issue 12.",
         "dt_inter": "O RD.DEF de sih_199201_199712 (linhas 235-238), de sih_199801_200307 (linhas 186 e 237-240) e de sih_200308_200712 (linhas 185 e 236-239) liga DT_INTER a ANO.CNV, ANOMESC.CNV e MESES.CNV (ANO.CNV a partir da posição 3, ANOMESC.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
         "dt_saida": "O RD.DEF de sih_199201_199712 (linhas 239-242), de sih_199801_200307 (linhas 241-244) e de sih_200308_200712 (linhas 240-243) liga DT_SAIDA a ANO.CNV e MESES.CNV (ANO.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
-        "espec": "O RD.DEF de sih_199201_199712 (linhas 226-227), de sih_199801_200307 (linhas 228-229) e de sih_200308_200712 (linhas 227-228) liga ESPEC a ESPECIAL.CNV e ESPECIAL1D.CNV; nenhum está empacotado. Empacotar ESPECIAL.CNV e ESPECIAL1D.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
         "mes_cmpt": "O RD.DEF de sih_199201_199712 (linha 181), de sih_199801_200307 (linha 182) e de sih_200308_200712 (linha 181) liga MES_CMPT a MESES.CNV; não está empacotado. Issue 12.",
         "munic_mov": "O RD.DEF de sih_199201_199712 (linhas 31-48), de sih_199801_200307 (linhas 31-48) e de sih_200308_200712 (linhas 31-48) liga MUNIC_MOV a 17 tabelas, entre elas UF.CNV e REGIAO.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_municipios.",
         "munic_res": "O RD.DEF de sih_199201_199712 (linhas 197-214), de sih_199801_200307 (linhas 199-216) e de sih_200308_200712 (linhas 198-215) liga MUNIC_RES a 17 tabelas, entre elas UF.CNV e REGIAO.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_municipios.",
@@ -2120,7 +2222,11 @@
         "sih_200308_200712/RD.DEF"
       ],
       "campos": {
+        "car_int": ["sih_199201_199712/CARINT1D.CNV", "sih_199201_199712/CARINT.CNV"],
+        "cobranca": "sih_199201_199712/COBRDETS.CNV",
+        "espec": ["sih_199201_199712/ESPECIAL1D.CNV", "sih_199201_199712/ESPECIAL.CNV"],
         "gestao": "sih_199201_199712/GESTAO.CNV",
+        "gestor_cod": "sih_199201_199712/AUTORIZ.CNV",
         "ident": "sih_199201_199712/IDENT.CNV",
         "instru": "sih_199201_199712/INSTRU.CNV",
         "marca_uti": "sih_199201_199712/MARCAUTI.CNV",
@@ -2131,15 +2237,13 @@
       },
       "sem_cnv": {
         "ano_cmpt": "O RD.DEF de sih_199201_199712 (linhas 179-180 e 182-187), de sih_199801_200307 (linhas 180-181, 183-185 e 187-189) e de sih_200308_200712 (linhas 179-180, 182-184 e 186-188) liga ANO_CMPT a ANO.CNV, ANOMES.CNV e ANOMESC.CNV (ANO.CNV a partir da posição 3, ANOMES.CNV a partir da posição 3 e ANOMESC.CNV a partir da posição 3); nenhum está empacotado. Issue 12.",
-        "car_int": "O RD.DEF de sih_199201_199712 (linhas 231-232), de sih_199801_200307 (linhas 233-234) e de sih_200308_200712 (linhas 232-233) liga CAR_INT a CARINT.CNV e CARINT1D.CNV; nenhum está empacotado. A largura do campo muda dentro da era (evidence/2026-10-01-rd-1992-2007-layouts/census.csv): se um mapa pode unir chaves de larguras diferentes é a decisão 6 da issue 12, em aberto.",
         "cbor": "O RD.DEF de sih_199201_199712 (linhas 216-218), de sih_199801_200307 (linhas 218-220) e de sih_200308_200712 (linhas 217-219) liga CBOR a CBO.CNV e CBOG.CNV; nenhum está empacotado. Issue 12.",
         "cgc_hosp": "O RD.DEF de sih_199801_200307 (linha 163) liga CGC_HOSP a CRISTALIA.CNV; não está empacotado. Issue 12.",
         "cid_asso": "O RD.DEF de sih_199201_199712 (linhas 512-519), de sih_199801_200307 (linhas 514-521) e de sih_200308_200712 (linhas 513-520) liga CID_ASSO a 6 tabelas, entre elas CID10_3D.CNV e CID10CAP.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_cid10.",
         "cid_morte": "O RD.DEF de sih_199201_199712 (linhas 525-532), de sih_199801_200307 (linhas 527-534) e de sih_200308_200712 (linhas 526-533) liga CID_MORTE a 6 tabelas, entre elas CID10_3D.CNV e CID10CAP.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_cid10.",
         "cid_notif": "O RD.DEF de sih_199201_199712 (linhas 538-542), de sih_199801_200307 (linhas 540-544) e de sih_200308_200712 (linhas 539-543) liga CID_NOTIF a 5 tabelas, entre elas CID10_3D.CNV e CID10_09.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_cid10.",
         "cnaer": "O RD.DEF de sih_199201_199712 (linhas 219-221), de sih_199801_200307 (linhas 221-223) e de sih_200308_200712 (linhas 220-222) liga CNAER a CNAE.CNV e CNAEG.CNV; nenhum está empacotado. Issue 12.",
-        "cobranca": "O RD.DEF de sih_199201_199712 (linhas 244-247), de sih_199801_200307 (linhas 246-249) e de sih_200308_200712 (linhas 245-248) liga COBRANCA a COBRANCA.CNV, COBRDET.CNV e COBRDETS.CNV; nenhum está empacotado. Empacotar COBRANCA.CNV, COBRDET.CNV e COBRDETS.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
-        "cod_idade": "O RD.DEF de sih_199201_199712 (linhas 193-196), de sih_199801_200307 (linhas 195-198) e de sih_200308_200712 (linhas 194-197) liga COD_IDADE a IDADE18.CNV, IDADEBAS.CNV, IDADEDET.CNV e IDADEPUB.CNV; nenhum está empacotado. Empacotar IDADEBAS.CNV, com o SHA-256 conferido nos três pacotes, é a decisão 5 da issue 12.",
+        "cod_idade": "O RD.DEF de sih_199201_199712 (linhas 193-196), de sih_199801_200307 (linhas 195-198) e de sih_200308_200712 (linhas 194-197) liga COD_IDADE a IDADE18.CNV, IDADEBAS.CNV, IDADEDET.CNV e IDADEPUB.CNV; nenhum está empacotado. Todos comparam três caracteres a partir de COD_IDADE, que tem um, e ficam de fora (issue 306), como no RD2008.DEF (issue 6).",
         "contracep1": "O RD.DEF de sih_199201_199712 (linha 543), de sih_199801_200307 (linha 545) e de sih_200308_200712 (linha 544) liga CONTRACEP1 a CONTRAC.CNV; não está empacotado. Issue 12.",
         "contracep2": "O RD.DEF de sih_199201_199712 (linha 544), de sih_199801_200307 (linha 546) e de sih_200308_200712 (linha 545) liga CONTRACEP2 a CONTRAC.CNV; não está empacotado. Issue 12.",
         "diag_princ": "O RD.DEF de sih_199201_199712 (linhas 280-344 e 348-395), de sih_199801_200307 (linhas 282-346 e 350-397) e de sih_200308_200712 (linhas 281-345 e 349-396) liga DIAG_PRINC a 106 tabelas, entre elas CID10_3D.CNV e CID10CAP.CNV; nenhuma está empacotada. É agrupamento do código e não vira x-decode (issue 12, decisão 4). O código tem rótulo pela referência a aux_cid10.",
@@ -2147,8 +2251,6 @@
         "dias_perm": "O RD.DEF de sih_199201_199712 (linha 243), de sih_199801_200307 (linha 245) e de sih_200308_200712 (linha 244) liga DIAS_PERM a PERM.CNV (PERM.CNV a partir da posição 2); não está empacotado. Issue 12.",
         "dt_inter": "O RD.DEF de sih_199201_199712 (linhas 235-238), de sih_199801_200307 (linhas 186 e 237-240) e de sih_200308_200712 (linhas 185 e 236-239) liga DT_INTER a ANO.CNV, ANOMESC.CNV e MESES.CNV (ANO.CNV a partir da posição 3, ANOMESC.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
         "dt_saida": "O RD.DEF de sih_199201_199712 (linhas 239-242), de sih_199801_200307 (linhas 241-244) e de sih_200308_200712 (linhas 240-243) liga DT_SAIDA a ANO.CNV e MESES.CNV (ANO.CNV a partir da posição 3, MESES.CNV a partir da posição 3 e MESES.CNV a partir da posição 5); nenhum está empacotado. Issue 12.",
-        "espec": "O RD.DEF de sih_199201_199712 (linhas 226-227), de sih_199801_200307 (linhas 228-229) e de sih_200308_200712 (linhas 227-228) liga ESPEC a ESPECIAL.CNV e ESPECIAL1D.CNV; nenhum está empacotado. A largura do campo muda dentro da era (evidence/2026-10-01-rd-1992-2007-layouts/census.csv): se um mapa pode unir chaves de larguras diferentes é a decisão 6 da issue 12, em aberto.",
-        "gestor_cod": "O RD.DEF de sih_199201_199712 (linha 547), de sih_199801_200307 (linha 549) e de sih_200308_200712 (linha 548) liga GESTOR_COD a AUTORIZ.CNV; não está empacotado. A largura do campo muda dentro da era (evidence/2026-10-01-rd-1992-2007-layouts/census.csv): se um mapa pode unir chaves de larguras diferentes é a decisão 6 da issue 12, em aberto.",
         "gestrisco": "O RD.DEF de sih_199201_199712 (linha 545), de sih_199801_200307 (linha 547) e de sih_200308_200712 (linha 546) liga GESTRISCO a SIMNAO.CNV; não está empacotado. Issue 12.",
         "ind_vdrl": "O RD.DEF de sih_199201_199712 (linha 271), de sih_199801_200307 (linha 273) e de sih_200308_200712 (linha 272) liga IND_VDRL a SIMNAO.CNV; não está empacotado. Issue 12.",
         "infehosp": "O RD.DEF de sih_199201_199712 (linha 272), de sih_199801_200307 (linha 274) e de sih_200308_200712 (linha 273) liga INFEHOSP a SIMNAO.CNV; não está empacotado. Issue 12.",
@@ -2210,6 +2312,117 @@
       "linha": 330,
       "texto": "CDivis\u00e3o Admistrativa Atend.       AP_UFMUN , 1,  CNV/BR_DIVADM.CNV",
       "motivo": "v\u00edrgula faltando entre descri\u00e7\u00e3o e campo; as linhas L e S de AP_UFMUN est\u00e3o bem formadas; ap_ufmun n\u00e3o tem x-decode"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 389,
+      "texto": "LCID Secundário 1,DIAGSEC1, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 390,
+      "texto": "LCID Secundário 2,DIAGSEC2, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 391,
+      "texto": "LCID Secundário 3,DIAGSEC3, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 392,
+      "texto": "LCID Secundário 4,DIAGSEC4, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 393,
+      "texto": "LCID Secundário 5,DIAGSEC5, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 394,
+      "texto": "LCID Secundário 6,DIAGSEC6, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 395,
+      "texto": "LCID Secundário 7,DIAGSEC7, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 396,
+      "texto": "LCID Secundário 8,DIAGSEC8, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 397,
+      "texto": "LCID Secundário 9,DIAGSEC9, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 398,
+      "texto": "SCID Secundário 1,DIAGSEC1, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 399,
+      "texto": "SCID Secundário 2,DIAGSEC2, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 400,
+      "texto": "SCID Secundário 3,DIAGSEC3, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 401,
+      "texto": "SCID Secundário 4,DIAGSEC4, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 402,
+      "texto": "SCID Secundário 5,DIAGSEC5, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 403,
+      "texto": "SCID Secundário 6,DIAGSEC6, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 404,
+      "texto": "SCID Secundário 7,DIAGSEC7, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 405,
+      "texto": "SCID Secundário 8,DIAGSEC8, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
+    },
+    {
+      "membro": "sih/RD2008.DEF",
+      "linha": 406,
+      "texto": "SCID Secundário 9,DIAGSEC9, CD_DESCR,DBF\\CID10.DBF,CD_DESCR,DBF\\CID10.DBF",
+      "motivo": "duas colunas de descrição e dois DBF na mesma linha, forma que a p. 88 do TabWin.pdf não documenta; diagsec1 a diagsec9 têm rótulo pela referência a aux_cid10, e CID10.DBF não está empacotado (#305)"
     }
-  ]
+  ],
+  "fora_do_pacote": {
+    "sih_200308_200712/COBRDETS.CNV": "TAB_SIH_200308-200712.zip não tem COBRDETS.CNV (evidence/2026-11-29-rd-1992-2007-cnv-da-era/members.csv), embora o RD.DEF desse pacote ligue COBRANCA a ele (linhas 247-248); o mapa cita os outros dois pacotes (#306)"
+  }
 }

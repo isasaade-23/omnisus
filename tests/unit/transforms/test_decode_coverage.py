@@ -45,8 +45,11 @@ REMAINING = {
     ],
     # tpdisec 0 is not in TP_DIAGSEC.CNV, which lists only 1 and 2 (issue
     # tpdisec-0-sem-fonte); CNAE.CNV has no '000' (issue cnaer-000-sem-fonte).
+    # LIBGESTOR.dbf has no 00000, the code of an AIH no gestor authorised (issue
+    # gestor_cod-00000-sem-rotulo).
     ("sih_aih_reduzida", "sih_rr_2024_01_mini"): [
         ("cnaer", "000", 3714),
+        ("gestor_cod", "00000", 3337),
         ("tpdisec1", "0", 3092),
         ("tpdisec2", "0", 3699),
         *[(f"tpdisec{n}", "0", 3714) for n in range(3, 10)],
@@ -54,6 +57,7 @@ REMAINING = {
     # Layout 6: fonterem.CNV has no '00' (issue fonte_orc-00-sem-fonte).
     ("sih_aih_reduzida", "sih_rd_rr_2025_03_excerpt"): [
         ("cnaer", "000", 30),
+        ("gestor_cod", "00000", 26),
         ("fonte_orc", "00", 30),
         ("tpdisec1", "0", 28),
         *[(f"tpdisec{n}", "0", 30) for n in range(2, 10)],
@@ -62,6 +66,7 @@ REMAINING = {
     # (issue etnia-x389-x401-sem-fonte); the excerpt holds the two X389 records.
     ("sih_aih_reduzida", "sih_rd_rr_2025_01_excerpt"): [
         ("cnaer", "000", 2),
+        ("gestor_cod", "00000", 2),
         ("etnia", "X389", 2),
         *[(f"tpdisec{n}", "0", 2) for n in range(1, 10)],
     ],
@@ -293,7 +298,13 @@ REMAINING = {
     ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1994_12_mini"): [],
     ("sih_aih_reduzida_1992_1997", "sih_rd_rr_1997_09_mini"): [],
     ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2004_07_excerpt"): [],
-    ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2007_12_mini"): [],
+    # AUTORIZ.CNV has only two-character codes; GESTOR_COD is C3 from 2006-04 (issue
+    # gestor_cod-tres-caracteres-sem-rotulo, #306).
+    ("sih_aih_reduzida_1998_2007", "sih_rd_rr_2007_12_mini"): [
+        ("gestor_cod", "000", 1422),
+        ("gestor_cod", "001", 72),
+        ("gestor_cod", "002", 2),
+    ],
     # SIA families of Informe Técnico SIASUS 2019-07, same rule; AMP has no DEF.
     ("sia_apac_acompanhamento_bariatrica", "sia_ab_se_2025_07_mini"): [],
     ("sia_apac_fistula_arteriovenosa", "sia_acf_rr_2024_01_mini"): [],
@@ -419,12 +430,16 @@ def _range_keys(dataset: str) -> dict[str, frozenset[str]]:
     if dataset in ("sim_obitos_infantis", "sim_obitos_maternos", "sim_obitos_externos"):
         dataset = "sim_obitos"
     campos = VINCULOS["datasets"].get(dataset, {}).get("campos", {})
-    read_member = _gerar_decode_cnv().read_member
-    return {
-        field: range_keys(parse_cnv(read_member(member, VINCULOS["membros"])))
-        for field, member in campos.items()
-        if not member.lower().endswith(".dbf")
-    }
+    gerar = _gerar_decode_cnv()
+    out = {}
+    for field, value in campos.items():
+        members = gerar.members_of(value)
+        if members[0].lower().endswith(".dbf"):
+            continue
+        out[field] = set().union(
+            *(range_keys(parse_cnv(gerar.read_member(m, VINCULOS["membros"]))) for m in members)
+        )
+    return out
 
 
 @pytest.mark.parametrize("dataset", sorted({dataset for dataset, _ in REMAINING}))
@@ -614,6 +629,13 @@ def test_the_comparison_report_gaps_are_closed(dbc_fixture, dataset, fixture, fi
         ),
         # RD2008.DEF lines 275-277 bind REGCT to REGCT.CNV, as RJ2008.DEF lines 277-279 do.
         ("sih_aih_reduzida", "sih_rr_2024_01_mini", "regct", {"0000": "SEM CONTRATO"}),
+        # RD2008.DEF relates GESTOR_COD to DBF/LIBGESTOR.DBF (#305).
+        (
+            "sih_aih_reduzida",
+            "sih_rr_2024_01_mini",
+            "gestor_cod",
+            {"00134": "CNS", "00007": "PERM.MENOR", "00008": "ID.MENOR"},
+        ),
         # RD2008.DEF lines 407-433 bind TPDISEC1-9 to TP_DIAGSEC.CNV.
         ("sih_aih_reduzida", "sih_rr_2024_01_mini", "tpdisec1", {"1": "Preexistente"}),
         ("sih_aih_reduzida", "sih_rr_2024_01_mini", "tpdisec2", {"1": "Preexistente"}),
@@ -755,6 +777,13 @@ def test_report_codes_take_the_source_label(dbc_fixture, dataset, fixture, field
     [
         ("sih_aih_reduzida", "sih_rr_2024_01_mini", "tpdisec1", "tpdisec-0-sem-fonte", {"0"}),
         ("sih_aih_reduzida", "sih_rr_2024_01_mini", "tpdisec9", "tpdisec-0-sem-fonte", {"0"}),
+        (
+            "sih_aih_reduzida",
+            "sih_rr_2024_01_mini",
+            "gestor_cod",
+            "gestor_cod-00000-sem-rotulo",
+            {"00000"},
+        ),
         (
             "sih_aih_reduzida",
             "sih_rd_rr_2025_03_excerpt",

@@ -2,6 +2,58 @@
 
 ## Unreleased
 
+### Dictionaries
+
+- `scripts/metadados/gerar_decode_cnv.py`: a field of `campos` may name a list of two or
+  more CNV the DEF binds to it; the map is their union, refused if two tables share a key,
+  and the claim cites the lines of each. `fora_do_pacote`, at the top of `vinculos.json`,
+  lists with a reason a member that a DEF's package does not publish though the DEF binds
+  it: that DEF is not cited; an entry `membros` also lists, or that no binding reaches, is
+  refused (#306).
+- `sih_aih_reduzida_1992_1997` 1.5.0 and `sih_aih_reduzida_1998_2007` 1.8.0: `cobranca`
+  takes its map from the era's `COBRDETS.CNV`, citing the two packages that publish it
+  (`TAB_SIH_200308-200712.zip` does not); the table writes `54` twice and has no `44`
+  (issue `cobrdets-44-sem-rotulo`). `espec` and `car_int` of 1998-2007 unite the one- and
+  two-character tables the era's `RD.DEF` binds (`ESPECIAL1D.CNV` and `ESPECIAL.CNV`,
+  `CARINT1D.CNV` and `CARINT.CNV`). The four CNVs are packaged under
+  `sources/cnv/sih_199201_199712/` with `mesmo_que` members, their SHA-256 the ones
+  `members.csv` records; every value of these fields in the six RR fixtures of the era has
+  a label. `evidence/2026-12-06-def-linha-x/` is measured again: 424 bound fields, 339 by
+  an `X` line (#306). Deleted: the exception `test_sih_rd_eras_sem_cnv.py` made for the
+  `sem_cnv` reason of `espec` in 1998-2007, whose last case this removes.
+- `sih_aih_reduzida_1998_2007` 1.7.0: `gestor_cod` takes its map from the era's
+  `AUTORIZ.CNV` (`RD.DEF` of the three packages, `GESTOR_COD` at position 1), packaged
+  under `sources/cnv/sih_199201_199712/` with `mesmo_que` members; its SHA-256 is the one
+  `members.csv` records in all three. The table has only two-character codes: `GESTOR_COD`
+  is C2 from 2002-08 to 2006-03 and C3 from 2006-04 (`census.csv`), and `000`, `001` and
+  `002` of `sih_rd_rr_2007_12_mini` stay unlabeled (issue
+  `gestor_cod-tres-caracteres-sem-rotulo`); the `LIBGESTOR.dbf` of 2008 does not enter the
+  era. The `sem_cnv` reason of `cod_idade` in both era datasets says why it stays without a
+  map: the four age CNVs compare three characters from a one-character field, as for
+  `RD2008.DEF` (#306).
+- `sih_aih_reduzida_1992_1997` 1.4.0: `espec` takes its map from the era's
+  `ESPECIAL1D.CNV`, which the three `RD.DEF` of 1992-2007 bind at position 1
+  ("Especialidad(<=99)"), now packaged under `sources/cnv/sih_199201_199712/` with
+  `mesmo_que` members for the two other packages; its SHA-256 is the one
+  `evidence/2026-11-29-rd-1992-2007-cnv-da-era/members.csv` records in all three. `ESPEC`
+  is C1 in every file of 1992-01 to 1997-12 (`census.csv`), so the map does not depend on
+  decision 6 of #12, and every value of the four RR fixtures of the era has a label
+  (#306). The `sem_cnv` reason of `espec` in `sih_aih_reduzida_1998_2007`, where the width
+  still changes, now says that `ESPECIAL1D.CNV` is packaged as the 1992-1997 map;
+  `test_sih_rd_eras_sem_cnv.py` accepts a packaged member in a reason only in that form.
+  `evidence/2026-12-06-def-linha-x/` is measured again: 419 bound fields, 336 by an `X`
+  line.
+- `sih_aih_reduzida` 2.36.0: `gestor_cod` takes its map from `DBF/LIBGESTOR.dbf`, the
+  related DBF `RD2008.DEF` line 532 names (#305), now packaged, with a `dbf-parse` claim on
+  `sih-tab-8a58bc287031`, the `TAB_SIH.zip` the server republished on 2026-12-09 (newly
+  registered; `evidence/2026-12-10-tab-sih-republicado/`: 61 members changed, none
+  packaged). The map keeps both widths the table holds: three characters for 2008 to 2011
+  and five from 2012. `00000`, which most AIH carry, is not in it (issue
+  `gestor_cod-00000-sem-rotulo`). `vinculos.json` lists `RD2008.DEF` lines 389 to 406,
+  which relate `DIAGSEC1`-`DIAGSEC9` to two DBF columns at once, as out of layout. RJ stays
+  unbound: `GESTOR_COD` is blank in `RJSP2401` and `RJSP2512` too
+  (`evidence/2026-12-10-sih-rj-gestor-cod/`).
+
 ### Notebooks
 
 - `notebooks/tuberculose_colab.ipynb`: a didactic Colab notebook, in Portuguese, that

@@ -24,8 +24,13 @@ o dataset o declara para um campo de `campos` ligado a CNV, nomeia o DEF que lig
 quando nenhum DEF do dataset o liga pelo nome que os arquivos publicam
 (APAC_Dados_Comuns.DEF liga AP_NATJUR; o DEF de cada APAC escreve AP_NAT_JUR ou não tem a
 linha): a evidência do campo é a linha desse DEF, e o gerador recusa o vínculo se um DEF do
-dataset liga o campo. Rodar
-de novo não muda nada; `--check` falha se algum dicionário mudaria.
+dataset liga o campo. Um campo de `campos` pode nomear uma lista de dois ou mais CNV que
+o DEF liga ao mesmo campo (ESPECIAL1D.CNV e ESPECIAL.CNV no RD de 1998-2007): o mapa é a
+união dos mapas, que não podem ter chave em comum, e a claim cita as linhas de cada um.
+`fora_do_pacote` lista, com o motivo, o membro que o pacote de um DEF não publica, embora
+o DEF o ligue (COBRDETS.CNV no TAB_SIH_200308-200712.zip): esse DEF não é citado para o
+campo, e o gerador recusa a entrada que `membros` também lista ou que nenhum vínculo usa
+(#306). Rodar de novo não muda nada; `--check` falha se algum dicionário mudaria.
 """
 
 from __future__ import annotations
@@ -90,6 +95,30 @@ def read_member(path: str, membros: dict[str, Any]) -> str:
     if any(0x80 <= byte <= 0x9F for byte in raw):
         raise CnvFormatError(f"{path}: C1 byte; not latin-1 text")
     return raw.decode("latin-1")
+
+
+def members_of(value: str | list[str]) -> list[str]:
+    """The members a `campos` entry names: one table, or a list of two or more CNV."""
+    if isinstance(value, str):
+        return [value]
+    if len(value) < 2:
+        raise ValueError(f"a list of members holds two or more CNV: {value}")
+    if any(not m.lower().endswith(".cnv") for m in value):
+        raise ValueError(f"a list of members holds only CNV tables: {value}")
+    return list(value)
+
+
+def labels_for(members: list[str], membros: dict[str, Any]) -> dict[str, str]:
+    """The union of the maps of two or more CNV, which must not share a key."""
+    members_of(members)
+    out: dict[str, str] = {}
+    for member in members:
+        table = cnv_map(parse_cnv(read_member(member, membros)))
+        shared = sorted(out.keys() & table.keys())
+        if shared:
+            raise ValueError(f"{member} and {members[0]} share keys: {shared[:5]}")
+        out.update(table)
+    return out
 
 
 def read_dbf_labels(
@@ -278,6 +307,26 @@ def replace_field(text: str, name: str, definition: dict[str, Any]) -> str:
     return "".join(lines[:start]) + block + "".join(lines[end:])
 
 
+def _package_key(def_path: str, first_def: str, member: str) -> str:
+    """`member`, which sits under the folder of `first_def`, at the same place under the
+    folder of `def_path`."""
+    relative = Path(member).relative_to(Path(first_def).parent)
+    return (Path(def_path).parent / relative).as_posix()
+
+
+def cited_defs(defs: list[str], member: str, vinculos: dict[str, Any]) -> list[str]:
+    """`defs` without those whose package `fora_do_pacote` says lacks `member`."""
+    absent = vinculos.get("fora_do_pacote", {})
+    out = []
+    for def_path in defs:
+        key = _package_key(def_path, defs[0], member)
+        if key not in absent:
+            out.append(def_path)
+        elif key in vinculos["membros"]:
+            raise ValueError(f"fora_do_pacote lists {key}, which membros lists too")
+    return out
+
+
 def evidence_for(
     defs: list[str], field: str, member: str, vinculos: dict[str, Any]
 ) -> list[dict[str, Any]]:
@@ -285,15 +334,15 @@ def evidence_for(
 
     `member` sits under the folder of the first DEF. For each other DEF the member at the
     same place under its own folder must be in `membros` with the same SHA-256 (same
-    bytes, same map), and that DEF must bind the field to it.
+    bytes, same map), and that DEF must bind the field to it, unless `fora_do_pacote`
+    says that DEF's package does not publish the member: then it is not cited.
     """
     membros = vinculos["membros"]
     if member.lower().endswith(".dbf") and len(defs) > 1:
         raise ValueError(f"DBF member {member}: the description column is read from one DEF")
-    relative = Path(member).relative_to(Path(defs[0]).parent)
     evidence = []
-    for def_path in defs:
-        key = (Path(def_path).parent / relative).as_posix()
+    for def_path in cited_defs(defs, member, vinculos):
+        key = _package_key(def_path, defs[0], member)
         if key not in membros or membros[key]["sha256"] != membros[member]["sha256"]:
             raise ValueError(f"{def_path}: {key} is not a member with the bytes of {member}")
         text = read_def(def_path, vinculos)
@@ -323,7 +372,8 @@ def check_reviewed_starts(vinculos: dict[str, Any]) -> None:
             raise ValueError(f"inicio_revisto: {entry['campo']}: only position 1 is read")
         used = any(
             entry["membro"] in spec["def"]
-            and spec["campos"].get(entry["campo"]) == entry["tabela"]
+            and entry["campo"] in spec["campos"]
+            and entry["tabela"] in members_of(spec["campos"][entry["campo"]])
             for spec in vinculos["datasets"].values()
         )
         if not used:
@@ -343,7 +393,7 @@ def defs_for(spec: dict[str, Any], field: str, vinculos: dict[str, Any]) -> list
     override = spec.get("def_do_campo", {}).get(field)
     if override is None:
         return spec["def"]
-    if spec["campos"][field].lower().endswith(".dbf"):
+    if any(m.lower().endswith(".dbf") for m in members_of(spec["campos"][field])):
         raise ValueError(f"def_do_campo names a DEF for {field}, bound to a DBF member")
     for def_path in spec["def"]:
         if any(b.field == field.upper() for b in parse_def(read_def(def_path, vinculos))):
@@ -351,9 +401,12 @@ def defs_for(spec: dict[str, Any], field: str, vinculos: dict[str, Any]) -> list
     return [override]
 
 
-def generate() -> dict[Path, str]:
-    """New text of every dictionary the bindings touch."""
-    vinculos = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
+def generate(vinculos: dict[str, Any] | None = None) -> dict[Path, str]:
+    """New text of every dictionary the bindings touch (`vinculos`: the committed file)."""
+    if vinculos is None:
+        vinculos = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
+    absent = vinculos.get("fora_do_pacote", {})
+    used: set[str] = set()
     check_reviewed_starts(vinculos)
     membros = vinculos["membros"]
     registry = {s["id"]: s for s in sources_registry()["sources"]}
@@ -371,22 +424,35 @@ def generate() -> dict[Path, str]:
                 f"{dataset}: def_do_campo names fields outside campos: {sorted(unknown)}"
             )
         def_text = read_def(defs[0], vinculos)
-        for field, member in spec["campos"].items():
+        for field, value in spec["campos"].items():
+            members = members_of(value)
+            member = members[0]
             if member.lower().endswith(".dbf"):
                 _, column = lookup_for(defs[0], def_text, field, member)
                 width = spec.get("largura", {}).get(field)
                 labels = read_dbf_labels(member, membros, field, column, width)
                 method = DBF_METHOD
+            elif len(members) > 1:
+                labels = labels_for(members, membros)
+                method = METHOD
             else:
                 labels = cnv_map(parse_cnv(read_member(member, membros)))
                 method = METHOD
-            evidence = evidence_for(defs_for(spec, field, vinculos), field, member, vinculos)
+            field_defs = defs_for(spec, field, vinculos)
+            evidence = []
+            for each in members:
+                evidence += evidence_for(field_defs, field, each, vinculos)
+                keys = {_package_key(d, field_defs[0], each) for d in field_defs}
+                used |= keys & set(absent)
             checked_at = max(registry[e["source_id"]]["retrieved_on"] for e in evidence)
             decode = dict(sorted(labels.items()))
             new = regenerate(dataset, fields[field], decode, evidence, checked_at, method)
             if new is not fields[field]:
                 text = replace_field(text, field, new)
         out[path] = text
+    unused = sorted(set(absent) - used)
+    if unused:
+        raise ValueError(f"fora_do_pacote: {unused[0]} is a member no binding reaches")
     return out
 
 

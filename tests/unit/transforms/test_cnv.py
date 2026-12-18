@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -110,6 +111,36 @@ def test_a_related_dbf_without_the_field_is_keyed_by_its_first_field():
     assert labels["040006"] == "AIH APROVADA EM OUTRO PROCESSAMENTO"
     assert labels["060082"] == "QUANTIDADE DE DIÁRIAS SUPERIOR A CAPACIDADE INSTALADA"
     assert labels["0001"] == "DUPLICIDADE"
+
+
+def test_libgestor_is_keyed_by_its_first_field_in_two_widths():
+    """RD2008.DEF line 532 relates GESTOR_COD to DBF/LIBGESTOR.DBF, column DESC_LIB (#305).
+    The DBF has no GESTOR_COD field, so TabWin indexes it by COD_LIB. Its 214 records hold
+    100 codes of five digits, the width of the RD from 2012, 113 of three, the width of
+    2008 to 2011 (evidence/2026-10-06-rd-2008-layouts), and a record that repeats the
+    header of another table (CO_IT, DS_DESCRICAO). The map keeps all of them."""
+    line = member("sih/RD2008.DEF").splitlines()[531]
+    assert line.split(",")[1:] == ["GESTOR_COD", "DESC_LIB ", "DBF\\LIBGESTOR.DBF"]
+    labels = dbf_lookup_map((CNV / "sih/DBF/LIBGESTOR.dbf").read_bytes(), "GESTOR_COD", "DESC_LIB")
+    assert len(labels) == 214
+    assert sum(len(c) == 5 and c.isdigit() for c in labels) == 100
+    assert sum(len(c) == 3 for c in labels) == 113
+    assert labels["CO_IT"] == "DS_DESCRICAO"
+    assert labels["00134"] == "CNS" and labels["00007"] == "PERM.MENOR"
+
+
+def test_no_rj_file_read_fills_gestor_cod():
+    """RJ2008.DEF binds GESTOR_COD to AUTORIZ.CNV, but the field stays unbound until an
+    RJ file fills it (#305): it is blank in the RR fixtures and in RJSP2401 and RJSP2512."""
+    evidence = CNV.parents[1] / "evidence" / "2026-12-10-sih-rj-gestor-cod"
+    with (evidence / "arquivos.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert [(r["arquivo"], r["gestor_cod_preenchidos"]) for r in rows] == [
+        ("RJSP2401.dbc", "0"),
+        ("RJSP2512.dbc", "0"),
+    ]
+    vinculos = json.loads((CNV / "vinculos.json").read_text(encoding="utf-8"))
+    assert "gestor_cod" in vinculos["datasets"]["sih_aih_rejeitada"]["sem_cnv"]
 
 
 def test_a_def_line_naming_a_cnv_in_an_unknown_shape_fails():
