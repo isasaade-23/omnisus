@@ -121,6 +121,21 @@
 - `sia_bpa_individualizado` 0.10.2: `nat_jur` gets no map and the open issue
   `bpai-sem-def`, as `sexopac`, `catend`, `mn_ind` and `complex`: no packaged DEF reads
   `BI*.DBC`, though every code of `BIRR2401` is a key of `natjurc.cnv` (#310).
+### Dictionaries
+
+- `sinasc_nascidos_vivos` 2.9.0: 58 of the 61 fields that had no description take the text
+  of the Estrutura do SINASC that DATASUS publishes with the files (12/2019,
+  `sinasc-9ac143d5eae6`), with spelling corrected and a `/field/description` claim that cites
+  the page. CONSPRENAT, PARIDADE and DIFDATA take the text of the Estrutura de 1996 a 2019
+  (`sinasc-0ffc45994687`), because the 12/2019 edition counts prenatal visits "por semana de
+  gestação", calls PARIDADE only "variável calculada pelo sistema" and describes DIFDATA with
+  the death date of the SIM; CONTADOR, which the 12/2019 edition does not list, also takes
+  that text. CODOCUPMAE, STTRABPART and STCESPARTO follow the wording of the DN in the
+  Manual de instruções da DN, 4ª ed. (`sinasc-5956ea4d8e89`, p. 26 and 34). An agent
+  transcribed and marcelaqs checked each description against the cited page, so the claims
+  are `verified_in_source`. `ano`, `uf` and `_source_release`, which the library adds, stay
+  without a description. A section comment that sat inside the `paridade` field moves before
+  `dtnasc`. `tests/unit/test_sinasc_descricoes.py` pins every text, page and reviewer.
 
 ## v0.5.4 — 2026-12-13
 
