@@ -7,13 +7,17 @@
 - `notebooks/tuberculose_colab.ipynb`: a didactic Colab notebook, in Portuguese, that
   follows tuberculosis through `sinan_tuberculose`, `sim_obitos` (by `causabas`) and
   `sih_aih_reduzida` (by `diag_princ`), with the lake on Google Drive in the folder
-  `colab.ipynb` and `explorar_colab.ipynb` use. The codes are the block whose
-  `bloco_descricao` is "Tuberculose" in the packaged `aux_cid10` (A15-A19); the notebook
-  labels the SINAN fields, uses the harmonised categories of the SIM when the source is
-  validated, computes deaths per 100,000 with the 2022 census and cites every file.
-  `tests/unit/notebooks/test_tuberculose_colab.py` runs it offline on the fixtures
-  `sinan_tuberculose_br_2020_excerpt`, `sim_rr_2022_mini` and `sih_rr_2024_01_mini`,
-  the default cut, except the IBGE import. `notebooks/README.md` and
+  `colab.ipynb` and `explorar_colab.ipynb` use. Form fields let the researcher choose
+  the UF, multiple years/months, CID-10 block and extra codes (including notes on `B200`
+  and `B90`), SINAN columns (including `nduplic_n`), and an interactive column explorer
+  backed by `check_columns`, `describe_dataset` and `label`; SIH separates residents of
+  the UF from processing UF and notes `diagsec1`–`diagsec9`; mortality rates are computed
+  per year with the IBGE census, reporting excluded deaths; Drive stays mounted on
+  "Executar tudo" until `DESMONTAR_DRIVE` is enabled.
+  `tests/unit/notebooks/test_tuberculose_colab.py` runs every code cell offline on the
+  committed fixtures `sinan_tuberculose_br_2020_excerpt`, `sim_rr_2022_mini`,
+  `sim_rr_2023_mini`, `sih_rr_2024_01_mini` and
+  `tests/unit/sources/ibge/fixtures/4714-population-rr.json`. `notebooks/README.md` and
   `docs/pesquisa/index.md` link it.
 - `tests/support/fake_datasus.py`: `serve_many` serves several datasets in one test.
 
