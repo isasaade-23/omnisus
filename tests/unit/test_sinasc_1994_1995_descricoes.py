@@ -29,35 +29,71 @@ LIBRARY_COLUMNS = ["ano", "uf", "_source_release"]
 
 # Field -> (description, the field's name in the topic).
 DESCRIBED = {
-    'cartorio': ('Código do cartório onde o nascimento foi registrado.', 'CARTORIO'),
-    'data_cart': ('Data do registro em cartório, no formato aaaammdd. Nos arquivos originais do sistema, o campo é do tipo DATE.', 'DATA_CART'),
-    'local_ocor': ('Local de ocorrência.', 'LOCAL_OCOR'),
-    'muni_ocor': ('Município de ocorrência do nascimento, conforme a codificação do IBGE.', 'MUNI_OCOR'),
-    'crs_ocor': ('Regional de ocorrência do nascimento. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.', 'CRS_OCOR'),
-    'estab_ocor': ('Estabelecimento onde ocorreu o nascimento. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.', 'ESTAB_OCOR'),
-    'data_nasc': ('Data de nascimento, no formato aaaammdd.', 'DATA_NASC'),
-    'sexo': ('Sexo.', 'SEXO'),
-    'peso': ('Peso ao nascer, em gramas.', 'PESO'),
-    'raccor': ('Raça/cor do recém-nascido.', 'RACACOR'),
-    'etnia': ('Código para etnia indígena, caso o código de RACACOR seja 3, conforme a tabela de etnias.', 'ETNIA'),
-    'apgar1': ('Índice de Apgar no primeiro minuto.', 'APGAR1'),
-    'apgar5': ('Índice de Apgar no quinto minuto.', 'APGAR5'),
-    'gestacao': ('Semanas de gestação.', 'GESTACAO'),
-    'tipo_grav': ('Tipo de gravidez.', 'TIPO_GRAV'),
-    'tipo_parto': ('Tipo de parto.', 'TIPO_PARTO'),
-    'pre_natal': ('Número de consultas de pré-natal.', 'PRE_NATAL'),
-    'idade_mae': ('Idade da mãe, em anos completos.', 'IDADE_MAE'),
-    'instr_mae': ('Instrução da mãe.', 'INSTR_MAE'),
-    'area': ('Área de residência da mãe. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.', 'AREA'),
-    'bairro_mae': ('Bairro de residência da mãe. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.', 'BAIRRO_MAE'),
-    'muni_mae': ('Município de residência da mãe.', 'MUNI_MAE'),
-    'crs_mae': ('Regional de Saúde de residência da mãe. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.', 'CRS_MAE'),
-    'fil_vivos': ('Número de filhos vivos. O valor 99 corresponde a ignorado. Nenhum filho vivo está codificado como zero.', 'FIL_VIVOS'),
-    'fil_mortos': ('Número de filhos mortos, não incluindo o próprio. O valor 99 corresponde a ignorado. Nenhum filho morto está codificado como zero.', 'FIL_MORTOS'),
-    'fil_abort': ('Número de abortos. O valor 99 corresponde a ignorado. Nenhum aborto está codificado como zero.', 'FIL_ABORT'),
-    'num_export': ('Dado para controle interno.', 'NUMEXPORT'),
-    'critica': ('Dado para controle interno.', 'CRITICA'),
-    'ufinform': ('UF que coletou e informou o nascimento, conforme a Tabela de Unidades da Federação.', 'UFINFORM'),
+    "cartorio": ("Código do cartório onde o nascimento foi registrado.", "CARTORIO"),
+    "data_cart": (
+        "Data do registro em cartório, no formato aaaammdd. Nos arquivos originais do sistema, o campo é do tipo DATE.",
+        "DATA_CART",
+    ),
+    "local_ocor": ("Local de ocorrência.", "LOCAL_OCOR"),
+    "muni_ocor": (
+        "Município de ocorrência do nascimento, conforme a codificação do IBGE.",
+        "MUNI_OCOR",
+    ),
+    "crs_ocor": (
+        "Regional de ocorrência do nascimento. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.",
+        "CRS_OCOR",
+    ),
+    "estab_ocor": (
+        "Estabelecimento onde ocorreu o nascimento. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.",
+        "ESTAB_OCOR",
+    ),
+    "data_nasc": ("Data de nascimento, no formato aaaammdd.", "DATA_NASC"),
+    "sexo": ("Sexo.", "SEXO"),
+    "peso": ("Peso ao nascer, em gramas.", "PESO"),
+    "raccor": ("Raça/cor do recém-nascido.", "RACACOR"),
+    "etnia": (
+        "Código para etnia indígena, caso o código de RACACOR seja 3, conforme a tabela de etnias.",
+        "ETNIA",
+    ),
+    "apgar1": ("Índice de Apgar no primeiro minuto.", "APGAR1"),
+    "apgar5": ("Índice de Apgar no quinto minuto.", "APGAR5"),
+    "gestacao": ("Semanas de gestação.", "GESTACAO"),
+    "tipo_grav": ("Tipo de gravidez.", "TIPO_GRAV"),
+    "tipo_parto": ("Tipo de parto.", "TIPO_PARTO"),
+    "pre_natal": ("Número de consultas de pré-natal.", "PRE_NATAL"),
+    "idade_mae": ("Idade da mãe, em anos completos.", "IDADE_MAE"),
+    "instr_mae": ("Instrução da mãe.", "INSTR_MAE"),
+    "area": (
+        "Área de residência da mãe. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.",
+        "AREA",
+    ),
+    "bairro_mae": (
+        "Bairro de residência da mãe. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.",
+        "BAIRRO_MAE",
+    ),
+    "muni_mae": ("Município de residência da mãe.", "MUNI_MAE"),
+    "crs_mae": (
+        "Regional de Saúde de residência da mãe. Este código é atribuído por cada estado e/ou município, não fazendo parte da base nacional.",
+        "CRS_MAE",
+    ),
+    "fil_vivos": (
+        "Número de filhos vivos. O valor 99 corresponde a ignorado. Nenhum filho vivo está codificado como zero.",
+        "FIL_VIVOS",
+    ),
+    "fil_mortos": (
+        "Número de filhos mortos, não incluindo o próprio. O valor 99 corresponde a ignorado. Nenhum filho morto está codificado como zero.",
+        "FIL_MORTOS",
+    ),
+    "fil_abort": (
+        "Número de abortos. O valor 99 corresponde a ignorado. Nenhum aborto está codificado como zero.",
+        "FIL_ABORT",
+    ),
+    "num_export": ("Dado para controle interno.", "NUMEXPORT"),
+    "critica": ("Dado para controle interno.", "CRITICA"),
+    "ufinform": (
+        "UF que coletou e informou o nascimento, conforme a Tabela de Unidades da Federação.",
+        "UFINFORM",
+    ),
 }
 
 
@@ -88,7 +124,9 @@ def test_a_described_field_cites_the_help_topic_and_says_who_reviewed_it(name: s
 
 @pytest.mark.parametrize(("name", "slip"), [("raccor", "do falecido"), ("instr_mae", "do pai")])
 def test_the_two_slips_of_the_help_file_are_recorded(name: str, slip: str) -> None:
-    (claim,) = [c for c in _field(name)["x-metadata"]["claims"] if c["target"] == "/field/description"]
+    (claim,) = [
+        c for c in _field(name)["x-metadata"]["claims"] if c["target"] == "/field/description"
+    ]
     assert slip in claim["note"]
 
 
@@ -112,5 +150,7 @@ def test_the_date_issues_cite_the_help_file(name: str) -> None:
 
 
 def test_every_field_but_contador_and_the_library_columns_has_a_description() -> None:
-    without = sorted(f["name"] for f in load_dicionario(DATASET).fields if not f.get("description"))
+    without = sorted(
+        f["name"] for f in load_dicionario(DATASET).fields if not f.get("description")
+    )
     assert without == sorted(["contador", *LIBRARY_COLUMNS])
