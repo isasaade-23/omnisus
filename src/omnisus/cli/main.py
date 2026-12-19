@@ -8,7 +8,7 @@ import typer
 from rich.console import Console
 
 from omnisus.lake import Lake
-from omnisus.sources._base import ScopeKey
+from omnisus.sources._base import ImportReport, ScopeKey
 from omnisus.sources.datasus_ftp.datasets import REGISTRY, Dataset, resolve
 
 app = typer.Typer(
@@ -19,7 +19,8 @@ app = typer.Typer(
 )
 console = Console()
 
-_NON_FTP: dict[str, str] = {"ibge_populacao": "ibge_populacao"}
+_SIPNI_COBERTURA = "sipni_cobertura_residencia"
+_NON_FTP: dict[str, str] = {"ibge_populacao": "ibge_populacao", _SIPNI_COBERTURA: _SIPNI_COBERTURA}
 """CLI names of datasets that are not DATASUS-FTP rows, mapped to
 their dataset name. Dispatch (in ``import_cmd``) looks up the importer for
 that dataset name in a second, importer-keyed mapping built inside the
@@ -117,6 +118,16 @@ def import_cmd(
         "ibge_populacao": lambda **kw: sus.import_ibge_populacao(**kw),
     }
 
+    if dataset == _SIPNI_COBERTURA:
+        given = (year, years_range, ufs, months, census, run_id)
+        if any(option is not None for option in given):
+            raise typer.BadParameter(
+                f"{_SIPNI_COBERTURA} is one server file with every year: "
+                "only --policy and --target apply"
+            )
+        _print_report(sus.import_sipni_cobertura_residencia(target=target, policy=import_policy))
+        return
+
     # Resolve years
     if years_range:
         a, b = years_range.split("-")
@@ -174,7 +185,11 @@ def import_cmd(
             f"{len(exc.unresolved)} unresolved; inspect before retry",
         )
         raise typer.Exit(1) from exc
+    _print_report(report)
 
+
+def _print_report(report: ImportReport) -> None:
+    """Print one line of totals and the skipped and failed scopes; exit 1 on a failure."""
     marker = "[red]failed[/red]" if report.failed else "[green]:heavy_check_mark:[/green]"
     console.print(
         f"{marker} imported [bold]{report.rows:,}[/bold] rows "

@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+### Datasets
+
+- New `sipni_cobertura_residencia`: SI-PNI vaccination coverage by municipality of
+  residence, from the single `Cobertura_Residencia.parquet` of
+  `Dados_Abertos/SIPNIBD` (1,088,479 rows, 2015 to 2026, in the file of 2026-08-04).
+  `sus.import_sipni_cobertura_residencia()` splits the file by `CO_ANO` into one national
+  publication per year, all in one transaction and all naming the same file and SHA-256;
+  it takes no years, because the server publishes one file, and
+  `omnisus import sipni_cobertura_residencia` runs it from the command line. Column names become lower
+  case and values stay as published: `nu_taxa_cobertura` is a proportion
+  (`0.62` is 62%), `nu_imuno` is the vaccine's name as each year writes it, and nothing
+  is harmonised. It is a `sus.products()` entry (`("ano",)`, reconciled by `run_id`,
+  outside `available()`). The dictionary (1.0.0) and
+  `docs/sources/sipni_cobertura_residencia.md` state what the file holds, measured in
+  `evidence/2026-12-19-sipni-cobertura-residencia.md`. `scripts/parquet_excerpt.py` cuts
+  a Parquet fixture by a column's values. `Doses_Residencia.parquet` is not imported yet
+  (#344).
+
 ### Dictionaries
 
 - `scripts/metadados/gerar_decode_cnv.py`: a field of `campos` may name a list of two or

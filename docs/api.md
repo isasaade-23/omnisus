@@ -104,6 +104,7 @@ is already running. Importing `cnes_estabelecimentos` by any function refreshes 
 ::: omnisus.import_cnes_master
 ::: omnisus.import_cnes_master_ftp
 ::: omnisus.import_sigtap
+::: omnisus.import_sipni_cobertura_residencia
 ::: omnisus.available_sigtap
 
 ## Vocabularies
@@ -243,8 +244,8 @@ digits; they do not pad and they do not rewrite stored columns.
 `datasets()` lists every curated FTP dataset; `describe_datasets()` gives the same
 datasets as one table, offline, with title, system, coverage and labelled columns.
 `products()` covers every importer
-family except SIGTAP: the FTP datasets and the two families outside the registry
-(`ibge_populacao`, `cnes_master`). It states, per family, the scope fields, accepted
+family except SIGTAP: the FTP datasets and the three families outside the registry
+(`sipni_cobertura_residencia`, `ibge_populacao`, `cnes_master`). It states, per family, the scope fields, accepted
 policies, how an interrupted run is reconciled and whether `available()` applies. A
 product's `name` is also the relation it writes in the lake. Year rules for IBGE are
 `CENSUS_YEARS` and `ESTIMATE_UNAVAILABLE_YEARS`; an estimate is importable only as its

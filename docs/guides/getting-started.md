@@ -156,6 +156,13 @@ omnisus import ibge_populacao --year 2022 --census
 
 Historical estimates without a verified territorial universe are unavailable.
 
+[SI-PNI vaccination coverage](../sources/sipni_cobertura_residencia.md) is one server
+file with every year, so its import takes no year, UF or month:
+
+```bash
+omnisus import sipni_cobertura_residencia --policy skip_same
+```
+
 ### Memory of the lake write
 
 The connection that writes the lake (`Lake`, every import) takes three DuckDB

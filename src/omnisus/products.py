@@ -1,4 +1,5 @@
-"""Every importer family except SIGTAP, stated once: the FTP registry, IBGE and CNES master.
+"""Every importer family except SIGTAP, stated once: the FTP registry, SI-PNI coverage,
+IBGE and CNES master.
 
 Facts, not forms. Year rules for IBGE are ``omnisus.CENSUS_YEARS`` and
 ``omnisus.ESTIMATE_UNAVAILABLE_YEARS``; an estimate is importable
@@ -26,7 +27,8 @@ class Product:
     """One importer family and what it supports."""
 
     name: str
-    """Registry key or importer name: ``sim_obitos``, ``ibge_populacao``, ``cnes_master``.
+    """Registry key or importer name: ``sim_obitos``, ``sipni_cobertura_residencia``,
+    ``ibge_populacao``, ``cnes_master``.
 
     It is also the relation the importer writes in the lake: query
     ``FROM lake.<name>``. Whether that relation is a table or a view
@@ -34,7 +36,7 @@ class Product:
     ``information_schema.tables.table_type``."""
 
     dataset: Dataset | None
-    """The FTP registry row, or ``None`` for IBGE and CNES master."""
+    """The FTP registry row, or ``None`` for SI-PNI coverage, IBGE and CNES master."""
 
     scope_fields: tuple[str, ...]
     """What identifies one import unit: ``("uf", "ano"[, "mes"])``, ``("ano",)``
@@ -157,7 +159,8 @@ def describe_datasets() -> pl.DataFrame:
 
 
 def products() -> tuple[Product, ...]:
-    """Every importer family except SIGTAP: the FTP datasets, IBGE population, CNES master.
+    """Every importer family except SIGTAP: the FTP datasets, SI-PNI coverage, IBGE
+    population, CNES master.
 
     Returns:
         One :class:`~omnisus.Product` per family, with its scope fields, accepted
@@ -185,6 +188,7 @@ def products() -> tuple[Product, ...]:
     )
     return (
         *ftp,
+        Product("sipni_cobertura_residencia", None, ("ano",), POLICIES, "run_id", False),
         Product("ibge_populacao", None, ("product", "ano"), ("append",), "publication_id", False),
         Product("cnes_master", None, (), ("append",), "rerun", False),
     )
