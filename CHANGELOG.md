@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## v0.5.5 — 2026-12-20
+
+### Research
+
+- The interactive catalog on the documentation site lets researchers select
+  multiple years, months and states where applicable, choose fields from the
+  dictionary and estimate the download size from a dated DATASUS inventory.
+  The generated Python query returns the selected data and its citation.
+  Researchers can open Google Colab directly from the catalog.
 
 ### Distribution
 

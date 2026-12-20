@@ -51,6 +51,7 @@ theme:
 
 nav:
   - Início: index.md
+  - Catálogo: catalogo.md
   - Pesquisa:
       - Comece aqui: pesquisa/index.md
       - Bases e argumentos: datasets.md
@@ -114,3 +115,8 @@ plugins:
           paths: [src]
           options:
             docstring_style: google
+
+extra_javascript:
+  - assets/catalog.js
+extra_css:
+  - assets/catalog.css

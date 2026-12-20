@@ -1,0 +1,86 @@
+"""Catalog examples against the SIM, SIH, SINAN and SI-PNI excerpts in FIXTURES.md."""
+
+from hashlib import sha256
+
+import pytest
+
+import omnisus as sus
+from omnisus.catalog import consultar
+from omnisus.sources import sipni
+from omnisus.sources.datasus_ftp import _runner, inventory
+from tests.support import fake_datasus
+from tests.unit.sources.sipni.test_sipni import EXCERPT, _serve
+
+
+@pytest.fixture(autouse=True)
+def local(monkeypatch, tmp_path):
+    monkeypatch.setenv("OMNISUS_DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(inventory, "list_sources", lambda d, **kw: _runner.list_sources(d, **kw))
+
+
+def test_annual_scope_subset_reuses_and_cites_only_selected_year(monkeypatch, dbc_fixture):
+    files = {
+        sus.ScopeKey("RR", year): dbc_fixture(f"sim_rr_{year}_mini").read_bytes()
+        for year in (2022, 2023)
+    }
+    fetched = fake_datasus.serve(monkeypatch, "sim_obitos", files)
+    rows, both = consultar("sim_obitos", years=[2022, 2023], ufs=["RR"])
+    assert rows.height == 3246 + 3311
+    assert all(sha256(raw).hexdigest() in both for raw in files.values())
+    rows, one = consultar("sim_obitos", years=[2023], ufs=["RR"], columns=["sexo", "idade"])
+    assert rows.shape == (3311, 2)
+    assert rows.columns == ["sexo", "idade"]
+    assert "DORR2023" in one and "DORR2022" not in one
+    with sus.LakeReader() as lake:
+        assert f"lake snapshot {sus.latest_snapshot_id(lake)}," in one
+    assert len(fetched) == 2
+
+
+def test_multi_month_uses_listed_scopes(monkeypatch, dbc_fixture):
+    files = {
+        sus.ScopeKey("RR", 2025, month): dbc_fixture(
+            f"sih_rd_rr_2025_{month:02d}_excerpt"
+        ).read_bytes()
+        for month in (1, 3)
+    }
+    fake_datasus.serve(monkeypatch, "sih_aih_reduzida", files)
+    rows, citation = consultar(
+        "sih_aih_reduzida", years=[2025], months=[1, 2, 3], ufs=["RR", "SP"], columns=["ano_cmpt"]
+    )
+    assert rows.shape == (32, 1)
+    assert "RDRR2501" in citation and "RDRR2503" in citation
+    with pytest.raises(LookupError):
+        consultar("sih_aih_reduzida", years=[2025], ufs=["RR"], months=[2])
+
+
+def test_national(monkeypatch, dbc_fixture):
+    raw = dbc_fixture("sinan_chagas_br_2023").read_bytes()
+    fake_datasus.serve(
+        monkeypatch, "sinan_chagas", {sus.ScopeKey(None, 2023): raw}, release="prelim"
+    )
+    rows, citation = consultar("sinan_chagas", years=[2023])
+    assert rows.height == 6253
+    assert sha256(raw).hexdigest() in citation
+
+
+def test_coverage_filters_records_before_projection(monkeypatch):
+    _serve(monkeypatch, EXCERPT.read_bytes())
+    rows, citation = consultar(
+        sipni.TABLE, years=[2023, 2024], ufs=["SP", "PA"], columns=["co_ano", "co_uf"]
+    )
+    expected = sipni.read_cobertura(EXCERPT.read_bytes())
+    assert (
+        rows.height
+        == expected.filter(
+            expected["co_uf"].is_in(["SP", "PA"]) & expected["_source_ano"].is_in([2023, 2024])
+        ).height
+    )
+    assert set(rows["co_uf"]) == {"SP", "PA"}
+    assert set(rows["co_ano"]) == {"2023", "2024"}
+    assert citation.count(sha256(EXCERPT.read_bytes()).hexdigest()) == 1
+
+
+@pytest.mark.parametrize("columns", [[], ["sexo", "sexo"], ["not_a_field"]])
+def test_reject_unknown_or_ambiguous_columns_before_network(columns):
+    with pytest.raises(ValueError, match="columns"):
+        consultar("sim_obitos", years=[2023], ufs=["RR"], columns=columns)
