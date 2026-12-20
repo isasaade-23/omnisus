@@ -1,8 +1,8 @@
 # Fixture provenance
 
 Every data file under `tests/fixtures/dbc/`, `tests/fixtures/listings/`,
-`tests/fixtures/cnv/`, `tests/fixtures/sigtap/`, `tests/fixtures/cnes_base/` and
-`tests/fixtures/auxiliares/` has one row here (AGENTS.md, zero-assumption policy, rule 2).
+`tests/fixtures/cnv/`, `tests/fixtures/sigtap/`, `tests/fixtures/sipni/`,
+`tests/fixtures/cnes_base/` and `tests/fixtures/auxiliares/` has one row here (AGENTS.md, zero-assumption policy, rule 2).
 `tests/unit/test_fixture_provenance.py` enforces it.
 
 - `whole`: the unchanged server file; `source_sha256` is its digest.
@@ -19,7 +19,9 @@ Every data file under `tests/fixtures/dbc/`, `tests/fixtures/listings/`,
   server file, and `blanked:` there means emptied (`""`). A SIGTAP excerpt (`sigtap/*_excerpt.zip`) keeps
   `tb_procedimento_layout.txt` unchanged and the lines of `tb_procedimento.txt` whose
   `CO_PROCEDIMENTO` `note` names, byte for byte, re-zipped under the members' names and
-  dates. A `blanked:` list in `note` names the columns
+  dates. A Parquet excerpt (`sipni/`) keeps the file's columns and types and the
+  records whose column `note` names holds one of the values, in file order;
+  `scripts/parquet_excerpt.py --where` cuts it again from the server file. A `blanked:` list in `note` names the columns
   `--blank` filled with spaces because they hold a CPF or CNS in clear
   (AGENTS.md, "Never commit"); `COLUMN:FLAG=VALUE` blanks only the records whose
   `FLAG` holds `VALUE`. Every other byte of those records is as published.
@@ -130,6 +132,7 @@ zone), or `unknown`.
 | dbc/sinasc_rr_1995_mini.dbc | whole | ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1994_1995/Dados/DNRES/DNRRR1995.dbc | 2020-01-27T11:56 | bb06e2c576acbc036fd392e0c29005b4e7cb4e99b5b44ad0972586d57e5b4a99 | 7020 | |
 | dbc/sinasc_rr_2022_mini.dbc | whole | ftp://ftp.datasus.gov.br/dissemin/publicos/SINASC/1996_/Dados/DNRES/DNRR2022.dbc | 2024-01-11T17:54 | 55edaa6508cb58cc35e8ce7a74d5950198d91dd3c5c4c64d9e0c8199667601db | 13091 | both NOV/DNRES and 1996_/Dados/DNRES hold identical bytes; 1996_/Dados/DNRES preferred (registry moves there in W1) |
 | dbc/vectors/microdatasus_three_fields.dbc | vector | https://github.com/rfsaldanha/microdatasus/blob/7109ec2c42cf674ba453e0d7a20d2f464890b543/tests/testthat/test-read_dbc.R#L2-L9 | 2026-07-29T12:55 | 2086c600b509d3554db9aaeeb26878046a3e7f9177544d38678e347f92bb2811 | 2 | MIT, Copyright (c) 2021 microdatasus authors; notice in dbc/vectors/README.md |
+| listings/dados_abertos_sipnibd.txt.gz | listing | ftp://ftp.datasus.gov.br/dissemin/publicos/Dados_Abertos/SIPNIBD | 2026-12-19T04:31 | 9cb157f53f0211e95d1afeb77c8e9e60b7b813ded52f8d81101a9341bbb32e31 | 2 | the whole directory: Cobertura_Residencia.parquet and Doses_Residencia.parquet; #344 |
 | listings/siasus_200801_dados.txt.gz | listing | ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados | 2026-09-21T14:07 | 1432563da6bf7fe4cf7a60b0673c889ad029f02fb1c5a343cd13e4c54c26a86c | 4186 | filter ^(BI&#124;PA&#124;AM&#124;ATD)[A-Z]{2}2[3-5] |
 | listings/siasus_200801_dados_apac_sad.txt.gz | listing | ftp://ftp.datasus.gov.br/dissemin/publicos/SIASUS/200801_/Dados | 2026-09-23T00:49 | 286a306668c4a47e1210343bd116352cea11d10f22d80e8524549cdffae9ea3e | 13992 | filter ^(AB&#124;ACF&#124;AMP&#124;AN&#124;AR&#124;SAD)[A-Z]{2}\d{4}[a-z]?\.dbc |
 | listings/sigtap_tup_downloads_nlst.txt.gz | listing | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads | 2026-09-22T22:45 | 6b147035482a02f6f47f25991d042378287ecb29a7995742b9d406551d36124d | 236 | NLST names, not LIST lines: this server answers LIST in Unix format |
@@ -148,3 +151,4 @@ zone), or `unknown`.
 | sigtap/TabelaUnificada_202503_excerpt.zip | excerpt | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202503_v2503101901.zip | 2025-03-10T16:11 | 6f66966aceab3c338654fcbc3dd4a6c0b7f0d4834295d7dce88a2d34ebf22989 | 18 | server_modified from MDTM; the codes of TabelaUnificada_202412_excerpt.zip; the processing competência of RDRR2503; #8 |
 | sigtap/TabelaUnificada_200801.zip | whole | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_200801.zip | 2009-01-08T00:00 | 96665399381c081ea7922d745b4489e4c022734070c86e1463234ed90a6774d9 | 4190 | server_modified from MDTM; records are tb_procedimento.txt lines |
 | sigtap/tb_procedimento_layout_202609.txt | member | ftp://ftp2.datasus.gov.br/public/sistemas/tup/downloads/TabelaUnificada_202609_v2609171117.zip#tb_procedimento_layout.txt | 2026-09-17T11:17 | b1d967812f0895f6a4f0206d902e16d59213aa64cfa08b00dffb878aea179c5b | | archive SHA-256 19d612f6997b5c6fdf32d7d1f8186d110880b658c4776f6a7c22771a2d3f605f; the layout of the newest competência |
+| sipni/Cobertura_Residencia_excerpt.parquet | excerpt | ftp://ftp.datasus.gov.br/dissemin/publicos/Dados_Abertos/SIPNIBD/Cobertura_Residencia.parquet | 2026-08-04T08:56 | f7750915609282f08713c48ea1d6c73eefad2ab5fd9d0e902ffdf641c5c5fd58 | 855 | of 1088479 records, 5090134 bytes; records with CO_MUNICIPIO 110020, 150475, 350720, 351350, 510183; all 12 years (2015-2026) and all 36 NU_IMUNO values; #344 |

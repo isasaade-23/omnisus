@@ -200,6 +200,9 @@ Estas fontes não passam por `sus.load`:
 
 - População municipal do IBGE: `sus.import_ibge_populacao`
   ([IBGE](sources/ibge_populacao.md)).
+- Cobertura vacinal do SI-PNI por município de residência:
+  `sus.import_sipni_cobertura_residencia`
+  ([SI-PNI](sources/sipni_cobertura_residencia.md)).
 - UFs, municípios, CID-10, ocupações e países (`aux_*`), que `omnisus init` carrega
   do pacote ([vocabulários](sources/vocabularios.md)).
 - Procedimentos do SIGTAP por competência: `sus.import_sigtap`

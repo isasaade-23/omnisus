@@ -231,6 +231,7 @@ src/omnisus/
 | | ibge/       - population HTTP importer
 | | cnes/       - CNES-specific importers
 | | sigtap/     - SIGTAP procedures by competência
+| | sipni/      - SI-PNI vaccination coverage, one Parquet file split by year
 | | medicamentos/ - read-only Hórus stock observation
 | transforms/   - Polars helpers and Frictionless dictionary loader
 | data/         - YAML schemas and auxiliares-bootstrap.zip

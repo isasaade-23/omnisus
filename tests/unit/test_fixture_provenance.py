@@ -24,6 +24,7 @@ DATA_GLOBS = [
     "listings/*.txt.gz",
     "cnv/*",
     "sigtap/*",
+    "sipni/*",
     "cnes_base/*",
     "auxiliares/*",
 ]

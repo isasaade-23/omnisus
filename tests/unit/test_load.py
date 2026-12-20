@@ -192,7 +192,11 @@ def test_load_rejects_ufs_for_national_datasets() -> None:
 
 @pytest.mark.parametrize(
     ("name", "function"),
-    [("ibge_populacao", "import_ibge_populacao"), ("cnes_master", "import_cnes_master")],
+    [
+        ("ibge_populacao", "import_ibge_populacao"),
+        ("cnes_master", "import_cnes_master"),
+        ("sipni_cobertura_residencia", "import_sipni_cobertura_residencia"),
+    ],
 )
 def test_load_points_other_products_to_their_function(name: str, function: str) -> None:
     with pytest.raises(ValueError, match=rf"sus\.{function}"):

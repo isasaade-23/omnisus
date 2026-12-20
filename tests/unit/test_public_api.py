@@ -112,6 +112,7 @@ def test_public_import_functions_are_the_readable_ones() -> None:
         "import_ibge_populacao",
         "import_research",
         "import_sigtap",
+        "import_sipni_cobertura_residencia",
     ]
 
 
@@ -321,7 +322,11 @@ def test_products_state_what_each_importer_family_supports() -> None:
     from typing import get_args
 
     products = {p.name: p for p in sus.products()}
-    assert set(products) == set(REGISTRY) | {"ibge_populacao", "cnes_master"}
+    assert set(products) == set(REGISTRY) | {
+        "sipni_cobertura_residencia",
+        "ibge_populacao",
+        "cnes_master",
+    }
     assert [d.name for d in sus.datasets()] == list(REGISTRY)
     for dataset in sus.datasets():
         product = products[dataset.name]
@@ -334,6 +339,10 @@ def test_products_state_what_each_importer_family_supports() -> None:
             )
         assert product.policies == get_args(sus.ImportPolicy)
         assert (product.reconcile_by, product.inventory) == ("run_id", True)
+    # One file holds every year (#344): national yearly scopes, outside the inventory.
+    assert products["sipni_cobertura_residencia"] == sus.Product(
+        "sipni_cobertura_residencia", None, ("ano",), get_args(sus.ImportPolicy), "run_id", False
+    )
     assert products["ibge_populacao"] == sus.Product(
         "ibge_populacao", None, ("product", "ano"), ("append",), "publication_id", False
     )

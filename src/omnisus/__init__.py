@@ -292,9 +292,9 @@ def load(
         dataset: DATASUS FTP dataset name, e.g. ``"sim_obitos"``,
             ``"sih_aih_reduzida"``; :func:`describe_datasets` lists every one with its
             coverage, ``geography`` (``ufs``) and ``cadence`` (``months``). IBGE
-            population, SIGTAP and CNES names have their own functions
-            (:func:`import_ibge_populacao`, :func:`import_sigtap`,
-            :func:`import_cnes_master`).
+            population, SIGTAP, SI-PNI coverage and CNES names have their own
+            functions (:func:`import_ibge_populacao`, :func:`import_sigtap`,
+            :func:`import_sipni_cobertura_residencia`, :func:`import_cnes_master`).
         years: Years, e.g. ``[2023]`` or ``range(2020, 2024)``.
         ufs: UF abbreviations, e.g. ``["RR"]``. Required for datasets published per
             UF; pass :data:`ALL_UFS` for all of Brazil. National datasets (SINAN,
@@ -626,6 +626,48 @@ def available_sigtap() -> list[tuple[int, int]]:
     return _impl()
 
 
+def import_sipni_cobertura_residencia(
+    *, target: str | None = None, policy: ImportPolicy = "skip_same"
+) -> ImportReport:
+    """Import SI-PNI vaccination coverage by municipality of residence, every year.
+
+    The server publishes one file with all years,
+    ``ftp.datasus.gov.br/dissemin/publicos/Dados_Abertos/SIPNIBD/Cobertura_Residencia.parquet``.
+    Each year in it becomes one national publication of ``sipni_cobertura_residencia``,
+    all written in one transaction and all naming that same file. Values stay as
+    published: ``nu_taxa_cobertura`` is a proportion (``0.62`` is 62%), stored to
+    two decimal places, and ``nu_imuno`` is the vaccine's name as each year writes it.
+
+    Args:
+        target: DuckLake target; ``None`` (default) is ``data/raw/omnisus.ducklake``
+            under the working directory, or under ``$OMNISUS_DATA_DIR``.
+        policy: ``"skip_same"`` (default) reports the years of an unchanged file as
+            ``skipped``/``unchanged`` and refuses a file DATASUS republished;
+            ``"replace"`` replaces each year the new file holds; ``"append"`` and
+            ``"error_if_exists"`` as in :func:`import_dataset`.
+
+    Returns:
+        One :class:`ScopeOutcome` per year in the file, oldest first, under one
+        ``run_id``. :func:`cite` names the file.
+
+    Raises:
+        FtpUnavailable: the server did not answer after retries.
+        ValueError: the file differs from the one already imported and ``policy`` is
+            ``"skip_same"``, or its columns are not the dictionary's. Nothing is
+            written.
+
+    Examples:
+        >>> import omnisus as sus
+        >>> report = sus.import_sipni_cobertura_residencia()  # doctest: +SKIP
+        >>> [str(o.scope) for o in report.outcomes][:2]  # doctest: +SKIP
+        ['national_2015', 'national_2016']
+    """
+    from omnisus.sources.sipni import import_cobertura_residencia as _impl
+
+    with Lake.local(target) as lake:
+        return _impl(lake=lake, policy=policy)
+
+
 def import_cnes_master(
     *,
     codes: Sequence[str] | None = None,
@@ -885,6 +927,7 @@ __all__ = [
     "import_ibge_populacao",
     "import_research",
     "import_sigtap",
+    "import_sipni_cobertura_residencia",
     "label",
     "latest_estimate_edition",
     "latest_snapshot_id",

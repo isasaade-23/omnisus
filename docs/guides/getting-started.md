@@ -47,6 +47,11 @@ environment needs access to DuckDB's extension repository.
 
 ## 2. Where the lake lives
 
+The local default uses SQLite for the catalog and DuckDB for queries.
+One writer can coexist with readers in other processes. PostgreSQL is optional
+for a shared catalog. For read-only distribution without giving readers catalog
+access, see [SI-PNI over HTTPS](sipni-distribution.md).
+
 The lake is two things in one folder: the catalog (`omnisus-catalog.sqlite`) and the
 storage with the Parquet files (`omnisus.ducklake/`). By default the folder is
 `data/raw/` under the working directory. To keep it elsewhere, say so once, at the top
@@ -155,6 +160,13 @@ omnisus import ibge_populacao --year 2022 --census
 ```
 
 Historical estimates without a verified territorial universe are unavailable.
+
+[SI-PNI vaccination coverage](../sources/sipni_cobertura_residencia.md) is one server
+file with every year, so its import takes no year, UF or month:
+
+```bash
+omnisus import sipni_cobertura_residencia --policy skip_same
+```
 
 ### Memory of the lake write
 

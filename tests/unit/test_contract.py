@@ -84,7 +84,10 @@ def test_products_are_the_public_products_with_their_dictionaries(exported) -> N
         assert product["inventory"] == expected.inventory
         assert product["summary"] == rows.get(product["name"])
     by_name = _products(exported)
-    for name in [d.name for d in sus.datasets()] + ["ibge_populacao"]:
+    for name in [d.name for d in sus.datasets()] + [
+        "sipni_cobertura_residencia",
+        "ibge_populacao",
+    ]:
         assert by_name[name]["dictionary"] == sus.describe_dataset(name), name
     # CNES master has no packaged dictionary: describe_dataset raises, the export says null.
     with pytest.raises(FileNotFoundError):

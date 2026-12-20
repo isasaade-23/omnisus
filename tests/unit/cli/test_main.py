@@ -588,3 +588,41 @@ def test_import_ibge_requires_census_or_estimate(tmp_path: Path) -> None:
     assert result.exit_code != 0
     # On GitHub Actions typer forces colour; the codes split "--census" apart.
     assert "--census" in re.sub(r"\x1b\[[0-9;]*m", "", result.output)
+
+
+def test_import_sipni_cobertura_via_cli(monkeypatch, tmp_path: Path) -> None:
+    """The cut of the server file (FIXTURES.md, sipni/): twelve years, then unchanged."""
+    from omnisus.sources import sipni
+
+    excerpt = Path(__file__).resolve().parents[2] / "fixtures" / "sipni"
+    raw = (excerpt / "Cobertura_Residencia_excerpt.parquet").read_bytes()
+    monkeypatch.setattr(sipni, "download", lambda: (raw, "2026-08-04T08:56"))
+    command = ["import", "sipni_cobertura_residencia", "--policy", "skip_same"]
+    command += ["--target", f"ducklake:{tmp_path}/x.ducklake"]
+
+    first = runner.invoke(app, command)
+    again = runner.invoke(app, command)
+
+    assert first.exit_code == 0, first.output
+    assert "imported 855 rows (12 ok, 0 skipped, 0 failed)" in first.output
+    assert again.exit_code == 0, again.output
+    assert "imported 0 rows (0 ok, 12 skipped, 0 failed)" in again.output
+    assert "skipped 12 unchanged: national_2015" in again.output
+
+
+def test_import_sipni_cobertura_takes_no_year(tmp_path: Path) -> None:
+    """The server publishes one file with every year, so a year is not an argument."""
+    result = runner.invoke(
+        app,
+        [
+            "import",
+            "sipni_cobertura_residencia",
+            "-y",
+            "2023",
+            "--target",
+            f"ducklake:{tmp_path}/x",
+        ],
+    )
+
+    assert result.exit_code != 0
+    assert "imported" not in result.output

@@ -1,0 +1,65 @@
+name: sipni_cobertura_residencia
+title: SI-PNI — Cobertura vacinal por município de residência
+profile: tabular-data-resource
+encoding: utf-8
+description: >-
+  Cobertura_Residencia.parquet, o arquivo único de Dados_Abertos/SIPNIBD com todos os
+  anos. O importador o divide por CO_ANO: uma publicação nacional por ano (_source_ano),
+  todas com o SHA-256 do arquivo inteiro. Os nomes das colunas ficam em minúsculas; os
+  valores ficam como publicados, sem multiplicar a taxa por 100 e sem unir nomes de
+  imunobiológico. As contagens abaixo são do arquivo de 2026-08-04 (1.088.479 linhas,
+  2015 a 2026, nenhum nulo), medidas em evidence/2026-12-19-sipni-cobertura-residencia.md.
+schema:
+  fields:
+    - name: co_ano
+      type: string
+      description: "CO_ANO, quatro dígitos: 2015 a 2026"
+    - name: co_uf
+      type: string
+      description: >-
+        CO_UF: a sigla da UF (AC a TO, 27 valores), não o código numérico. Cada sigla
+        tem um só par de primeiros dígitos em co_municipio (RO 11, SP 35, DF 53).
+    - name: co_municipio
+      type: string
+      description: >-
+        CO_MUNICIPIO, 6 dígitos. 5.570 códigos por ano de 2015 a 2022 e 5.571 de 2023 em
+        diante: 510183 só tem linhas a partir de 2023.
+    - name: nu_imuno
+      type: string
+      description: >-
+        NU_IMUNO: o nome do imunobiológico, em texto, como cada ano o escreve (36
+        valores; não há código). O mesmo imunobiológico muda de grafia entre anos:
+        "Hepatite B (< 30 dias)" de 2015 a 2022, "Hepatite B (< 30 Dias)" em 2023 e
+        "Hepatite B (<= 30 dias)" de 2024 em diante. Em 2024 entram nomes novos
+        ("Poliomielite", "Pneumocócica Conjugada", "Meningocócica Conjugada") e saem
+        outros ("Polio Injetável (VIP)" e "Meningo C" vão até 2023). Nenhum valor é
+        unido a outro: compare anos pelo texto exato.
+    - name: qt_dose
+      type: integer
+      description: "QT_DOSE (int32): o numerador da taxa; 0 a 192.464"
+    - name: nu_populacao
+      type: integer
+      description: >-
+        NU_POPULACAO (int32): o denominador da taxa. Não é uma população única do
+        município: em 27.136 pares de município e ano há mais de um valor, conforme o
+        imunobiológico. É 0 em 5.628 linhas (5.523 delas "Meningo C" de 2015), e nelas a
+        taxa publicada é 0.00 mesmo com doses.
+    - name: nu_taxa_cobertura
+      type: number
+      description: >-
+        NU_TAXA_COBERTURA, decimal(18,2): qt_dose / nu_populacao em proporção (0.62 é
+        62%), não em percentual. As duas casas são truncadas, não arredondadas: 815 /
+        1304 = 0,625 está como 0.62. Em 917 linhas o valor é um centésimo acima da
+        truncagem do quociente exato; todas as linhas com denominador maior que zero
+        conferem com o quociente arredondado na quarta casa e depois truncado na
+        segunda. Passa de 1 em 321.307 linhas; o máximo é 130.50 (261 doses para
+        denominador 2, município 150475, BCG, 2017). Para somar municípios, refaça
+        sum(qt_dose) / sum(nu_populacao) em vez de tirar a média das taxas.
+    - name: dt_carga
+      type: string
+      description: 'DT_CARGA, texto; "01/07/2026" em todas as linhas'
+  primaryKey: [co_ano, co_uf, co_municipio, nu_imuno]
+x-version: "1.0.0"
+x-source: DATASUS
+x-source-format: parquet
+x-source-url: "ftp://ftp.datasus.gov.br/dissemin/publicos/Dados_Abertos/SIPNIBD/Cobertura_Residencia.parquet"
