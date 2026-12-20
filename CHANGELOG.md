@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Research
+
+- The interactive catalog now supports selecting multiple datasets in a single
+  query, shows a factual description and source profile link for each dataset,
+  adds per-column exact-value filters (`consultar(..., filters=...)`) with
+  dictionary `x-decode` quick-pick labels, clarifies SI-PNI record counts
+  alongside its fixed single-file download size, and adds visual feedback when
+  copying or downloading the generated Python code.
+
 ## v0.5.5 — 2026-12-20
 
 ### Research

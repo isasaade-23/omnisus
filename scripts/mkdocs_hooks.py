@@ -19,6 +19,55 @@ def on_config(config):
     return config
 
 
+def _source_summary(root: Path, slug: str) -> str | None:
+    import re
+
+    path = root / "docs/sources" / f"{slug}.md"
+    if not path.exists():
+        return None
+    match = re.search(
+        r"## Em uma frase\s*\n\s*(.+?)(?:\n\n|\Z)", path.read_text(encoding="utf8"), re.S
+    )
+    if not match:
+        return None
+    return " ".join(match.group(1).replace("`", "").split())
+
+
+def _source_slug(root: Path, name: str) -> str | None:
+    if (root / "docs/sources" / f"{name}.md").exists():
+        return name
+    if name == "sia_apac_medicamentos":
+        return "medicamentos"
+    if name.startswith("sia_"):
+        return "sia"
+    if name.startswith("sinan_dengue_"):
+        return "sinan_dengue"
+    return None
+
+
+def _description(
+    root: Path, name: str, row: dict | None, fields_count: int, labelled_count: int
+) -> str:
+    summary = _source_summary(root, name)
+    if summary:
+        return summary
+    assert row is not None
+    where = "nacional (Brasil)" if row["geography"] == "national" else "por UF"
+    cadence = "mensal" if row["cadence"] == "monthly" else "anual"
+    window = (
+        f"{row['coverage_start']} em diante"
+        if row["coverage_end"] is None
+        else f"{row['coverage_start']} a {row['coverage_end']}"
+    )
+    if row["prelim_dir"]:
+        window += ", com arquivos preliminares"
+    labelled_note = f", {labelled_count} com códigos no dicionário" if labelled_count else ""
+    return (
+        f"{row['title']}. Publicação {where}, {cadence}, prefixo {row['prefix']} "
+        f"(cobertura declarada: {window}). {fields_count} colunas{labelled_note}."
+    )
+
+
 def on_post_build(config):
     """Ship one small index and lazy-load the dictionary and inventory per dataset."""
     import gzip
@@ -28,12 +77,14 @@ def on_post_build(config):
     from omnisus.sources import sipni
     from omnisus.transforms.dictionaries import load_dicionario
 
+    root = VERSION_FILE.parents[2]
     target = Path(config["site_dir"]) / "catalogo"
     target.mkdir(exist_ok=True)
-    with gzip.open(VERSION_FILE.parents[2] / "evidence/catalogo.json.gz") as f:
+    with gzip.open(root / "evidence/catalogo.json.gz") as f:
         evidence = json.load(f)
+    meta_by_name = {row["name"]: row for row in sus.describe_datasets().to_dicts()}
     titles = {sipni.TABLE: load_dicionario(sipni.TABLE).raw["title"]}
-    titles.update({row["name"]: row["title"] for row in sus.describe_datasets().to_dicts()})
+    titles.update({name: row["title"] for name, row in meta_by_name.items()})
 
     def write(name, data):
         body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
@@ -41,18 +92,34 @@ def on_post_build(config):
 
     write("index", {"version": sus.__version__, "date": evidence["date"], "datasets": titles})
     for name in titles:
+        dicionario = load_dicionario(name)
         fields = {
             f["name"]: f.get("label") or f.get("description") or f["name"]
-            for f in load_dicionario(name).fields
+            for f in dicionario.fields
         }
-        if name == sipni.TABLE:
-            write(
+        codes = {
+            f["name"]: f["x-decode"]
+            for f in dicionario.fields
+            if isinstance(f.get("x-decode"), dict) and 0 < len(f["x-decode"]) <= 100
+        }
+        row = meta_by_name.get(name)
+        slug = _source_slug(root, name)
+        payload = {
+            "description": _description(
+                root,
                 name,
-                {
-                    "fields": fields,
-                    "rows": evidence["sipni_rows"],
-                    "bytes": evidence["sipni_bytes"],
-                },
-            )
+                row,
+                len(fields),
+                row["labelled_fields"] if row else 0,
+            ),
+            "fields": fields,
+            "codes": codes,
+        }
+        if slug:
+            payload["source"] = f"../sources/{slug}/"
+        if name == sipni.TABLE:
+            payload["rows"] = evidence["sipni_rows"]
+            payload["bytes"] = evidence["sipni_bytes"]
         else:
-            write(name, {"fields": fields, "rows": evidence["scopes"][name]})
+            payload["rows"] = evidence["scopes"][name]
+        write(name, payload)

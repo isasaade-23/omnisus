@@ -24,7 +24,17 @@ def test_catalog_build(tmp_path):
     assert set(index["datasets"]) == set(evidence["scopes"]) | {sipni.TABLE}
     for name in index["datasets"]:
         data = json.loads((catalog / f"{name}.json").read_text(encoding="utf8"))
-        assert list(data["fields"]) == [f["name"] for f in load_dicionario(name).fields]
+        dicionario = load_dicionario(name)
+        assert isinstance(data["description"], str) and data["description"].strip()
+        assert list(data["fields"]) == [f["name"] for f in dicionario.fields]
+        expected_codes = {
+            f["name"]: f["x-decode"]
+            for f in dicionario.fields
+            if isinstance(f.get("x-decode"), dict) and 0 < len(f["x-decode"]) <= 100
+        }
+        assert data["codes"] == expected_codes
+        if (ROOT / "docs/sources" / f"{name}.md").exists():
+            assert data["source"] == f"../sources/{name}/"
         if name == sipni.TABLE:
             assert sum(r[-1] for r in data["rows"]) == 1088479
             assert data["bytes"] == 5090134

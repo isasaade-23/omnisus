@@ -84,3 +84,42 @@ def test_coverage_filters_records_before_projection(monkeypatch):
 def test_reject_unknown_or_ambiguous_columns_before_network(columns):
     with pytest.raises(ValueError, match="columns"):
         consultar("sim_obitos", years=[2023], ufs=["RR"], columns=columns)
+
+
+def test_filters_combine_fields_and_keep_leading_zeroes(monkeypatch, dbc_fixture):
+    raw = dbc_fixture("sim_rr_2023_mini").read_bytes()
+    fake_datasus.serve(monkeypatch, "sim_obitos", {sus.ScopeKey("RR", 2023): raw})
+    options = dict(years=[2023], ufs=["RR"], columns=["sexo", "idade"])
+    all_rows, citation = consultar("sim_obitos", years=[2023], ufs=["RR"])
+    filters = {"dtobito": ["01012023", "02012023"], "sexo": ["2"]}
+    rows, filtered_citation = consultar("sim_obitos", **options, filters=filters)
+    expected = all_rows.filter(
+        all_rows["dtobito"].is_in(filters["dtobito"]) & (all_rows["sexo"] == "2")
+    )
+    assert set(expected["dtobito"]) == set(filters["dtobito"])
+    assert rows.sort("idade").equals(expected.select("sexo", "idade").sort("idade"))
+    assert filtered_citation == citation
+    no_rows, _ = consultar("sim_obitos", **options, filters={"dtobito": ["1012023"]})
+    assert no_rows.is_empty()
+
+
+def test_coverage_filters_numeric_and_text_values_alongside_uf(monkeypatch):
+    _serve(monkeypatch, EXCERPT.read_bytes())
+    options = dict(years=[2023], ufs=["SP"], columns=["co_municipio"])
+    rows, _ = consultar(
+        sipni.TABLE, **options, filters={"qt_dose": ["815"], "nu_imuno": ["dTpa Adulto"]}
+    )
+    assert rows.rows() == [("351350",)]
+    for value in ["dtpa adulto", "dTpa Adulto' OR 1=1 --"]:
+        result, _ = consultar(sipni.TABLE, **options, filters={"nu_imuno": [value]})
+        assert result.is_empty()
+    result, _ = consultar(sipni.TABLE, **options, filters={"co_uf": ["PA"]})
+    assert result.is_empty()
+
+
+@pytest.mark.parametrize(
+    "filters", [{"not_a_field": ["1"]}, {"sexo": []}, {"sexo": "2"}, {"sexo": [2]}]
+)
+def test_bad_filters_are_rejected_before_network(filters):
+    with pytest.raises(ValueError, match="filters"):
+        consultar("sim_obitos", years=[2023], ufs=["RR"], filters=filters)
