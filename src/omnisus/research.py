@@ -302,7 +302,7 @@ def citation_from_publications(
             )
         ]
     return Citation(
-        text="\n\n".join(paragraphs),
+        text="\n\n".join(dict.fromkeys(paragraphs)),
         snapshot_id=snapshot_id,
         omnisus=__version__,
         dataset=dataset,

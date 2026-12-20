@@ -79,10 +79,32 @@ def import_cobertura_residencia(*, lake: Lake, policy: ImportPolicy = "skip_same
             allow replacing it, or its layout is not the dictionary's. Nothing is
             written: the years are one transaction.
     """
+    return _publish(lake, policy)
+
+
+def refresh_coverage(lake: Lake) -> int:
+    """Update a distribution lake from one whole file and pin the resulting snapshot."""
+    from omnisus.research import latest_snapshot_id
+
+    _publish(lake, None)
+    return latest_snapshot_id(lake)
+
+
+def _publish(lake: Lake, policy: ImportPolicy | None) -> ImportReport:
+    """A scheduled refresh (policy=None) replaces only a changed edition."""
     raw, modified = download()
     frame = read_cobertura(raw)
     uri = f"ftp://{ftp_host()}{DIRECTORY}/{FILE}"
     digest = hashlib.sha256(raw).hexdigest()
+    if policy is None:
+        active = [p for p in lake.publications() if p["active"] and p["dataset"] == TABLE]
+        missing = {p["scope"].ano for p in active} - set(frame["_source_ano"].unique())
+        if missing or frame.is_empty():
+            raise ValueError(f"Cannot refresh coverage with missing years: {sorted(missing)}")
+        changed = any(
+            p["source_sha256"] != digest or p["parser_version"] != PARSER_VERSION for p in active
+        )
+        policy = "replace" if changed else "skip_same"
     source = SourceFile(uri, digest, len(raw), modified)
     run_id = str(uuid4())
     outcomes = []

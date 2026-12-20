@@ -40,6 +40,15 @@ with sus.LakeReader() as lake:
 ::: omnisus.check_columns
 ::: omnisus.cite
 
+## Static SI-PNI releases
+
+See [Distribute SI-PNI coverage](guides/sipni-distribution.md) for publishing,
+reading, caching and citation.
+
+::: omnisus.distribution.export_sipni
+::: omnisus.distribution.fetch_manifest
+::: omnisus.distribution.read_sipni
+
 ## Discovery
 
 Ask the server what exists before deciding what to import.

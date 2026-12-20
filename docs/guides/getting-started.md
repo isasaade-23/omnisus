@@ -47,6 +47,11 @@ environment needs access to DuckDB's extension repository.
 
 ## 2. Where the lake lives
 
+The local default uses SQLite for the catalog and DuckDB for queries.
+One writer can coexist with readers in other processes. PostgreSQL is optional
+for a shared catalog. For read-only distribution without giving readers catalog
+access, see [SI-PNI over HTTPS](sipni-distribution.md).
+
 The lake is two things in one folder: the catalog (`omnisus-catalog.sqlite`) and the
 storage with the Parquet files (`omnisus.ducklake/`). By default the folder is
 `data/raw/` under the working directory. To keep it elsewhere, say so once, at the top
