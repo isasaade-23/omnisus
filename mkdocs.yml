@@ -73,6 +73,7 @@ nav:
       - Reprodutibilidade: pesquisa/reprodutibilidade.md
   - Guias:
       - Getting Started: guides/getting-started.md
+      - Distribute SI-PNI coverage: guides/sipni-distribution.md
       - Knowing what exists: guides/inventory.md
       - Reprocessing and maintenance: guides/reprocessing-and-maintenance.md
   - Referência:

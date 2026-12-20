@@ -1,4 +1,4 @@
-"""Synthetic public-API gate; requires an explicitly supplied disposable server.
+"""PostgreSQL public API checks using DORR2022.dbc (tests/fixtures/FIXTURES.md).
 
 OMNISUS_TEST_POSTGRES_URL must allow CREATE DATABASE. Each case creates and drops
 only its own UUID-named database; no existing catalog or source data is used.
@@ -11,12 +11,14 @@ from pathlib import Path
 from urllib.parse import urlencode
 from uuid import uuid4
 
-import polars as pl
 import pytest
 
 import omnisus as sus
 from omnisus import DeletionResult, Lake, LakeReader, ScopeKey, StorageMismatchError
 from omnisus.lake.connection import close_connection, make_connection
+from omnisus.sources.datasus_ftp._runner import parser_version
+from omnisus.sources.datasus_ftp.datasets import resolve
+from omnisus.sources.datasus_ftp.staging import dbc_bytes_to_parquet
 from tests.support import fake_datasus
 
 pytestmark = pytest.mark.integration
@@ -47,21 +49,23 @@ def postgres_catalog():
 def test_cloud_managed_publication(postgres_catalog, tmp_path, scheme):
     catalog = postgres_catalog.replace("postgresql:", scheme + ":", 1)
     storage = str(tmp_path / "storage")
-    staging = tmp_path / "synthetic.parquet"
-    pl.DataFrame({"ano": [2024, 2024], "uf": ["SP", "SP"], "value": [11, 22]}).write_parquet(
-        staging
-    )
+    staging = tmp_path / "sim_obitos.parquet"
+    raw = SIM_RR_2022.read_bytes()
+    scope = ScopeKey(uf="RR", ano=2022)
+    dbc_bytes_to_parquet(raw, staging, dataset="sim_obitos", ano=scope.ano, uf=scope.uf)
     publication = dict(
-        scope=ScopeKey(uf="SP", ano=2024),
-        source_sha256=hashlib.sha256(staging.read_bytes()).hexdigest(),
-        parser_version="synthetic-v1",
+        scope=scope,
+        source_uri="ftp://ftp.datasus.gov.br/dissemin/publicos/SIM/CID10/DORES/DORR2022.dbc",
+        source_sha256=hashlib.sha256(raw).hexdigest(),
+        parser_version=parser_version(resolve("sim_obitos")),
         run_id="selector-gate",
     )
+    count_rows = "SELECT count(*) FROM lake.sim_obitos"
     with Lake.cloud(catalog=catalog, storage=storage) as lake:
         before = lake.snapshots()
-        result = lake.publish_scope("synthetic", staging, **publication)
+        result = lake.publish_scope("sim_obitos", staging, **publication)
         assert result is not None
-        assert result.rows == 2
+        assert result.rows == 3246
         assert result.publication_id
         assert result.snapshot_id is not None
         snapshots = lake.snapshots()
@@ -72,18 +76,18 @@ def test_cloud_managed_publication(postgres_catalog, tmp_path, scheme):
         assert records[0]["publication_id"] == result.publication_id
         assert records[0]["source_sha256"] == publication["source_sha256"]
         assert lake.connect().execute(
-            "SELECT value FROM lake.synthetic ORDER BY value"
-        ).fetchall() == [(11,), (22,)]
-        assert lake.publish_scope("synthetic", staging, policy="skip_same", **publication) is None
+            "SELECT tpresginfo FROM lake.sim_obitos WHERE tpresginfo = '3'"
+        ).fetchall() == [("3",), ("3",)]
+        assert lake.publish_scope("sim_obitos", staging, policy="skip_same", **publication) is None
         assert lake.snapshots() == snapshots
         assert lake.publications(run_id="selector-gate") == records
-        assert lake.connect().execute("SELECT count(*) FROM lake.synthetic").fetchone() == (2,)
+        assert lake.connect().execute(count_rows).fetchall() == [(3246,)]
 
     # Persistence and idempotence must survive closing and reopening the public handle.
     with Lake.cloud(catalog=catalog, storage=storage) as lake:
         assert lake.publications(run_id="selector-gate") == records
-        assert lake.publish_scope("synthetic", staging, policy="skip_same", **publication) is None
-        assert lake.connect().execute("SELECT count(*) FROM lake.synthetic").fetchone() == (2,)
+        assert lake.publish_scope("sim_obitos", staging, policy="skip_same", **publication) is None
+        assert lake.connect().execute(count_rows).fetchall() == [(3246,)]
         assert lake.snapshots()[-1]["snapshot_id"] == result.snapshot_id
 
     # A read-only session sees the same data with no writer lock, DATA_PATH or option
@@ -91,19 +95,19 @@ def test_cloud_managed_publication(postgres_catalog, tmp_path, scheme):
     target = f"ducklake:{catalog}&storage={storage}"
     with LakeReader(target) as reader:
         assert reader.publications(run_id="selector-gate") == records
-        assert reader.connect().execute("SELECT count(*) FROM lake.synthetic").fetchone() == (2,)
+        assert reader.connect().execute(count_rows).fetchall() == [(3246,)]
     with LakeReader(target, snapshot_id=before[-1]["snapshot_id"]) as reader:
-        assert "synthetic" not in reader.tables()
+        assert "sim_obitos" not in reader.tables()
 
     # Removal keeps data and manifest coherent, and a reader observes both sides.
     with Lake.cloud(catalog=catalog, storage=storage) as lake:
-        deletion = lake.delete_scope("synthetic", ScopeKey(uf="SP", ano=2024))
-        assert deletion == DeletionResult(rows_deleted=2, publications_retired=1)
+        deletion = lake.delete_scope("sim_obitos", scope)
+        assert deletion == DeletionResult(rows_deleted=3246, publications_retired=1)
     with LakeReader(target) as reader:
-        assert reader.connect().execute("SELECT count(*) FROM lake.synthetic").fetchone() == (0,)
+        assert reader.connect().execute(count_rows).fetchall() == [(0,)]
         (record,) = reader.publications(run_id="selector-gate")
         assert record["active"] is False
-        assert record["scope"] == ScopeKey(uf="SP", ano=2024)
+        assert record["scope"] == scope
 
 
 SIM_RR_2022 = Path(__file__).resolve().parents[1] / "fixtures" / "dbc" / "sim_rr_2022_mini.dbc"

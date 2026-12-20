@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Distribution
+
+- `omnisus export-sipni` writes immutable annual coverage files and a pinned
+  manifest from a lake snapshot. `--refresh` updates a dedicated lake first.
+  `omnisus.distribution.read_sipni` reads selected years and UFs over HTTPS
+  with optional verified caching. Citation text prints identical paragraphs
+  once while retaining all publications.
+
 ### Datasets
 
 - New `sipni_cobertura_residencia`: SI-PNI vaccination coverage by municipality of

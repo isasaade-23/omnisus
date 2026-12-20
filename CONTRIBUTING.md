@@ -67,12 +67,18 @@ uv run ruff format --check .
 uv run mypy src
 uv run marimo check --strict --ignore-scripts notebooks
 uv run python scripts/gen_datasets_doc.py --check
-uv run pytest -m "not e2e and not perf" -n auto
+uv run pytest -m "not e2e and not perf" --ignore=tests/integration/test_postgres_lake.py -n auto
 uv run mkdocs build --strict
 ```
 
 Testes que acessam o servidor do DATASUS levam os marcadores `integration` e `e2e` e
 ficam fora destes comandos.
+
+Os demais testes de integração local continuam na suíte. Antes de uma versão ou
+de mudanças no lake, no DuckDB ou nas dependências do PostgreSQL, execute também
+`uv run pytest tests/integration/test_postgres_lake.py` com
+`OMNISUS_TEST_POSTGRES_URL` apontando para um servidor descartável com permissão
+para criar bancos. Registre os testes pulados se o servidor estiver indisponível.
 
 ## Como mudar o comportamento
 

@@ -48,7 +48,7 @@ uv run ruff format --check .
 uv run mypy src
 uv run marimo check --strict --ignore-scripts notebooks
 uv run python scripts/gen_datasets_doc.py --check
-uv run pytest -m "not e2e and not perf" -n auto
+uv run pytest -m "not e2e and not perf" --ignore=tests/integration/test_postgres_lake.py -n auto
 uv run mkdocs build --strict
 ```
 
@@ -59,6 +59,12 @@ workflow.
 
 Tests marked `integration` and `e2e` reach the DATASUS server and are not in these
 commands; run them when a change depends on what the server lists today.
+
+The default suite retains offline integration tests. Before a release or a change
+to the lake, DuckDB or PostgreSQL dependencies, also run
+`uv run pytest tests/integration/test_postgres_lake.py` with
+`OMNISUS_TEST_POSTGRES_URL` pointing to a disposable server that allows database
+creation. Report skips separately if the server is unavailable.
 
 ## Boundaries
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from pathlib import Path
 
 import typer
 from rich.console import Console
@@ -503,6 +504,28 @@ def lake_cleanup_files_cmd(
 ) -> None:
     """Remove obsolete files. Simulates unless --execute is supplied."""
     _maintenance_command("cleanup", before, dry_run, target)
+
+
+@app.command("export-sipni")
+def export_sipni_cmd(
+    directory: Path,
+    target: str | None = typer.Option(None, "--target", "-t"),
+    snapshot_id: int | None = typer.Option(None, "--snapshot-id"),
+    refresh: bool = typer.Option(False, "--refresh"),
+) -> None:
+    """Write an immutable coverage release. --refresh imports and replaces changed years first."""
+    from omnisus.distribution import export_sipni
+    from omnisus.sources.sipni import refresh_coverage
+
+    if refresh and snapshot_id is not None:
+        raise typer.BadParameter("Choose either --snapshot-id or --refresh")
+    try:
+        if refresh:
+            with Lake.local(target) as lake:
+                snapshot_id = refresh_coverage(lake)
+        typer.echo(export_sipni(directory, target=target, snapshot_id=snapshot_id))
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
 
 
 if __name__ == "__main__":
