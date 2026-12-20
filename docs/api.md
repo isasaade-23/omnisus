@@ -40,6 +40,12 @@ with sus.LakeReader() as lake:
 ::: omnisus.check_columns
 ::: omnisus.cite
 
+## Catalog queries
+
+The [catalog](catalogo.md) generates Python calls with the selected filters and fields.
+
+::: omnisus.catalog.consultar
+
 ## Static SI-PNI releases
 
 See [Distribute SI-PNI coverage](guides/sipni-distribution.md) for publishing,
