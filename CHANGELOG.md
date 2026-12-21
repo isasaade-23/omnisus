@@ -5,11 +5,21 @@
 ### Research
 
 - The interactive catalog now supports selecting multiple datasets in a single
-  query, shows a factual description and source profile link for each dataset,
-  adds per-column exact-value filters (`consultar(..., filters=...)`) with
-  dictionary `x-decode` quick-pick labels, clarifies SI-PNI record counts
-  alongside its fixed single-file download size, and adds visual feedback when
-  copying or downloading the generated Python code.
+  query through a non-destructive system/keyword browser, shows honest metadata
+  badges (system, geography, cadence, year span, preliminary files, ADR 0003
+  validated scope count) and source profile links, adds per-column filters
+  (`consultar(..., filters=...)`) with cleaned dictionary `x-decode` quick-pick
+  labels (excluding TabWin CNV catch-all range sentinels), date-format and
+  vocabulary hints, regional UF and year presets, expandable missing-scope
+  details, high-volume download warnings, an optional `sus.label` toggle,
+  shareable `#q=` URL deep links, and WCAG 2.2 AA light/dark contrast.
+- `consultar()` now trims leading/trailing DBF spaces when matching `filters=`
+  (preserving leading zeroes and case), projects dictionary columns absent from
+  the imported DBF files as `NULL` (with filters on absent columns returning
+  empty results instead of raising `BinderException`), and rejects `ufs=` on
+  national FTP datasets before contacting the server.
+- `notebooks/catalogo.ipynb` now displays results for both single-dataset and
+  multi-dataset catalog queries.
 
 ## v0.5.5 — 2026-12-20
 

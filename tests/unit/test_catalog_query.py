@@ -123,3 +123,55 @@ def test_coverage_filters_numeric_and_text_values_alongside_uf(monkeypatch):
 def test_bad_filters_are_rejected_before_network(filters):
     with pytest.raises(ValueError, match="filters"):
         consultar("sim_obitos", years=[2023], ufs=["RR"], filters=filters)
+
+
+def test_reject_ufs_on_national_dataset_before_network(monkeypatch):
+    monkeypatch.setattr(
+        sus, "available", lambda *a, **kw: pytest.fail("should reject before network")
+    )
+    with pytest.raises(ValueError, match="national"):
+        consultar("sinan_chagas", years=[2023], ufs=["SP"])
+
+
+def test_filters_match_space_padded_dbf_codes(monkeypatch, dbc_fixture):
+    raw = dbc_fixture("sinan_tuberculose_br_2019_excerpt").read_bytes()
+    fake_datasus.serve(monkeypatch, "sinan_tuberculose", {sus.ScopeKey(None, 2019): raw})
+    rows, citation = consultar(
+        "sinan_tuberculose",
+        years=[2019],
+        columns=["situa_ence"],
+        filters={"situa_ence": ["1"]},
+    )
+    assert rows.height == 113
+    assert set(rows["situa_ence"]) == {" 1"}
+    assert sha256(raw).hexdigest() in citation
+    padded, _ = consultar(
+        "sinan_tuberculose",
+        years=[2019],
+        columns=["situa_ence"],
+        filters={"situa_ence": [" 1"]},
+    )
+    assert padded.height == 113
+
+
+def test_missing_dictionary_columns_project_null_and_filter_empty(monkeypatch, dbc_fixture):
+    raw = dbc_fixture("sim_rr_2023_mini").read_bytes()
+    fake_datasus.serve(monkeypatch, "sim_obitos", {sus.ScopeKey("RR", 2023): raw})
+    rows, citation = consultar(
+        "sim_obitos", years=[2023], ufs=["RR"], columns=["sexo", "numerodo"]
+    )
+    assert rows.shape == (3311, 2)
+    assert rows.columns == ["sexo", "numerodo"]
+    assert rows["numerodo"].null_count() == 3311
+    assert "DORR2023" in citation
+
+    filtered, filtered_citation = consultar(
+        "sim_obitos",
+        years=[2023],
+        ufs=["RR"],
+        columns=["sexo", "numerodo"],
+        filters={"numerodo": ["123"]},
+    )
+    assert filtered.is_empty()
+    assert filtered.columns == ["sexo", "numerodo"]
+    assert filtered_citation == citation
