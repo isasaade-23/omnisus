@@ -17,7 +17,8 @@
   (preserving leading zeroes and case), projects dictionary columns absent from
   the imported DBF files as `NULL` (with filters on absent columns returning
   empty results instead of raising `BinderException`), and rejects `ufs=` on
-  national FTP datasets before contacting the server.
+  national FTP datasets before contacting the server. A script that passed
+  `ufs=` to a national dataset now gets a `ValueError`; omit `ufs=` there.
 - `notebooks/catalogo.ipynb` now displays results for both single-dataset and
   multi-dataset catalog queries.
 
