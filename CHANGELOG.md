@@ -21,6 +21,13 @@
 - `notebooks/catalogo.ipynb` now displays results for both single-dataset and
   multi-dataset catalog queries.
 
+### Datasets
+
+- `cnes_estabelecimentos_ensino` covers 2007-03 to 2026-11, not to 2026-10: on 2026-12-21
+  the server lists `EESP2611.dbc` (2026-12-18, one record, the same establishment as
+  `EESP2610`). The weekly registry probe had failed on it
+  (`evidence/2026-12-21-cnes-ee-2611/README.md`).
+
 ## v0.5.5 — 2026-12-20
 
 ### Research
