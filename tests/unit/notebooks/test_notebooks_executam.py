@@ -235,8 +235,8 @@ def test_notebook_stops_at_discovery_when_the_server_lists_no_file_for_the_scope
         ("cnes_leitos", 2024, 1, False),
         ("sim_obitos_cid9", 2024, 1, True),
         ("sim_obitos_cid9", 1995, 1, False),
-        ("cnes_estabelecimentos_ensino", 2026, 10, False),
-        ("cnes_estabelecimentos_ensino", 2026, 11, True),
+        ("cnes_estabelecimentos_ensino", 2026, 11, False),
+        ("cnes_estabelecimentos_ensino", 2026, 12, True),
         ("cnes_estabelecimentos_ensino", 2007, 2, True),
     ],
 )
