@@ -120,6 +120,9 @@ extend-immutable-calls = ["typer.Argument", "typer.Option"]
 # Archived evidence scripts import the package under its old name, omnisus_db,
 # which isort no longer knows as first-party. They stay byte-for-byte as recorded.
 "evidence/**/*.py" = ["I001"]
+# The linkage benchmark writes Portuguese text and figure labels with typographic signs
+# (− × –) and follows the n/N notation of its agreement columns.
+"benchmarks/**/*.py" = ["RUF001", "RUF002", "RUF003", "N802", "N806"]
 
 [tool.ruff.format]
 quote-style = "double"

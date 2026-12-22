@@ -39,3 +39,7 @@ site/
 
 # Notebooks e resultados exploratórios locais, fora do repositório
 /experimentos/
+
+# Benchmark de linkage: saídas locais
+/benchmarks/resultados/
+/benchmarks/figuras/

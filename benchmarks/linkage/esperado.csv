@@ -1,0 +1,186 @@
+par,metodo,passo,metrica,valor_esperado,tolerancia,fonte
+SIH→SIM,original,1,pares,1085,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 1)
+SIH→SIM,original,1,pares_controle,1,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 1)
+SIH→SIM,original,1,pct_acaso,0.1,0.05,calculado: 1 ÷ 1085 de evidence/2026-09-23-colunas-e-linkage.md
+SIH→SIM,original,2,pares,68,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 2)
+SIH→SIM,original,2,pares_controle,0,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 2)
+SIH→SIM,original,2,pct_acaso,0.0,0.05,calculado: 0 ÷ 68 de evidence/2026-09-23-colunas-e-linkage.md
+SIH→SIM,original,3,pares,29,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 3)
+SIH→SIM,original,3,pares_controle,0,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 3)
+SIH→SIM,original,3,pct_acaso,0.0,0.05,calculado: 0 ÷ 29 de evidence/2026-09-23-colunas-e-linkage.md
+SIH→SIM,original,total,registros_A,1340,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+SIH→SIM,original,total,pares,1182,0,evidence/2026-09-23-colunas-e-linkage.md (Deterministic linkage results)
+SIH→SIM,original,total,pares_mantidos,1182,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Pairs kept)
+SIH→SIM,original,total,pares_controle,1,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Control pairs)
+SIH→SIM,original,total,pct_acaso,0.1,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Chance)
+SIH→SIM,original,total,pct_A_ligado,88.2,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6 (88%)
+SIH→SIM,original,total,concordancia,85.9,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (município igual); notebooks/linkage.py seção 6 (86%)
+SIH→SIM,original,total,veredito,com cautela,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6
+SIM→SINASC,original,1,pares,117,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 1); notebooks/linkage.py seção 6
+SIM→SINASC,original,1,pares_controle,0,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 1); notebooks/linkage.py seção 6
+SIM→SINASC,original,1,pct_acaso,0.0,0.05,calculado: 0 ÷ 117 de evidence/2026-09-23-colunas-e-linkage.md
+SIM→SINASC,original,2,pares,23,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 2)
+SIM→SINASC,original,2,pares_controle,5,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 2)
+SIM→SINASC,original,2,pct_acaso,21.7,0.05,calculado: 5 ÷ 23 de evidence/2026-09-23-colunas-e-linkage.md; notebooks/linkage.py seção 6 (22%)
+SIM→SINASC,original,3,pares,2,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 3)
+SIM→SINASC,original,3,pares_controle,3,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 3)
+SIM→SINASC,original,3,pct_acaso,150.0,0.05,calculado: 3 ÷ 2 de evidence/2026-09-23-colunas-e-linkage.md
+SIM→SINASC,original,total,registros_A,196,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+SIM→SINASC,original,total,pares,142,0,evidence/2026-09-23-colunas-e-linkage.md (Deterministic linkage results; os 3 passos)
+SIM→SINASC,original,total,pares_mantidos,117,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Pairs kept); notebooks/linkage.py seção 6
+SIM→SINASC,original,total,pares_controle,0,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Control pairs); notebooks/linkage.py seção 6
+SIM→SINASC,original,total,pct_acaso,0.0,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Chance)
+SIM→SINASC,original,total,pct_A_ligado,59.7,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+SIM→SINASC,original,total,concordancia,96.4,0.05,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (tipo de parto igual)
+SIM→SINASC,original,total,veredito,viável,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6 (só o passo 1 fica)
+SINASC→SIH,original,1,pares,8846,0,evidence/2026-09-23-colunas-e-linkage.md
+SINASC→SIH,original,1,pares_controle,168,0,evidence/2026-09-23-colunas-e-linkage.md
+SINASC→SIH,original,1,pct_acaso,1.9,0.05,evidence/2026-09-23-colunas-e-linkage.md
+SINASC→SIH,original,total,registros_A,10638,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+SINASC→SIH,original,total,pares,8846,0,evidence/2026-09-23-colunas-e-linkage.md
+SINASC→SIH,original,total,pares_mantidos,8846,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Pairs kept)
+SINASC→SIH,original,total,pares_controle,168,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Control pairs)
+SINASC→SIH,original,total,pct_acaso,1.9,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6 (2%)
+SINASC→SIH,original,total,pct_A_ligado,83.2,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6 (83%)
+SINASC→SIH,original,total,concordancia,96.8,0.05,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (diagnóstico no cap. XV)
+SINASC→SIH,original,total,veredito,viável,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+DOMAT→SIH,original,1,pares,,,sem referência
+DOMAT→SIH,original,2,pares,,,sem referência
+DOMAT→SIH,original,3,pares,,,sem referência
+DOMAT→SIH,original,total,registros_A,19,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+DOMAT→SIH,original,total,pares,9,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (9 mantidos + 0 descartados); notebooks/linkage.py seção 6 (9 dos 19)
+DOMAT→SIH,original,total,pares_mantidos,9,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Pairs kept)
+DOMAT→SIH,original,total,pares_controle,0,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Control pairs); notebooks/linkage.py seção 6 (nenhum por acaso)
+DOMAT→SIH,original,total,pct_acaso,0.0,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+DOMAT→SIH,original,total,pct_A_ligado,47.4,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+DOMAT→SIH,original,total,concordancia,100.0,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (internação com óbito)
+DOMAT→SIH,original,total,veredito,viável,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (viable; n = 9)
+SIH→SIM,original,total,veredito_notebook,com cautela,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6
+SIM→SINASC,original,total,veredito_notebook,viável,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+SINASC→SIH,original,total,veredito_notebook,viável,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022)
+DOMAT→SIH,original,total,veredito_notebook,viável,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (viable; n = 9)
+SIH→SIM,cascata,1,pares,1085,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 1) — mesma cascata do linkage.py
+SIH→SIM,cascata,1,pares_controle,1,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 1) — mesma cascata do linkage.py
+SIH→SIM,cascata,1,pct_acaso,0.1,0.05,calculado: 1 ÷ 1085 de evidence/2026-09-23-colunas-e-linkage.md — mesma cascata do linkage.py
+SIH→SIM,cascata,2,pares,68,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 2) — mesma cascata do linkage.py
+SIH→SIM,cascata,2,pares_controle,0,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 2) — mesma cascata do linkage.py
+SIH→SIM,cascata,2,pct_acaso,0.0,0.05,calculado: 0 ÷ 68 de evidence/2026-09-23-colunas-e-linkage.md — mesma cascata do linkage.py
+SIH→SIM,cascata,3,pares,29,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 3) — mesma cascata do linkage.py
+SIH→SIM,cascata,3,pares_controle,0,0,evidence/2026-09-23-colunas-e-linkage.md (SIH → SIM; passo 3) — mesma cascata do linkage.py
+SIH→SIM,cascata,3,pct_acaso,0.0,0.05,calculado: 0 ÷ 29 de evidence/2026-09-23-colunas-e-linkage.md — mesma cascata do linkage.py
+SIH→SIM,cascata,total,registros_A,1340,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesma cascata do linkage.py
+SIH→SIM,cascata,total,pares,1182,0,evidence/2026-09-23-colunas-e-linkage.md (Deterministic linkage results) — mesma cascata do linkage.py
+SIH→SIM,cascata,total,pares_mantidos,1182,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Pairs kept) — mesma cascata do linkage.py
+SIH→SIM,cascata,total,pares_controle,1,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Control pairs) — mesma cascata do linkage.py
+SIH→SIM,cascata,total,pct_acaso,0.1,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Chance) — mesma cascata do linkage.py
+SIH→SIM,cascata,total,pct_A_ligado,88.2,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6 (88%) — mesma cascata do linkage.py
+SIH→SIM,cascata,total,concordancia,85.9,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (município igual); notebooks/linkage.py seção 6 (86%) — mesma cascata do linkage.py
+SIH→SIM,cascata,total,veredito,com cautela,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6 — mesma cascata do linkage.py
+SIM→SINASC,cascata,1,pares,117,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 1); notebooks/linkage.py seção 6 — mesma cascata do linkage.py
+SIM→SINASC,cascata,1,pares_controle,0,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 1); notebooks/linkage.py seção 6 — mesma cascata do linkage.py
+SIM→SINASC,cascata,1,pct_acaso,0.0,0.05,calculado: 0 ÷ 117 de evidence/2026-09-23-colunas-e-linkage.md — mesma cascata do linkage.py
+SIM→SINASC,cascata,2,pares,23,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 2) — mesma cascata do linkage.py
+SIM→SINASC,cascata,2,pares_controle,5,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 2) — mesma cascata do linkage.py
+SIM→SINASC,cascata,2,pct_acaso,21.7,0.05,calculado: 5 ÷ 23 de evidence/2026-09-23-colunas-e-linkage.md; notebooks/linkage.py seção 6 (22%) — mesma cascata do linkage.py
+SIM→SINASC,cascata,3,pares,2,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 3) — mesma cascata do linkage.py
+SIM→SINASC,cascata,3,pares_controle,3,0,evidence/2026-09-23-colunas-e-linkage.md (SIM → SINASC; passo 3) — mesma cascata do linkage.py
+SIM→SINASC,cascata,3,pct_acaso,150.0,0.05,calculado: 3 ÷ 2 de evidence/2026-09-23-colunas-e-linkage.md — mesma cascata do linkage.py
+SIM→SINASC,cascata,total,registros_A,196,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesma cascata do linkage.py
+SIM→SINASC,cascata,total,pares,142,0,evidence/2026-09-23-colunas-e-linkage.md (Deterministic linkage results; os 3 passos) — mesma cascata do linkage.py
+SIM→SINASC,cascata,total,pares_mantidos,117,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Pairs kept); notebooks/linkage.py seção 6 — mesma cascata do linkage.py
+SIM→SINASC,cascata,total,pares_controle,0,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Control pairs); notebooks/linkage.py seção 6 — mesma cascata do linkage.py
+SIM→SINASC,cascata,total,pct_acaso,0.0,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Chance) — mesma cascata do linkage.py
+SIM→SINASC,cascata,total,pct_A_ligado,59.7,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesma cascata do linkage.py
+SIM→SINASC,cascata,total,concordancia,96.4,0.05,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (tipo de parto igual) — mesma cascata do linkage.py
+SIM→SINASC,cascata,total,veredito,viável,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6 (só o passo 1 fica) — mesma cascata do linkage.py
+SINASC→SIH,cascata,1,pares,8846,0,evidence/2026-09-23-colunas-e-linkage.md — mesma cascata do linkage.py
+SINASC→SIH,cascata,1,pares_controle,168,0,evidence/2026-09-23-colunas-e-linkage.md — mesma cascata do linkage.py
+SINASC→SIH,cascata,1,pct_acaso,1.9,0.05,evidence/2026-09-23-colunas-e-linkage.md — mesma cascata do linkage.py
+SINASC→SIH,cascata,total,registros_A,10638,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesma cascata do linkage.py
+SINASC→SIH,cascata,total,pares,8846,0,evidence/2026-09-23-colunas-e-linkage.md — mesma cascata do linkage.py
+SINASC→SIH,cascata,total,pares_mantidos,8846,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Pairs kept) — mesma cascata do linkage.py
+SINASC→SIH,cascata,total,pares_controle,168,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Control pairs) — mesma cascata do linkage.py
+SINASC→SIH,cascata,total,pct_acaso,1.9,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6 (2%) — mesma cascata do linkage.py
+SINASC→SIH,cascata,total,pct_A_ligado,83.2,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022); notebooks/linkage.py seção 6 (83%) — mesma cascata do linkage.py
+SINASC→SIH,cascata,total,concordancia,96.8,0.05,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (diagnóstico no cap. XV) — mesma cascata do linkage.py
+SINASC→SIH,cascata,total,veredito,viável,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesma cascata do linkage.py
+DOMAT→SIH,cascata,1,pares,,,sem referência
+DOMAT→SIH,cascata,2,pares,,,sem referência
+DOMAT→SIH,cascata,3,pares,,,sem referência
+DOMAT→SIH,cascata,total,registros_A,19,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesma cascata do linkage.py
+DOMAT→SIH,cascata,total,pares,9,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (9 mantidos + 0 descartados); notebooks/linkage.py seção 6 (9 dos 19) — mesma cascata do linkage.py
+DOMAT→SIH,cascata,total,pares_mantidos,9,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Pairs kept) — mesma cascata do linkage.py
+DOMAT→SIH,cascata,total,pares_controle,0,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (Control pairs); notebooks/linkage.py seção 6 (nenhum por acaso) — mesma cascata do linkage.py
+DOMAT→SIH,cascata,total,pct_acaso,0.0,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesma cascata do linkage.py
+DOMAT→SIH,cascata,total,pct_A_ligado,47.4,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesma cascata do linkage.py
+DOMAT→SIH,cascata,total,concordancia,100.0,0.05,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (internação com óbito) — mesma cascata do linkage.py
+DOMAT→SIH,cascata,total,veredito,viável,,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (viable; n = 9) — mesma cascata do linkage.py
+SIH→SIM,splink,total,registros_A,1340,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesmo A do linkage.py
+SIH→SIM,splink,total,pares_mantidos,,,sem referência
+SIH→SIM,splink,total,pares_controle,,,sem referência
+SIH→SIM,splink,total,pct_acaso,,,sem referência
+SIH→SIM,splink,total,pct_A_ligado,,,sem referência
+SIH→SIM,splink,total,concordancia,,,sem referência
+SIH→SIM,splink,total,veredito,,,sem referência
+SIM→SINASC,splink,total,registros_A,196,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesmo A do linkage.py
+SIM→SINASC,splink,total,pares_mantidos,,,sem referência
+SIM→SINASC,splink,total,pares_controle,,,sem referência
+SIM→SINASC,splink,total,pct_acaso,,,sem referência
+SIM→SINASC,splink,total,pct_A_ligado,,,sem referência
+SIM→SINASC,splink,total,concordancia,,,sem referência
+SIM→SINASC,splink,total,veredito,,,sem referência
+SINASC→SIH,splink,total,registros_A,10638,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesmo A do linkage.py
+SINASC→SIH,splink,total,pares_mantidos,,,sem referência
+SINASC→SIH,splink,total,pares_controle,,,sem referência
+SINASC→SIH,splink,total,pct_acaso,,,sem referência
+SINASC→SIH,splink,total,pct_A_ligado,,,sem referência
+SINASC→SIH,splink,total,concordancia,,,sem referência
+SINASC→SIH,splink,total,veredito,,,sem referência
+DOMAT→SIH,splink,total,registros_A,19,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesmo A do linkage.py
+DOMAT→SIH,splink,total,pares_mantidos,,,sem referência
+DOMAT→SIH,splink,total,pares_controle,,,sem referência
+DOMAT→SIH,splink,total,pct_acaso,,,sem referência
+DOMAT→SIH,splink,total,pct_A_ligado,,,sem referência
+DOMAT→SIH,splink,total,concordancia,,,sem referência
+DOMAT→SIH,splink,total,veredito,,,sem referência
+SIH→SIM,pos_processado,total,registros_A,1340,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesmo A do linkage.py
+SIH→SIM,pos_processado,total,pares_mantidos,,,sem referência
+SIH→SIM,pos_processado,total,pares_controle,,,sem referência
+SIH→SIM,pos_processado,total,pct_acaso,,,sem referência
+SIH→SIM,pos_processado,total,pct_A_ligado,,,sem referência
+SIH→SIM,pos_processado,total,concordancia,,,sem referência
+SIH→SIM,pos_processado,total,veredito,,,sem referência
+SIM→SINASC,pos_processado,total,registros_A,196,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesmo A do linkage.py
+SIM→SINASC,pos_processado,total,pares_mantidos,,,sem referência
+SIM→SINASC,pos_processado,total,pares_controle,,,sem referência
+SIM→SINASC,pos_processado,total,pct_acaso,,,sem referência
+SIM→SINASC,pos_processado,total,pct_A_ligado,,,sem referência
+SIM→SINASC,pos_processado,total,concordancia,,,sem referência
+SIM→SINASC,pos_processado,total,veredito,,,sem referência
+SINASC→SIH,pos_processado,total,registros_A,10638,0,evidence/2026-09-23-colunas-e-linkage.md; evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesmo A do linkage.py
+SINASC→SIH,pos_processado,total,pares_mantidos,,,sem referência
+SINASC→SIH,pos_processado,total,pares_controle,,,sem referência
+SINASC→SIH,pos_processado,total,pct_acaso,,,sem referência
+SINASC→SIH,pos_processado,total,pct_A_ligado,,,sem referência
+SINASC→SIH,pos_processado,total,concordancia,,,sem referência
+SINASC→SIH,pos_processado,total,veredito,,,sem referência
+DOMAT→SIH,pos_processado,total,registros_A,19,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) — mesmo A do linkage.py
+DOMAT→SIH,pos_processado,total,pares_mantidos,,,sem referência
+DOMAT→SIH,pos_processado,total,pares_controle,,,sem referência
+DOMAT→SIH,pos_processado,total,pct_acaso,,,sem referência
+DOMAT→SIH,pos_processado,total,pct_A_ligado,,,sem referência
+DOMAT→SIH,pos_processado,total,concordancia,,,sem referência
+DOMAT→SIH,pos_processado,total,veredito,,,sem referência
+SIA outras→BPA-I,padrao_ouro,total,registros_A,10854,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (SIA CNS in another family → BPA-I CNS; Records in A)
+SIA outras→BPA-I,padrao_ouro,total,verdadeiros,6230,0,evidence/2026-09-23-linkage-ampliado.md (tabela RR 2022) (SIA CNS in another family → BPA-I CNS; Pairs kept)
+PS→BPA-I,padrao_ouro,total,nasc_igual_pct,91.5,0.05,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (birth date PS vs BPA-I RR 91.5%)
+PS→BPA-I,padrao_ouro,total,sexo_igual_pct,97.55,1.25,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (sex RR real 96.3–98.8% entre as famílias; esperado = meio da faixa)
+AQ→BPA-I,padrao_ouro,total,sexo_igual_pct,97.55,1.25,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (sex RR real 96.3–98.8% entre as famílias; esperado = meio da faixa)
+ATD→BPA-I,padrao_ouro,total,sexo_igual_pct,97.55,1.25,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (sex RR real 96.3–98.8% entre as famílias; esperado = meio da faixa)
+AM→BPA-I,padrao_ouro,total,sexo_igual_pct,97.55,1.25,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (sex RR real 96.3–98.8% entre as famílias; esperado = meio da faixa)
+AD→BPA-I,padrao_ouro,total,sexo_igual_pct,97.55,1.25,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (sex RR real 96.3–98.8% entre as famílias; esperado = meio da faixa)
+ACF→BPA-I,padrao_ouro,total,sexo_igual_pct,97.55,1.25,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (sex RR real 96.3–98.8% entre as famílias; esperado = meio da faixa)
+AQ→BPA-I,padrao_ouro,total,idade_1_ano_pct,95.9,2.4,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (age ±1 APAC RR real 93.5–98.3%; ACF fora: sem x-decode em ap_coidade na evidência)
+ATD→BPA-I,padrao_ouro,total,idade_1_ano_pct,95.9,2.4,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (age ±1 APAC RR real 93.5–98.3%; ACF fora: sem x-decode em ap_coidade na evidência)
+AM→BPA-I,padrao_ouro,total,idade_1_ano_pct,95.9,2.4,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (age ±1 APAC RR real 93.5–98.3%; ACF fora: sem x-decode em ap_coidade na evidência)
+AD→BPA-I,padrao_ouro,total,idade_1_ano_pct,95.9,2.4,evidence/2026-09-23-linkage-ampliado.md (SIA: the encrypted CNS) (age ±1 APAC RR real 93.5–98.3%; ACF fora: sem x-decode em ap_coidade na evidência)
