@@ -131,12 +131,24 @@ def fontes(base: str, ano: int):
 
 
 # --- 3. Baixar: FTP, ou o espelho se o FTP estiver fora ----------------------
+# Só com o FTP oficial: cada arquivo baixado fica em disco (na pasta do lake), para que
+# rodar de novo não baixe outra vez os meses que já vieram (o FTP oficial recusou parte das
+# conexões de dados em 2026-12-22). Vale o arquivo com o tamanho da listagem do servidor.
+BAIXADOS = LAKE / "_baixados_do_ftp"
+
+
 def baixar(entrada: FtpEntry) -> tuple[bytes, str]:
+    guardado = BAIXADOS / entrada.name
+    if SO_FTP and guardado.exists() and guardado.stat().st_size == entrada.size_bytes:
+        return guardado.read_bytes(), "ftp"
     try:
         # 8 tentativas: o FTP oficial recusa parte das conexões de dados (2026-12-22)
-        return asyncio.run(
-            fetch.fetch_dbc_bytes(entrada, timeout_seconds=30, max_retries=8)
-        ), "ftp"
+        raw = asyncio.run(fetch.fetch_dbc_bytes(entrada, timeout_seconds=30, max_retries=8))
+        if SO_FTP:
+            BAIXADOS.mkdir(exist_ok=True)
+            guardado.with_suffix(".parcial").write_bytes(raw)
+            guardado.with_suffix(".parcial").replace(guardado)
+        return raw, "ftp"
     except INDISPONIVEL as erro:
         if SO_FTP:
             sys.exit(f"PARE: FTP oficial fora do ar ao baixar {entrada.path}: {erro}")

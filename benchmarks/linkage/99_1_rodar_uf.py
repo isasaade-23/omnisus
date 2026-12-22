@@ -3,7 +3,7 @@
 Caso = uma UF e um lake (utils_linkage.CASO): rr_oficial ou a sigla da UF em minúsculas (ac, ms,
 sp...), só com o FTP oficial. Cada caso usa as suas pastas: ~/omnisus_dados/<caso>,
 ~/omnisus_dados/benchmark/<caso> e resultados/<caso>. Num caso, para na primeira etapa com erro
-e passa ao caso seguinte. O 02 tenta até 6 vezes, com 2 min de pausa (o FTP oficial às vezes recusa
+e passa ao caso seguinte. O 02 tenta até 30 vezes, com 1 min de pausa (o FTP oficial às vezes recusa
 a conexão de dados; rodar de novo só baixa o que falta).
 
 Vigia de memória: se a memória livre do computador ficar abaixo de 1 GB, encerra a etapa que ele
@@ -42,7 +42,7 @@ CASOS = {"rr_oficial", *(uf.lower() for uf in CODIGOS_IBGE)} - {
     "rr"
 }  # o rr do espelho roda pelo 99
 MEMORIA_MINIMA = 1024**3  # 1 GB livre
-TENTATIVAS_02, PAUSA_02 = 6, 120
+TENTATIVAS_02, PAUSA_02 = 30, 60
 
 
 def rodar_com_vigia(comando: list[str], log, env: dict) -> int:
